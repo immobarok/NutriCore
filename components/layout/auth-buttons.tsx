@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
+import {
+  RippleButton,
+  RippleButtonRipples,
+} from "../animate-ui/primitives/buttons/ripple";
 
 interface AuthButtonsProps {
   variant?: "header" | "hero" | "mobile";
@@ -45,7 +48,8 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
         </Button>
         <RippleButton
           onClick={handleGetStarted}
-          className="w-full justify-center bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full"
+          className="w-full justify-center bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full relative overflow-hidden"
+          rippleColor="rgba(255, 255, 255, 0.3)"
         >
           Get Started
         </RippleButton>
@@ -59,7 +63,8 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
       <div className="flex flex-wrap items-center gap-4">
         <RippleButton
           onClick={handleGetStarted}
-          className="bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-5 text-sm font-semibold shadow-lg shadow-[#1a3c1a]/20 hover:shadow-xl hover:shadow-[#1a3c1a]/30 transition-all"
+          className="bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-5 text-sm font-semibold shadow-lg shadow-[#1a3c1a]/20 hover:shadow-xl hover:shadow-[#1a3c1a]/30 transition-all relative overflow-hidden"
+          rippleColor="rgba(255, 255, 255, 0.3)"
         >
           Shop DS-01®
           <ArrowRight className="ml-2 h-4 w-4" />
@@ -92,7 +97,8 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
 
       <RippleButton
         onClick={handleGetStarted}
-        className="hidden md:inline-flex bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-1.5 cursor-pointer"
+        className="hidden md:inline-flex bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-1.5 cursor-pointer relative overflow-hidden"
+        rippleColor="rgba(255, 255, 255, 0.3)"
       >
         Get Started
       </RippleButton>

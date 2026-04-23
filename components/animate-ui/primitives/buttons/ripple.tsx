@@ -21,9 +21,12 @@ const [RippleButtonProvider, useRippleButton] =
   getStrictContext<RippleButtonContextType>('RippleButtonContext');
 
 type RippleButtonProps = WithAsChild<
-  HTMLMotionProps<'button'> & {
+  Omit<HTMLMotionProps<'button'>, 'children'> & {
+    children?: React.ReactNode;
     hoverScale?: number;
     tapScale?: number;
+    rippleColor?: string;
+    rippleScale?: number;
   }
 >;
 
@@ -32,6 +35,8 @@ function RippleButton({
   onClick,
   hoverScale = 1.05,
   tapScale = 0.95,
+  rippleColor,
+  rippleScale,
   asChild = false,
   style,
   ...props
@@ -74,11 +79,31 @@ function RippleButton({
     [createRipple, onClick],
   );
 
-  const Component = asChild ? Slot : motion.button;
+  if (asChild) {
+    return (
+      <RippleButtonProvider value={{ ripples, setRipples }}>
+        <Slot
+          ref={buttonRef}
+          data-slot="ripple-button"
+          onClick={handleClick}
+          whileTap={{ scale: tapScale }}
+          whileHover={{ scale: hoverScale }}
+          style={{
+            position: 'relative',
+            overflow: 'hidden',
+            ...style,
+          }}
+          {...(props as any)}
+        >
+          {props.children as React.ReactElement}
+        </Slot>
+      </RippleButtonProvider>
+    );
+  }
 
   return (
     <RippleButtonProvider value={{ ripples, setRipples }}>
-      <Component
+      <motion.button
         ref={buttonRef}
         data-slot="ripple-button"
         onClick={handleClick}
@@ -90,13 +115,17 @@ function RippleButton({
           ...style,
         }}
         {...props}
-      />
+      >
+        {props.children}
+        <RippleButtonRipples color={rippleColor} scale={rippleScale} />
+      </motion.button>
     </RippleButtonProvider>
   );
 }
 
 type RippleButtonRipplesProps = WithAsChild<
-  HTMLMotionProps<'span'> & {
+  Omit<HTMLMotionProps<'span'>, 'children'> & {
+    children?: React.ReactNode;
     color?: string;
     scale?: number;
   }
