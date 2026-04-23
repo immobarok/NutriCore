@@ -8,8 +8,10 @@ import {
 
 export function BundleSection() {
   return (
-    <section className="w-full bg-[#fafaf8] py-20 md:py-28 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-primary">
+
+      <section className="w-full bg-[#fafaf8] py-20 md:py-28 overflow-hidden rounded-t-[40px]">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-0">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           
           {/* Left Content */}
@@ -57,6 +59,7 @@ export function BundleSection() {
           </div>
         </div>
       </div>
+    </section>
     </section>
   );
 }
