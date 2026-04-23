@@ -1,22 +1,93 @@
 import { env } from "@/config/env";
 import { cookies, headers as nextHeaders } from "next/headers";
 import { ApiError } from "./errors";
-import type { RequestConfig } from "./types";
+import type { QueryParamValue, RequestConfig } from "./types";
 
 function buildQueryString(
-    params?: Record<string, string | number | boolean | undefined | null>
+    params?: Record<string, QueryParamValue>
 ): string {
     if (!params) return "";
     const searchParams = new URLSearchParams();
+
     for (const [key, value] of Object.entries(params)) {
+        if (Array.isArray(value)) {
+            for (const item of value) {
+                if (item !== undefined && item !== null && item !== "") {
+                    searchParams.append(key, String(item));
+                }
+            }
+            continue;
+        }
+
         if (value !== undefined && value !== null && value !== "") {
             searchParams.append(key, String(value));
         }
     }
+
     const qs = searchParams.toString();
     return qs ? `?${qs}` : "";
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null;
+}
+
+function getErrorMessage(
+    body: Record<string, unknown>,
+    fallback: string
+): string {
+    const message = body.message;
+    if (typeof message === "string" && message.trim()) return message;
+
+    if (Array.isArray(message) && message.length > 0) {
+        return message.map((item) => String(item)).join(", ");
+    }
+
+    if (typeof body.error === "string" && body.error.trim()) return body.error;
+    return fallback;
+}
+
+function getErrorDetails(body: Record<string, unknown>): Record<string, string[]> | null {
+    const errors = body.errors;
+    if (!isRecord(errors)) return null;
+
+    const entries = Object.entries(errors).filter((entry): entry is [string, string[]] => {
+        const [, value] = entry;
+        return Array.isArray(value) && value.every((item) => typeof item === "string");
+    });
+
+    return entries.length > 0 ? Object.fromEntries(entries) : null;
+}
+
+async function parseResponseError(response: Response): Promise<ApiError> {
+    let body: Record<string, unknown> = {};
+
+    try {
+        const contentType = response.headers.get("content-type") ?? "";
+        if (contentType.includes("application/json")) {
+            const parsed = await response.json();
+            body = isRecord(parsed) ? parsed : {};
+        } else {
+            const text = await response.text();
+            if (text) {
+                body = { message: text };
+            }
+        }
+    } catch {
+        body = {};
+    }
+
+    return new ApiError({
+        message: getErrorMessage(body, response.statusText),
+        status: response.status,
+        code:
+            (typeof body.code === "string" ? body.code : undefined) ??
+            (typeof body.error === "string" ? body.error : undefined) ??
+            `HTTP_${response.status}`,
+        errors: getErrorDetails(body),
+        raw: body,
+    });
+}
 
 export async function serverFetch<T>(
     endpoint: string,
@@ -47,11 +118,6 @@ export async function serverFetch<T>(
             const cookieHeader = cookieStore.toString();
             if (cookieHeader) {
                 headers["Cookie"] = cookieHeader;
-            }
-
-            const xsrfCookie = cookieStore.get("XSRF-TOKEN");
-            if (xsrfCookie) {
-                headers["X-XSRF-TOKEN"] = decodeURIComponent(xsrfCookie.value);
             }
         } catch {
             // cookies() not available outside of request context
@@ -86,20 +152,7 @@ export async function serverFetch<T>(
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-            let body: Record<string, unknown> = {};
-            try {
-                body = await response.json();
-            } catch {
-                // not JSON
-            }
-
-            throw new ApiError({
-                message: (body.message as string) ?? response.statusText,
-                status: response.status,
-                code: `HTTP_${response.status}`,
-                errors: (body.errors as Record<string, string[]>) ?? null,
-                raw: body,
-            });
+            throw await parseResponseError(response);
         }
 
         if (response.status === 204) {
@@ -161,10 +214,6 @@ export async function serverMutate<T>(
             if (cookieHeader) {
                 headers["Cookie"] = cookieHeader;
             }
-            const xsrfCookie = cookieStore.get("XSRF-TOKEN");
-            if (xsrfCookie) {
-                headers["X-XSRF-TOKEN"] = decodeURIComponent(xsrfCookie.value);
-            }
         } catch {
             // not in request context
         }
@@ -193,20 +242,7 @@ export async function serverMutate<T>(
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-            let errorBody: Record<string, unknown> = {};
-            try {
-                errorBody = await response.json();
-            } catch {
-                // not JSON
-            }
-
-            throw new ApiError({
-                message: (errorBody.message as string) ?? response.statusText,
-                status: response.status,
-                code: `HTTP_${response.status}`,
-                errors: (errorBody.errors as Record<string, string[]>) ?? null,
-                raw: errorBody,
-            });
+            throw await parseResponseError(response);
         }
 
         if (response.status === 204) return undefined as T;

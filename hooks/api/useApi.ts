@@ -51,7 +51,9 @@ export function useApi<T, TArgs extends unknown[]>(
     const mountedRef = useRef(true);
     // Store latest callbacks without re-renders
     const callbacksRef = useRef({ onSuccess, onError, onSettled });
-    callbacksRef.current = { onSuccess, onError, onSettled };
+    useEffect(() => {
+        callbacksRef.current = { onSuccess, onError, onSettled };
+    }, [onSuccess, onError, onSettled]);
 
     const execute = useCallback(
         async (...args: TArgs): Promise<T | null> => {
@@ -116,7 +118,11 @@ export function useApi<T, TArgs extends unknown[]>(
     // Execute on mount if immediate
     useEffect(() => {
         if (immediate) {
-            execute(...([] as unknown as TArgs));
+            const timer = setTimeout(() => {
+                void execute(...([] as unknown as TArgs));
+            }, 0);
+
+            return () => clearTimeout(timer);
         }
     }, [immediate, execute]);
 

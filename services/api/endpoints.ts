@@ -1,8 +1,4 @@
 export const ENDPOINTS = {
-    SANCTUM: {
-        CSRF: "/sanctum/csrf-cookie",
-    },
-
     AUTH: {
         LOGIN: "/auth/login",
         REGISTER: "/auth/register",

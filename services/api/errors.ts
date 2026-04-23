@@ -53,7 +53,7 @@ export class ApiError extends Error {
 
     /** Check if this has validation errors */
     get isValidationError(): boolean {
-        return this.status === 422 && this.errors !== null;
+        return (this.status === 400 || this.status === 422) && this.errors !== null;
     }
 
     /** Check if this is a network/timeout error */

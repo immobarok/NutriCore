@@ -2,6 +2,7 @@ import { env } from "@/config/env";
 import { ApiError, NetworkError, TimeoutError } from "./errors";
 import type {
     HttpMethod,
+    QueryParamValue,
     RequestConfig,
     RequestInterceptor,
     ResponseInterceptor,
@@ -69,15 +70,26 @@ export const interceptors = {
 };
 
 function buildQueryString(
-    params?: Record<string, string | number | boolean | undefined | null>
+    params?: Record<string, QueryParamValue>
 ): string {
     if (!params) return "";
     const searchParams = new URLSearchParams();
+
     for (const [key, value] of Object.entries(params)) {
+        if (Array.isArray(value)) {
+            for (const item of value) {
+                if (item !== undefined && item !== null && item !== "") {
+                    searchParams.append(key, String(item));
+                }
+            }
+            continue;
+        }
+
         if (value !== undefined && value !== null && value !== "") {
             searchParams.append(key, String(value));
         }
     }
+
     const qs = searchParams.toString();
     return qs ? `?${qs}` : "";
 }
@@ -89,28 +101,60 @@ function createTimeoutController(timeoutMs: number) {
     return { controller, timeoutId };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null;
+}
+
+function extractErrorDetails(body: Record<string, unknown>): Record<string, string[]> | null {
+    const errors = body.errors;
+    if (!isRecord(errors)) return null;
+
+    const entries = Object.entries(errors).filter((entry): entry is [string, string[]] => {
+        const [, value] = entry;
+        return Array.isArray(value) && value.every((item) => typeof item === "string");
+    });
+
+    return entries.length > 0 ? Object.fromEntries(entries) : null;
+}
+
+function extractErrorMessage(body: Record<string, unknown>, fallback: string): string {
+    const message = body.message;
+    if (typeof message === "string" && message.trim()) return message;
+
+    if (Array.isArray(message) && message.length > 0) {
+        return message.map((item) => String(item)).join(", ");
+    }
+
+    if (typeof body.error === "string" && body.error.trim()) return body.error;
+    return fallback;
+}
+
 async function parseErrorResponse(response: Response): Promise<ApiError> {
     let body: Record<string, unknown> = {};
+
     try {
-        body = await response.json();
+        const contentType = response.headers.get("content-type") ?? "";
+        if (contentType.includes("application/json")) {
+            const jsonBody = await response.json();
+            body = isRecord(jsonBody) ? jsonBody : {};
+        } else {
+            const text = await response.text();
+            if (text) {
+                body = { message: text };
+            }
+        }
     } catch {
-        // Response body is not JSON
-    }
-    if (response.status === 422) {
-        return new ApiError({
-            message: (body.message as string) ?? "The given data was invalid.",
-            status: 422,
-            code: "VALIDATION_ERROR",
-            errors: (body.errors as Record<string, string[]>) ?? null,
-            raw: body,
-        });
+        body = {};
     }
 
     return new ApiError({
-        message: (body.message as string) ?? response.statusText ?? "Request failed",
+        message: extractErrorMessage(body, response.statusText || "Request failed"),
         status: response.status,
-        code: (body.code as string) ?? `HTTP_${response.status}`,
-        errors: (body.errors as Record<string, string[]>) ?? null,
+        code:
+            (typeof body.code === "string" ? body.code : undefined) ??
+            (typeof body.error === "string" ? body.error : undefined) ??
+            `HTTP_${response.status}`,
+        errors: extractErrorDetails(body),
         raw: body,
     });
 }
@@ -139,28 +183,6 @@ async function normalizeError(error: unknown): Promise<ApiError> {
     });
 }
 
-
-let csrfInitialized = false;
-
-async function initCsrf(): Promise<void> {
-    if (csrfInitialized) return;
-    try {
-        await fetch(`${env.API_BASE_URL}/sanctum/csrf-cookie`, {
-            method: "GET",
-            credentials: "include",
-        });
-        csrfInitialized = true;
-    } catch {
-    }
-}
-
-function getXsrfToken(): string | null {
-    if (typeof document === "undefined") return null;
-    const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
-    return match ? decodeURIComponent(match[1]) : null;
-}
-
-
 let isRefreshing = false;
 let refreshSubscribers: Array<(token: string) => void> = [];
 
@@ -171,6 +193,26 @@ function subscribeTokenRefresh(callback: (token: string) => void) {
 function onTokenRefreshed(newToken: string) {
     refreshSubscribers.forEach((cb) => cb(newToken));
     refreshSubscribers = [];
+}
+
+function extractAccessToken(payload: unknown): string | null {
+    if (!isRecord(payload)) return null;
+    const nested = isRecord(payload.data) ? payload.data : payload;
+
+    const token =
+        nested.accessToken ??
+        nested.access_token ??
+        nested.token ??
+        (isRecord(payload.data) ? payload.accessToken ?? payload.access_token : undefined);
+
+    return typeof token === "string" && token.length > 0 ? token : null;
+}
+
+function extractRefreshToken(payload: unknown): string | null {
+    if (!isRecord(payload)) return null;
+    const nested = isRecord(payload.data) ? payload.data : payload;
+    const token = nested.refreshToken ?? nested.refresh_token;
+    return typeof token === "string" && token.length > 0 ? token : null;
 }
 
 async function handleTokenRefresh(): Promise<string> {
@@ -191,18 +233,28 @@ async function handleTokenRefresh(): Promise<string> {
                 "Content-Type": "application/json",
                 Accept: "application/json",
             },
-            body: JSON.stringify({ refresh_token: refreshToken }),
-            credentials: "include",
+            body: JSON.stringify({
+                refreshToken,
+                refresh_token: refreshToken,
+            }),
         });
 
         if (!response.ok) throw response;
 
-        const data = await response.json();
+        const data = (await response.json()) as unknown;
+        const newAccessToken = extractAccessToken(data);
+        const newRefreshToken = extractRefreshToken(data);
 
-        const newAccessToken = data.access_token ?? data.data?.access_token;
-        const newRefreshToken = data.refresh_token ?? data.data?.refresh_token;
+        if (!newAccessToken) {
+            throw new ApiError({
+                message: "Refresh endpoint did not return an access token",
+                status: 401,
+                code: "INVALID_REFRESH_RESPONSE",
+                raw: data,
+            });
+        }
 
-        tokenStore.setTokens(newAccessToken, newRefreshToken);
+        tokenStore.setTokens(newAccessToken, newRefreshToken ?? undefined);
         return newAccessToken;
     } catch {
         tokenStore.clearTokens();
@@ -235,9 +287,6 @@ async function coreFetch<T>(
         ...restInit
     } = config;
 
-    if (typeof window !== "undefined" && method !== "GET") {
-        await initCsrf();
-    }
     const url = `${baseURL}${endpoint}${buildQueryString(params)}`;
 
     // Build headers
@@ -259,15 +308,9 @@ async function coreFetch<T>(
         }
     }
 
-    const xsrfToken = getXsrfToken();
-    if (xsrfToken && method !== "GET") {
-        headers["X-XSRF-TOKEN"] = xsrfToken;
-    }
-
     let requestInit: RequestInit = {
         method,
         headers,
-        credentials: "include",
         ...restInit,
     };
 
@@ -385,6 +428,6 @@ export const apiClient = {
     /** Access interceptors */
     interceptors,
 
-    /** Manually initialize CSRF (useful before login) */
-    initCsrf,
+    /** Kept for compatibility with older Laravel-oriented callsites. */
+    initCsrf: async () => Promise.resolve(),
 } as const;

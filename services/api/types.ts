@@ -1,63 +1,57 @@
 export interface ApiResponse<T = unknown> {
     data: T;
     message?: string;
+    statusCode?: number;
 }
 
+export interface PaginationMeta {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNextPage?: boolean;
+    hasPreviousPage?: boolean;
+    [key: string]: unknown;
+}
 
 export interface PaginatedResponse<T> {
     data: T[];
-    links: LaravelPaginationLinks;
-    meta: LaravelPaginationMeta;
+    meta: PaginationMeta;
+    links?: Record<string, string | null>;
 }
 
-export interface LaravelPaginationLinks {
-    first: string | null;
-    last: string | null;
-    prev: string | null;
-    next: string | null;
+export type LaravelPaginationLinks = Record<string, string | null>;
+export type LaravelPaginationMeta = PaginationMeta;
+
+export interface ValidationErrorResponse {
+    message: string | string[];
+    errors?: Record<string, string[]>;
+    statusCode?: number;
+    error?: string;
 }
 
-
-export interface LaravelPaginationMeta {
-    current_page: number;
-    from: number | null;
-    last_page: number;
-    links: Array<{
-        url: string | null;
-        label: string;
-        active: boolean;
-    }>;
-    path: string;
-    per_page: number;
-    to: number | null;
-    total: number;
-}
-
-
-export interface LaravelValidationError {
-    message: string;
-    errors: Record<string, string[]>;
-}
-
+export type LaravelValidationError = ValidationErrorResponse;
 
 export interface MessageResponse {
     message: string;
 }
 
+export type QueryParamPrimitive = string | number | boolean | undefined | null;
+export type QueryParamValue = QueryParamPrimitive | QueryParamPrimitive[];
 
 export interface PaginationParams {
     page?: number;
-    per_page?: number;
-    sort?: string;
-    direction?: "asc" | "desc";
+    limit?: number;
+    sortBy?: string;
+    sortOrder?: "asc" | "desc";
     search?: string;
-    [key: string]: string | number | boolean | undefined | null;
+    [key: string]: QueryParamValue;
 }
 
-
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-export interface RequestConfig extends Omit<RequestInit, "method" | "body"> {
-    params?: Record<string, string | number | boolean | undefined | null>;
+
+export interface RequestConfig extends Omit<RequestInit, "method" | "body" | "headers"> {
+    params?: Record<string, QueryParamValue>;
     timeout?: number;
     headers?: Record<string, string>;
     auth?: boolean;
@@ -79,4 +73,4 @@ export type ResponseInterceptor = (
 export type ErrorInterceptor = (
     error: unknown,
     requestUrl: string
-) => Promise<never> | never;
+) => Promise<void> | void;

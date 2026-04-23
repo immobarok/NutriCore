@@ -50,8 +50,12 @@ export function useFetch<T>(
     const mountedRef = useRef(true);
     const fetcherRef = useRef(fetcher);
     const callbacksRef = useRef({ onSuccess, onError });
-    fetcherRef.current = fetcher;
-    callbacksRef.current = { onSuccess, onError };
+    useEffect(() => {
+        fetcherRef.current = fetcher;
+    }, [fetcher]);
+    useEffect(() => {
+        callbacksRef.current = { onSuccess, onError };
+    }, [onSuccess, onError]);
 
     const fetchData = useCallback(async (isRefetch = false) => {
         if (!mountedRef.current) return;
