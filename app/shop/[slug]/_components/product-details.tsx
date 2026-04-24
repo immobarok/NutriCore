@@ -35,7 +35,7 @@ const product = {
 
 export function ProductDetails() {
   return (
-    <section className="w-full bg-[#fafaf8] py-12 md:py-20">
+    <section className="w-full bg-[#fafaf8] py-12 md:py-20 mt-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-0">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <ProductGallery
