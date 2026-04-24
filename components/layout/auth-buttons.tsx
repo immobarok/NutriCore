@@ -1,4 +1,5 @@
 "use client";
+import { HiShoppingBag } from "react-icons/hi2";
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -7,7 +8,6 @@ import { Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   RippleButton,
-  RippleButtonRipples,
 } from "../animate-ui/primitives/buttons/ripple";
 
 interface AuthButtonsProps {
@@ -90,17 +90,19 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
           e.preventDefault();
           handleSignIn();
         }}
-        className="hidden md:inline-flex items-center text-sm font-medium text-[#1a3c1a]/80 hover:text-[#1a3c1a] transition-colors"
+        className="hidden md:inline-flex items-center text-[20px] font-medium text-[#1a3c1a]/80 hover:text-[#1a3c1a] transition-colors"
       >
         Sign In
       </Link>
 
       <RippleButton
         onClick={handleGetStarted}
-        className="hidden md:inline-flex bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-1.5 cursor-pointer relative overflow-hidden"
+        className="hidden md:inline-flex bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-1.5 text-[18px] cursor-pointer relative overflow-hidden"
         rippleColor="rgba(255, 255, 255, 0.3)"
       >
-        Get Started
+        <div className="flex items-center gap-2">
+          <HiShoppingBag className="h-4 w-4" /> Cart
+        </div>
       </RippleButton>
     </div>
   );

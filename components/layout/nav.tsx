@@ -13,7 +13,7 @@ export function Nav() {
         <Link
           key={link.href}
           href={link.href}
-          className="text-sm font-medium text-[#1a3c1a]/80 hover:text-[#1a3c1a] transition-colors relative group"
+          className="text-[20px] font-medium text-primary/80 hover:text-primary transition-colors relative group"
         >
           {link.label}
           <span className="absolute -bottom-1 left-0 w-0 h-0.5 transition-all group-hover:w-full" />

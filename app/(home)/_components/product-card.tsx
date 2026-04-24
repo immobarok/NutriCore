@@ -107,7 +107,7 @@ export function ProductCard({ product, isActive, onMouseEnter }: ProductCardProp
           className="rounded-full px-7 py-2 h-auto text-sm font-semibold transition-all duration-200"
         >
           <Link
-            href={`/products/${product.slug}`}
+            href={`/shop/${product.slug}`}
             className="flex items-center group-hover:scale-110 group-hover:bg-white group-hover:text-primary"
           >
             Shop Now
