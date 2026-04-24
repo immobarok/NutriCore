@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Lobster_Two } from "next/font/google";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
 // ─── Fonts ──────────────────────────────────────────────
-const inter = Inter({
-    variable: "--font-inter",
+const geistSans = Geist({
+    variable: "--font-geist-sans",
     subsets: ["latin"],
     display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-    variable: "--font-jetbrains-mono",
+const geistMono = Geist_Mono({
+    variable: "--font-geist-mono",
     subsets: ["latin"],
+    display: "swap",
+});
+
+const lobsterTwo = Lobster_Two({
+    variable: "--font-lobster-two",
+    subsets: ["latin"],
+    weight: ["400", "700"],
     display: "swap",
 });
 
@@ -72,7 +79,7 @@ export default function RootLayout({
     const jsonLd = generateWebSiteJsonLd();
 
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={lobsterTwo.variable} suppressHydrationWarning>
             <head>
                 <script
                     type="application/ld+json"
@@ -80,7 +87,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
+                className={`${geistSans.variable} ${lobsterTwo.variable} antialiased`}
                 suppressHydrationWarning
             >
                 <Header />
@@ -90,3 +97,4 @@ export default function RootLayout({
         </html>
     );
 }
+

@@ -6,6 +6,7 @@ import { BundleSection } from "./_components/bundle-section";
 import { TechnologySection } from "./_components/technology-section";
 import { ScienceSection } from "./_components/science-section";
 import { StoriesSection } from "./_components/stories-section";
+import { DualCardsContent } from "./_components/dual-cards-content";
 
 const Page = () => {
   return (
@@ -30,6 +31,9 @@ const Page = () => {
         <TechnologySection />
         <ScienceSection />
         <StoriesSection />
+        <section className="container mx-auto px-4 sm:px-6 lg:px-0 pb-20">
+          <DualCardsContent />
+        </section>
     </main>
   );
 };
