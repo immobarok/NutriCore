@@ -4,6 +4,8 @@ import { ProductSection } from "./_components/product-section";
 import { BackgroundSection } from "./_components/background-section";
 import { BundleSection } from "./_components/bundle-section";
 import { TechnologySection } from "./_components/technology-section";
+import { ScienceSection } from "./_components/science-section";
+import { StoriesSection } from "./_components/stories-section";
 
 const Page = () => {
   return (
@@ -26,6 +28,8 @@ const Page = () => {
         <ProductSection />
         <BundleSection />
         <TechnologySection />
+        <ScienceSection />
+        <StoriesSection />
     </main>
   );
 };
