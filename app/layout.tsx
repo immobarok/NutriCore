@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
+import { Footer } from "@/components/layout/footer";
 
 // ─── Fonts ──────────────────────────────────────────────
 const inter = Inter({
