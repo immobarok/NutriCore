@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { X, Star, ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -16,6 +15,7 @@ interface Product {
   priceNote: string;
   badge: string | null;
   image: string;
+  video: string;
   description: string;
   tags: string[];
   rating: number;
@@ -63,15 +63,15 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             </button>
 
             <div className="grid md:grid-cols-2">
-              {/* Image */}
-              <div className="relative aspect-square bg-[#e8ebe3]">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                  sizes="50vw"
-                  unoptimized
+              {/* Video */}
+              <div className="relative aspect-[4/5] md:aspect-auto md:h-full bg-[#e8ebe3] overflow-hidden">
+                <video
+                  src={product.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover"
                 />
               </div>
 

@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import { FaEye } from "react-icons/fa6";
 import { motion, Variants } from "framer-motion";
 import { Star, Eye, ShoppingBag } from "lucide-react";
 import Link from "next/link";
+import { HiShoppingBag } from "react-icons/hi2";
 
 interface Product {
   id: string;
@@ -53,17 +55,16 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       onMouseLeave={handleMouseLeave}
     >
       {/* Image Container */}
-      <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#e8ebe3] mb-4">
+      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#e8ebe3] mb-4">
         <video
           ref={videoRef}
+          src={product.video}
           muted
           loop
           playsInline
           preload="metadata"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        >
-          <source src={product.video} type="video/mp4" />
-        </video>  
+        />
 
         {/* Badge */}
         {product.badge && (
@@ -91,16 +92,16 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               e.preventDefault();
               onQuickView();
             }}
-            className="flex-1 flex items-center justify-center gap-2 bg-white/90 backdrop-blur-md text-[#1a3c1a] text-xs font-semibold py-3 rounded-xl hover:bg-white transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 bg-white/90 backdrop-blur-md text-[#1a3c1a] text-xs font-semibold py-3 rounded-xl hover:bg-white transition-colors cursor-pointer"
           >
-            <Eye className="w-3.5 h-3.5" />
-            Quick View
+            <FaEye />
+            <span>Quick View</span>
           </button>
           <Link
             href={`/shop/${product.id}`}
             className="flex items-center justify-center w-12 bg-[#1a3c1a] text-white rounded-xl hover:bg-[#142e14] transition-colors"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <HiShoppingBag className="h-4 w-4" />
           </Link>
         </motion.div>
       </div>
