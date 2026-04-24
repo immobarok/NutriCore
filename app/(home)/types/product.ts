@@ -9,7 +9,7 @@ export interface ProductBadge {
 }
 
 export interface Product {
-  id: string;
+  slug: string;
   code: string;
   name: string;
   badge?: ProductBadge;

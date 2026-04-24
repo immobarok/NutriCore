@@ -15,10 +15,10 @@ export function ProductGrid({ products }: ProductGridProps) {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 py-2">
       {products.map((product) => (
         <ProductCard
-          key={product.id}
+          key={product.slug}
           product={product}
-          isActive={activeId === product.id}
-          onMouseEnter={() => setActiveId(product.id)}
+          isActive={activeId === product.slug}
+          onMouseEnter={() => setActiveId(product.slug)}
         />
       ))}
     </div>

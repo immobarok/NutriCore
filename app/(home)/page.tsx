@@ -18,7 +18,7 @@ const Page = () => {
           alt="Hero background"
           fill
           priority
-          className="object-cover rounded-b-[100px]"
+          className="object-cover rounded-b-[50px]"
         />  
       </div>
       <HeroSection />

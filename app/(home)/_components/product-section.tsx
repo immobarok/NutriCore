@@ -4,7 +4,7 @@ import { ProductGrid } from "./product-grid";
 import { Product } from "../types/product";
 const products: Product[] = [
   {
-    id: "ds-01",
+    slug: "ds-01",
     code: "DS-01®",
     name: "Daily Synbiotic",
     badge: { text: "Bestseller", variant: "bestseller" },
@@ -14,7 +14,7 @@ const products: Product[] = [
     buttonVariant: "dark",
   },
   {
-    id: "dm-02",
+    slug: "dm-02",
     code: "DM-02™",
     name: "Daily Multivitamin",
     badge: { text: "New", variant: "new" },
@@ -24,7 +24,7 @@ const products: Product[] = [
     buttonVariant: "dark",
   },
   {
-    id: "am-02",
+    slug: "am-02",
     code: "AM-02™",
     name: "Energy + Focus",
     badge: { text: "New", variant: "new" },
@@ -34,7 +34,7 @@ const products: Product[] = [
     buttonVariant: "dark",
   },
   {
-    id: "pm-02",
+    slug: "pm-02",
     code: "PM-02™",
     name: "Sleep + Restore",
     badge: { text: "New", variant: "new" },
