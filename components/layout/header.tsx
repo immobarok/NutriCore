@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Nav } from "./nav";
 import { MobileNav } from "./mobile-nav";
 import { AuthButtons } from "./auth-buttons";
@@ -9,6 +10,10 @@ import { cn } from "@/lib/utils"; // or use clsx + tailwind-merge
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  const isLearn = pathname?.startsWith("/learn");
+  const isWhite = isLearn && !scrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,11 +43,11 @@ export function Header() {
           )}
         >
           <div className="flex items-center gap-10">
-            <Logo />
-            <Nav />
+            <Logo isWhite={isWhite} />
+            <Nav isWhite={isWhite} />
           </div>
           <div className="flex items-center gap-2">
-            <AuthButtons variant="header" />
+            <AuthButtons variant="header" isWhite={isWhite} />
             <div className="md:hidden">
               <MobileNav />
             </div>

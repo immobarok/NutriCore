@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { HiShoppingBag } from "react-icons/hi2";
 
 import { useTransition } from "react";
@@ -12,9 +13,10 @@ import {
 
 interface AuthButtonsProps {
   variant?: "header" | "hero" | "mobile";
+  isWhite?: boolean;
 }
 
-export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
+export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -90,7 +92,10 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
           e.preventDefault();
           handleSignIn();
         }}
-        className="hidden md:inline-flex items-center text-[20px] font-medium text-[#1a3c1a]/80 hover:text-[#1a3c1a] transition-colors"
+        className={cn(
+          "hidden md:inline-flex items-center text-[20px] font-medium transition-colors",
+          isWhite ? "text-white/80 hover:text-white" : "text-[#1a3c1a]/80 hover:text-[#1a3c1a]"
+        )}
       >
         Sign In
       </Link>
