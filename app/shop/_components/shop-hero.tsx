@@ -11,7 +11,7 @@ export function ShopHero() {
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover opacity-40"
       >
-        <source src="/videos/shop.mp4" type="video/mp4" />
+        <source src="/videos/shop.webm" type="video/webm" />
       </video>
 
       {/* Gradient Overlay */}
