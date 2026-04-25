@@ -26,7 +26,7 @@ export function AuthButtons({ variant = "header" }: AuthButtonsProps) {
 
   const handleGetStarted = () => {
     startTransition(() => {
-      router.push("/onboarding");
+      router.push("/cart");
     });
   };
 
