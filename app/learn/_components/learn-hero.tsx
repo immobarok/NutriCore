@@ -1,103 +1,108 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, Variants } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import Image from "next/image";
+import { ArrowRight, Play } from "lucide-react";
+import Link from "next/link";
 
 export function LearnHero() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true });
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
 
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-    },
-  };
-
-  const item: Variants = {
-    hidden: { opacity: 0, y: 35 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
     <section
-      ref={ref}
-      className="relative w-full bg-[#fafaf8] overflow-hidden border-b border-[#1a3c1a]/8"
+      ref={containerRef}
+      className="relative h-[100vh] overflow-hidden"
     >
-      {/* Subtle texture */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(circle, #1a3c1a 0.8px, transparent 0.8px)`,
-          backgroundSize: "40px 40px",
-        }}
-      />
+      {/* Background Image with Parallax */}
+      <motion.div style={{ y }} className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1920&h=1080&fit=crop&q=80"
+          alt="Green leaf texture on white"
+          fill
+          className="object-cover"
+          priority
+          unoptimized
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a3c1a] via-[#1a3c1a]/60 to-[#1a3c1a]/20" />
+      </motion.div>
 
+      {/* Content */}
       <motion.div
-        variants={container}
-        initial="hidden"
-        animate={isInView ? "show" : "hidden"}
-        className="relative container mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16 md:pt-40 md:pb-24"
+        style={{ opacity }}
+        className="relative h-full container mx-auto px-6 sm:px-8 lg:px-4 flex flex-col justify-end pb-16 md:pb-24"
       >
-        <div className="max-w-5xl">
-          {/* Eyebrow */}
-          <motion.div variants={item} className="mb-8">
-            <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1a3c1a]/40">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4f291] opacity-30" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#d4f291]" />
-              </span>
-              Science-Backed Education
+        <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <span className="px-3 py-1 rounded-full bg-[#d4f291] text-[#1a3c1a] text-[10px] font-bold uppercase tracking-wider">
+              Featured Story
             </span>
+            <span className="text-xs text-white/50">12 min read</span>
           </motion.div>
 
-          {/* Headline */}
           <motion.h1
-            variants={item}
-            className="text-[clamp(2.5rem,6vw,6rem)] font-semibold text-[#1a3c1a] leading-[0.95] tracking-[-0.03em]"
+            initial={{ opacity: 0, y: 40 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[0.95] tracking-tight mb-6"
           >
-            Understand your<br />
-            <span className="relative inline-block">
-              <span className="relative z-10">microbiome.</span>
-              <motion.span
-                className="absolute bottom-[0.08em] left-0 h-[0.1em] bg-[#d4f291]/50 -z-0"
-                initial={{ width: 0 }}
-                animate={isInView ? { width: "100%" } : { width: 0 }}
-                transition={{ duration: 0.6, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </span>
+            The Invisible <span className="text-[#d4f291]">Ecosystem</span><br />
+            Inside You
           </motion.h1>
 
-          {/* Subhead */}
           <motion.p
-            variants={item}
-            className="mt-8 text-lg md:text-xl text-[#1a3c1a]/55 max-w-2xl leading-[1.6]"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="text-lg text-white/60 max-w-xl mb-8 leading-relaxed"
           >
-            Evidence-based guides on gut health, immunity, nutrition, and the trillions of microbes that shape your wellbeing. No pseudoscience. No clickbait.
+            A visual journey through the 38 trillion microbes that shape your digestion, immunity, mood, and skin — and how to keep them thriving.
           </motion.p>
 
-          {/* Quick topic pills */}
           <motion.div
-            variants={item}
-            className="mt-10 flex flex-wrap gap-2.5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="flex flex-wrap items-center gap-4"
           >
-            {["Gut Health", "Immunity", "Nutrition", "Sleep", "Skin", "Stress"].map(
-              (topic) => (
-                <button
-                  key={topic}
-                  className="px-4 py-2 rounded-full border border-[#1a3c1a]/10 text-[13px] font-medium text-[#1a3c1a]/60 hover:bg-[#1a3c1a] hover:text-white hover:border-[#1a3c1a] transition-all duration-300"
-                >
-                  {topic}
-                </button>
-              )
-            )}
+            <Link
+              href="/learn/invisible-ecosystem"
+              className="group inline-flex items-center gap-2 bg-white text-[#1a3c1a] text-sm font-semibold rounded-full px-7 py-3.5 hover:bg-[#d4f291] transition-colors"
+            >
+              Read Article
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+            <button className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium transition-colors">
+              <span className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
+                <Play className="w-4 h-4 fill-white text-white ml-0.5" />
+              </span>
+              Watch Video
+            </button>
           </motion.div>
         </div>
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <div className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent" />
       </motion.div>
     </section>
   );
