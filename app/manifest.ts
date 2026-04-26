@@ -1,20 +1,35 @@
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
-    return {
-        name: process.env.NEXT_PUBLIC_APP_NAME || "My Next App",
-        short_name: "NextApp",
-        description: "A professional Next.js application",
-        start_url: "/",
-        display: "standalone",
-        background_color: "#09090b",
-        theme_color: "#09090b",
-        icons: [
-            {
-                src: "/favicon.ico",
-                sizes: "any",
-                type: "image/x-icon",
-            },
-        ],
-    };
+  return {
+    name: "NutriCore",
+    short_name: "NutriCore",
+    description: "Your personal nutritionist",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
+    icons: [
+      {
+        src: "/favicon_io/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
+      },
+      {
+        src: "/favicon_io/android-chrome-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/favicon_io/android-chrome-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        src: "/favicon_io/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  };
 }
