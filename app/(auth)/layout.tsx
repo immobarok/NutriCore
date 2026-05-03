@@ -1,33 +1,85 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Logo } from "@/components/shared/logo";
+"use client";
 
-export default function AuthLayout({
+import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { Leaf } from "lucide-react";
+import Link from "next/link";
+
+interface AuthSplitLayoutProps {
+  children: ReactNode;
+  imagePosition?: "left" | "right";
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+export function AuthSplitLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+  imagePosition = "left",
+  imageSrc = "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1000&auto=format&fit=crop",
+  imageAlt = "Authentication illustration",
+}: AuthSplitLayoutProps) {
+  const isImageLeft = imagePosition === "left";
+
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[oklch(0.990_0.006_109)]">
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[oklch(0.24_0.072_138.5)]/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[oklch(0.24_0.072_138.5)]/5 rounded-full blur-3xl" />
+    <div className="min-h-screen w-full bg-background flex">
+      {/* Image Section */}
+      <div
+        className={cn(
+          "hidden lg:flex lg:w-1/2 relative overflow-hidden",
+          isImageLeft ? "order-1" : "order-2"
+        )}
+      >
+        <div className="absolute inset-0 bg-primary/10 z-10" />
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* Overlay Content */}
+        <div className="relative z-20 flex flex-col justify-between p-12 text-primary-foreground">
+          <Link href="/" className="flex items-center gap-2 animate-fade-in">
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+              <Leaf className="w-5 h-5 text-primary-foreground" />
+            </div>
+            <span className="font-heading text-2xl font-bold tracking-tight">
+              Verdant
+            </span>
+          </Link>
+          
+          <div className="space-y-4 animate-fade-in">
+            <blockquote className="font-heading text-3xl leading-relaxed">
+              "Nature does not hurry, yet everything is accomplished."
+            </blockquote>
+            <p className="text-primary-foreground/80 font-sans">
+              Join our community of mindful creators.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-md space-y-8">
-        <div className="flex flex-col items-center">
-          <Logo />
-        </div>
-        
-        <div className="bg-white/50 backdrop-blur-xl border border-[oklch(0.90_0.02_138.5)] p-8 shadow-2xl shadow-[oklch(0.24_0.072_138.5)]/5 rounded-[30px] animate-fade-in">
-          {children}
+      {/* Form Section */}
+      <div
+        className={cn(
+          "w-full lg:w-1/2 flex flex-col justify-center items-center p-6 sm:p-12 lg:p-24 relative",
+          isImageLeft ? "order-2" : "order-1"
+        )}
+      >
+        {/* Mobile Logo */}
+        <div className="lg:hidden absolute top-6 left-6 flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <Leaf className="w-4 h-4 text-primary-foreground" />
+          </div>
+          <span className="font-heading text-xl font-bold">Verdant</span>
         </div>
 
-        <div className="text-center text-sm text-[oklch(0.5_0.03_138.5)]">
-          &copy; {new Date().getFullYear()} NutriCore. All rights reserved.
+        <div className="w-full max-w-sm space-y-6 animate-fade-in">
+          {children}
         </div>
       </div>
     </div>
   );
+}
+
+export default function AuthLayout({ children }: { children: ReactNode }) {
+  return <>{children}</>;
 }

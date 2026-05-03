@@ -1,86 +1,113 @@
-import Link from "next/link";
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Eye, EyeOff, LogIn } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { AuthSplitLayout } from "../layout";
+import { SocialAuthButtons } from "./_components/SocialAuthButtons";
 
 export default function SignInPage() {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <div className="space-y-6">
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-heading text-[oklch(0.24_0.072_138.5)]">Welcome Back</h1>
-        <p className="text-[oklch(0.5_0.03_138.5)] text-sm">
-          Please enter your details to sign in to your account.
+    <AuthSplitLayout imagePosition="left">
+      {/* Header */}
+      <div className="space-y-2 text-center">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground">
+          Welcome back
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Enter your credentials to access your account
         </p>
       </div>
 
-      <form className="space-y-4">
+      {/* Social Login */}
+      <SocialAuthButtons />
+
+      {/* Divider */}
+      <div className="relative">
+        <div className="absolute inset-0 flex items-center">
+          <Separator className="w-full" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase">
+          <span className="bg-background px-2 text-muted-foreground">
+            Or continue with
+          </span>
+        </div>
+      </div>
+
+      {/* Form */}
+      <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
         <div className="space-y-2">
-          <label className="text-sm font-medium text-[oklch(0.24_0.072_138.5)]" htmlFor="email">
-            Email Address
-          </label>
+          <Label htmlFor="email" className="text-foreground font-medium">
+            Email
+          </Label>
           <Input
             id="email"
             type="email"
             placeholder="name@example.com"
-            className="h-11 rounded-xl border-[oklch(0.90_0.02_138.5)] focus-visible:ring-[oklch(0.24_0.072_138.5)]"
+            className="h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all"
             required
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-[oklch(0.24_0.072_138.5)]" htmlFor="password">
+            <Label htmlFor="password" className="text-foreground font-medium">
               Password
-            </label>
+            </Label>
             <Link
               href="/forgot-password"
-              className="text-xs text-[oklch(0.24_0.072_138.5)] hover:underline font-medium"
+              className="text-xs text-primary hover:text-primary/80 hover:underline transition-colors"
             >
               Forgot password?
             </Link>
           </div>
-          <Input
-            id="password"
-            type="password"
-            placeholder="••••••••"
-            className="h-11 rounded-xl border-[oklch(0.90_0.02_138.5)] focus-visible:ring-[oklch(0.24_0.072_138.5)]"
-            required
-          />
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              className="h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all pr-10"
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
 
         <Button
           type="submit"
-          className="w-full bg-[oklch(0.24_0.072_138.5)] hover:bg-[oklch(0.24_0.072_138.5)]/90 text-white rounded-xl h-11 text-base font-medium transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all hover:shadow-lg hover:shadow-primary/25"
         >
-          Sign In
+          <LogIn className="w-4 h-4 mr-2" />
+          Sign in
         </Button>
       </form>
 
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-[oklch(0.90_0.02_138.5)]" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white/50 px-2 text-[oklch(0.5_0.03_138.5)]">
-            Or continue with
-          </span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <Button variant="outline" className="rounded-xl border-[oklch(0.90_0.02_138.5)] hover:bg-[oklch(0.93_0.03_138.5)]">
-          Google
-        </Button>
-        <Button variant="outline" className="rounded-xl border-[oklch(0.90_0.02_138.5)] hover:bg-[oklch(0.93_0.03_138.5)]">
-          Apple
-        </Button>
-      </div>
-
-      <p className="text-center text-sm text-[oklch(0.5_0.03_138.5)]">
-        Don&apos;t have an account?{" "}
-        <Link href="/signup" className="text-[oklch(0.24_0.072_138.5)] font-semibold hover:underline">
-          Sign up
+      {/* Footer */}
+      <p className="text-center text-sm text-muted-foreground">
+        Don't have an account?{" "}
+        <Link
+          href="/signup"
+          className="font-medium text-primary hover:text-primary/80 hover:underline transition-colors"
+        >
+          Create an account
         </Link>
       </p>
-    </div>
+    </AuthSplitLayout>
   );
 }
