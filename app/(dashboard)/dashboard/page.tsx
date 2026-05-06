@@ -233,7 +233,7 @@ export default function DashboardPage() {
           return (
             <article
               key={item.label}
-              className="rounded-xl border border-border bg-card p-5 shadow-sm"
+              className="rounded-xl border border-border bg-gradient-to-br from-card to-card/50 p-5 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -255,7 +255,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1fr_430px]">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-card to-card/50 p-5 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold text-primary">
@@ -266,7 +266,8 @@ export default function DashboardPage() {
                 Weekly commerce performance
               </h2>
               <p className="text-sm text-muted-foreground">
-                A clean static chart surface for revenue, order volume, and conversion trends.
+                A clean static chart surface for revenue, order volume, and
+                conversion trends.
               </p>
             </div>
             <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
@@ -277,7 +278,7 @@ export default function DashboardPage() {
           <WeeklyCommerceAreaChart />
         </div>
 
-        <div className="rounded-2xl border border-border bg-primary p-5 text-primary-foreground shadow-xl shadow-primary/15">
+        <div className="rounded-2xl border border-border bg-gradient-to-br from-primary via-primary to-primary/80 p-5 text-primary-foreground shadow-xl shadow-primary/15">
           <p className="text-sm font-semibold text-primary-foreground/70">
             Conversion health
           </p>
@@ -309,7 +310,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.45fr_0.85fr]">
-        <div className="overflow-hidden rounded-2xl border border-border bg-primary text-primary-foreground shadow-xl shadow-primary/15">
+        <div className="overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-primary via-primary to-primary/80 text-primary-foreground shadow-xl shadow-primary/15">
           <div className="grid gap-8 p-6 lg:grid-cols-[1fr_320px] lg:p-8">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-xs font-semibold">
@@ -377,7 +378,7 @@ export default function DashboardPage() {
             return (
               <article
                 key={item.title}
-                className="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/30 hover:shadow-md"
+                className="rounded-xl border border-border bg-gradient-to-r from-card to-card/40 p-5 shadow-sm transition hover:border-primary/30 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex gap-4">
@@ -404,7 +405,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1fr_430px]">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="rounded-2xl border border-border bg-gradient-to-t from-card to-card/60 p-5 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-bold text-foreground">
@@ -459,10 +460,8 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <h2 className="text-xl font-bold text-foreground">
-            Quick actions
-          </h2>
+        <div className="rounded-2xl border border-border bg-gradient-to-t from-card to-card/60 p-5 shadow-sm">
+          <h2 className="text-xl font-bold text-foreground">Quick actions</h2>
           <p className="text-sm text-muted-foreground">
             Common admin tasks mapped to your schema.
           </p>
@@ -497,7 +496,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1fr_430px]">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="rounded-2xl border border-border bg-gradient-to-t from-card to-card/60 p-5 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-bold text-foreground">
@@ -548,7 +547,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="rounded-2xl border border-border bg-gradient-to-t from-card to-card/60 p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold text-foreground">
@@ -572,9 +571,7 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <p className="font-semibold">{item.label}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {item.title}
-                  </p>
+                  <p className="text-sm text-muted-foreground">{item.title}</p>
                 </div>
               </div>
             ))}
