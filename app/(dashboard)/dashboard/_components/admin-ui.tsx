@@ -1,11 +1,14 @@
 import type { ElementType, ReactNode } from "react";
 import { Search } from "lucide-react";
 
+import { AdminActionButton } from "./admin-actions";
+
 type AdminPageHeaderProps = {
   eyebrow: string;
   title: string;
   description: string;
   action?: string;
+  actionHref?: string;
 };
 
 export function AdminPageHeader({
@@ -13,6 +16,7 @@ export function AdminPageHeader({
   title,
   description,
   action,
+  actionHref,
 }: AdminPageHeaderProps) {
   return (
     <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -27,17 +31,28 @@ export function AdminPageHeader({
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label className="flex h-11 min-w-0 items-center gap-3 rounded-full border border-border bg-card px-4 shadow-sm sm:w-80">
+        <form
+          action="/dashboard"
+          className="flex h-11 min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 shadow-sm transition focus-within:border-primary/60 focus-within:shadow-md sm:w-80"
+        >
           <Search className="size-4 text-muted-foreground" />
           <input
+            name="q"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             placeholder="Search this section"
           />
-        </label>
-        {action ? (
-          <button className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:bg-primary/90">
-            {action}
+          <button type="submit" className="sr-only">
+            Search
           </button>
+        </form>
+        {action ? (
+          <AdminActionButton
+            action={action}
+            href={actionHref}
+            className="h-11 bg-primary px-5 text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
+          >
+            {action}
+          </AdminActionButton>
         ) : null}
       </div>
     </header>
@@ -73,11 +88,13 @@ export function SectionCard({
   description,
   children,
   action,
+  actionHref,
 }: {
   title: string;
   description: string;
   children: ReactNode;
   action?: string;
+  actionHref?: string;
 }) {
   return (
     <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -87,9 +104,13 @@ export function SectionCard({
           <p className="text-sm text-muted-foreground">{description}</p>
         </div>
         {action ? (
-          <button className="inline-flex h-9 items-center justify-center rounded-full border border-border px-4 text-sm font-semibold hover:bg-muted">
+          <AdminActionButton
+            action={action}
+            href={actionHref}
+            className="h-9 border border-border px-4 hover:bg-muted"
+          >
             {action}
-          </button>
+          </AdminActionButton>
         ) : null}
       </div>
       <div className="mt-5">{children}</div>

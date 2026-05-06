@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Lobster_Two } from "next/font/google";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
+import { Toaster } from "@/components/ui/sonner";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import "../globals.css";
 
-// ─── Fonts ──────────────────────────────────────────────
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -116,10 +116,11 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <DashboardSidebar>
-          <main className="dashboard-shell min-h-svh flex-1 p-4 pl-6 md:p-7 md:pl-8">
+          <main className="dashboard-shell min-h-svh flex-1 p-4 md:p-7">
             {children}
           </main>
         </DashboardSidebar>
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

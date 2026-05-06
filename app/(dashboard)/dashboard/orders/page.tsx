@@ -23,6 +23,7 @@ export default function OrdersPage() {
         title="Orders"
         description="Manage order statuses, guest details, address snapshots, line items, promo code usage, and fulfillment state."
         action="Create order"
+        actionHref="/dashboard/orders?action=create-order"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -36,6 +37,7 @@ export default function OrdersPage() {
         title="Order queue"
         description="Static structure for registered and guest orders with payment state."
         action="Print batch"
+        actionHref="/dashboard/orders?action=print-batch"
       >
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] border-separate border-spacing-y-2 text-left text-sm">

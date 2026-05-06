@@ -20,6 +20,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
+import { AdminActionButton } from "./_components/admin-actions";
 import { WeeklyCommerceAreaChart } from "./_components/weekly-commerce-area-chart";
 
 const kpis = [
@@ -199,17 +200,29 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="flex h-11 min-w-0 items-center gap-3 rounded-full border border-border bg-card px-4 shadow-sm sm:w-80">
+          <form
+            action="/dashboard"
+            className="flex h-11 min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 shadow-sm transition focus-within:border-primary/60 focus-within:shadow-md sm:w-80"
+          >
             <Search className="size-4 text-muted-foreground" />
             <input
+              name="q"
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               placeholder="Search orders, products, users"
             />
-          </label>
-          <button className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:bg-primary/90">
+            <button type="submit" className="sr-only">
+              Search
+            </button>
+          </form>
+          <AdminActionButton
+            action="New product workspace opened"
+            description="Routing you to the product manager with the add-product action selected."
+            href="/dashboard/products?action=add-product"
+            className="h-11 bg-primary px-5 text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
+          >
             <Sparkles className="size-4" />
             New product
-          </button>
+          </AdminActionButton>
         </div>
       </header>
 
@@ -401,9 +414,13 @@ export default function DashboardPage() {
                 Status, payment, fulfillment, and promo-code visibility.
               </p>
             </div>
-            <button className="inline-flex h-9 items-center justify-center rounded-full border border-border px-4 text-sm font-semibold hover:bg-muted">
+            <AdminActionButton
+              action="Opening full order queue"
+              href="/dashboard/orders"
+              className="h-9 border border-border px-4 hover:bg-muted"
+            >
               View all
-            </button>
+            </AdminActionButton>
           </div>
 
           <div className="mt-5 overflow-x-auto">
@@ -455,13 +472,24 @@ export default function DashboardPage() {
               const Icon = item.icon;
 
               return (
-                <button
+                <AdminActionButton
                   key={item.label}
+                  action={`${item.label} selected`}
+                  description="The matching admin module is now opening."
+                  href={
+                    item.label === "Add Product"
+                      ? "/dashboard/products?action=add-product"
+                      : item.label === "Create Offer"
+                        ? "/dashboard/marketing?action=create-campaign"
+                        : item.label === "Review Orders"
+                          ? "/dashboard/orders?action=review"
+                          : "/dashboard/users?action=manage"
+                  }
                   className="flex min-h-28 flex-col items-start justify-between rounded-xl border border-border bg-background p-4 text-left shadow-sm transition hover:border-primary/30 hover:bg-secondary"
                 >
                   <Icon className="size-5 text-primary" />
                   <span className="text-sm font-semibold">{item.label}</span>
-                </button>
+                </AdminActionButton>
               );
             })}
           </div>

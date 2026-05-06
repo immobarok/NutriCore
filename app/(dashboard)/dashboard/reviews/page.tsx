@@ -22,6 +22,7 @@ export default function ReviewsPage() {
         title="Reviews"
         description="Moderate product reviews, verified purchase state, rating summaries, and helpful counts."
         action="Moderate queue"
+        actionHref="/dashboard/reviews?action=moderate"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

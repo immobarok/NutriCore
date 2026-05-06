@@ -22,6 +22,7 @@ export default function MarketingPage() {
         title="Offers and promo codes"
         description="Manage product-specific offers and checkout-level promo codes with active windows, limits, and discount types."
         action="Create campaign"
+        actionHref="/dashboard/marketing?action=create-campaign"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

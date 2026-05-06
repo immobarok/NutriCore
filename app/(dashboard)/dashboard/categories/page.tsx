@@ -23,6 +23,7 @@ export default function CategoriesPage() {
         title="Categories"
         description="Design category management for name, slug, description, image, and connected products."
         action="New category"
+        actionHref="/dashboard/categories?action=new-category"
       />
 
       <div className="grid gap-4 md:grid-cols-3">

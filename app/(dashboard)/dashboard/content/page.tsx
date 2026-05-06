@@ -24,6 +24,7 @@ export default function ContentPage() {
         title="Content blocks"
         description="Manage the advanced detail-page schema: benefits, ingredients, timelines, comparison tables, and additional descriptions."
         action="Add block"
+        actionHref="/dashboard/content?action=add-block"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

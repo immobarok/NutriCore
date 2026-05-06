@@ -29,6 +29,7 @@ export default function ProductsPage() {
         title="Products"
         description="Manage product identity, pricing, stock, media, ratings, status, and offer assignment from one static control surface."
         action="Add product"
+        actionHref="/dashboard/products?action=add-product"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -43,6 +44,7 @@ export default function ProductsPage() {
           title="Product list"
           description="Static table structure for products, categories, stock, price, and visibility."
           action="Export"
+          actionHref="/dashboard/products?action=export"
         >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-separate border-spacing-y-2 text-left text-sm">

@@ -22,6 +22,7 @@ export default function PaymentsPage() {
         title="Payments"
         description="Track provider, amount, transaction IDs, payment status, paid time, refunds, and order relation."
         action="Reconcile"
+        actionHref="/dashboard/payments?action=reconcile"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

@@ -22,6 +22,7 @@ export default function UsersPage() {
         title="Users and addresses"
         description="Manage user roles, customer profiles, saved addresses, reviews, carts, and order history."
         action="Invite admin"
+        actionHref="/dashboard/users?action=invite-admin"
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

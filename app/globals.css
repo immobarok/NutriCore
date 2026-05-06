@@ -172,8 +172,18 @@
 }
 
 @keyframes dashboardFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -10px, 0); }
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 46px 46px, 46px 46px; }
+}
+
+@keyframes dashboardSweep {
+  0%, 100% { transform: translate3d(-8%, -2%, 0) rotate(-8deg); opacity: 0.38; }
+  50% { transform: translate3d(8%, 3%, 0) rotate(-8deg); opacity: 0.62; }
+}
+
+@keyframes dashboardLift {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .dashboard-shell {
@@ -186,11 +196,12 @@
 }
 
 .dashboard-shell::before {
+  animation: dashboardFloat 18s linear infinite;
   content: "";
   pointer-events: none;
   position: fixed;
   inset: 0;
-  opacity: 0.28;
+  opacity: 0.22;
   background-image:
     linear-gradient(color-mix(in oklch, var(--primary) 13%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in oklch, var(--primary) 13%, transparent) 1px, transparent 1px);
@@ -199,23 +210,40 @@
 }
 
 .dashboard-shell::after {
-  animation: dashboardFloat 9s ease-in-out infinite;
+  animation: dashboardSweep 12s ease-in-out infinite;
   content: "";
   pointer-events: none;
   position: fixed;
-  right: 7%;
-  top: 9%;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 9999px;
-  background: color-mix(in oklch, var(--chart-4) 24%, transparent);
-  filter: blur(58px);
+  left: 12%;
+  top: 5%;
+  width: 78vw;
+  height: 16rem;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, transparent, color-mix(in oklch, var(--primary) 14%, transparent), transparent),
+    linear-gradient(90deg, transparent, color-mix(in oklch, var(--chart-4) 18%, transparent), transparent);
+  filter: blur(42px);
 }
 
 .dashboard-sidebar-surface {
   box-shadow:
     0 24px 70px color-mix(in oklch, var(--primary) 18%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 0.62);
+}
+
+.dashboard-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-shell article,
+.dashboard-shell section {
+  animation: dashboardLift 0.55s ease both;
+}
+
+.dashboard-shell article:hover,
+.dashboard-shell section:hover {
+  transform: translateY(-2px);
 }
 
 
