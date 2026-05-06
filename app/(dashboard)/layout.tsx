@@ -109,7 +109,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <DashboardSidebar>
-          <main className="dashboard-shell min-h-svh flex-1 p-4 md:p-7">
+          <main className="dashboard-shell min-h-svh flex-1 p-4 md:p-7 rounded-xl">
             {children}
           </main>
         </DashboardSidebar>

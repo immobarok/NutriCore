@@ -188,7 +188,7 @@ function StatusPill({ value }: { value: string }) {
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto flex w-full flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-medium text-muted-foreground">
