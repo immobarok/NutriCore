@@ -163,11 +163,11 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
                           className="group relative rounded-lg text-sidebar-foreground/72 transition duration-300 hover:-translate-y-0.5 hover:shadow-sm data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-lg data-[active=true]:shadow-primary/20"
                         >
                           <Link href={item.href}>
-                            <Icon className="!size-5" />
+                            <Icon className="size-5!" />
                             <span>{item.title}</span>
                           </Link>
                         </SidebarMenuButton>
-                        <SidebarMenuBadge className="rounded-full bg-sidebar-accent px-2 text-[10px] font-bold text-sidebar-accent-foreground group-has-data-[active=true]/menu-item:bg-primary-foreground/18 group-has-data-[active=true]/menu-item:text-primary-foreground">
+                        <SidebarMenuBadge className="rounded-full bg-sidebar-accent px-2 text-[10px] font-bold text-sidebar-accent-foreground group-has-data-[active=true]/menu-item:bg-primary-foreground/18 group-has-data-[active=true]/menu-item:text-white!">
                           {item.badge}
                         </SidebarMenuBadge>
                       </SidebarMenuItem>

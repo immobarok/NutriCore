@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Lobster_Two } from "next/font/google";
+import { Geist } from "next/font/google";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
@@ -8,13 +8,6 @@ import "../globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const lobsterTwo = Lobster_Two({
-  variable: "--font-lobster-two",
-  subsets: ["latin"],
-  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -104,7 +97,7 @@ export default function RootLayout({
   const jsonLd = generateWebSiteJsonLd();
 
   return (
-    <html lang="en" className={lobsterTwo.variable} suppressHydrationWarning>
+    <html lang="en" className={geistSans.variable} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -112,7 +105,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${lobsterTwo.variable} antialiased`}
+        className={`${geistSans.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         <DashboardSidebar>
