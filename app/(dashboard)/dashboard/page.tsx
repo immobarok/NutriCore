@@ -1,4 +1,5 @@
 import {
+  Activity,
   BadgePercent,
   Banknote,
   Boxes,
@@ -18,6 +19,8 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react";
+
+import { WeeklyCommerceAreaChart } from "./_components/weekly-commerce-area-chart";
 
 const kpis = [
   {
@@ -236,6 +239,60 @@ export default function DashboardPage() {
             </article>
           );
         })}
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[1fr_430px]">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                <Activity className="size-4" />
+                Revenue pulse
+              </div>
+              <h2 className="mt-2 text-xl font-bold text-foreground">
+                Weekly commerce performance
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                A clean static chart surface for revenue, order volume, and conversion trends.
+              </p>
+            </div>
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+              Last 7 days
+            </span>
+          </div>
+
+          <WeeklyCommerceAreaChart />
+        </div>
+
+        <div className="rounded-2xl border border-border bg-primary p-5 text-primary-foreground shadow-xl shadow-primary/15">
+          <p className="text-sm font-semibold text-primary-foreground/70">
+            Conversion health
+          </p>
+          <div className="mx-auto mt-6 grid size-52 place-items-center rounded-full bg-[conic-gradient(var(--background)_0_67%,rgb(255_255_255_/_0.16)_67%_100%)]">
+            <div className="grid size-36 place-items-center rounded-full bg-primary text-center shadow-inner shadow-black/20">
+              <div>
+                <p className="text-4xl font-bold">67%</p>
+                <p className="text-xs font-semibold text-primary-foreground/65">
+                  checkout conversion
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+            <div className="rounded-xl bg-white/10 p-3">
+              <p className="text-lg font-bold">318</p>
+              <p className="text-xs text-primary-foreground/65">Carts</p>
+            </div>
+            <div className="rounded-xl bg-white/10 p-3">
+              <p className="text-lg font-bold">142</p>
+              <p className="text-xs text-primary-foreground/65">Codes</p>
+            </div>
+            <div className="rounded-xl bg-white/10 p-3">
+              <p className="text-lg font-bold">21</p>
+              <p className="text-xs text-primary-foreground/65">Pending</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.45fr_0.85fr]">

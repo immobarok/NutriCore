@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BadgePercent,
+  CreditCard,
   Home,
+  Layers3,
   LayoutDashboard,
-  Library,
-  Microscope,
   Package,
   ShoppingCart,
+  Star,
+  Tags,
+  UsersRound,
 } from "lucide-react";
 
 import {
@@ -30,24 +34,44 @@ const dashboardLinks = [
     icon: LayoutDashboard,
   },
   {
-    title: "Shop",
-    href: "/shop",
+    title: "Products",
+    href: "/dashboard/products",
     icon: Package,
   },
   {
-    title: "Cart",
-    href: "/cart",
+    title: "Categories",
+    href: "/dashboard/categories",
+    icon: Tags,
+  },
+  {
+    title: "Orders",
+    href: "/dashboard/orders",
     icon: ShoppingCart,
   },
   {
-    title: "Learn",
-    href: "/learn",
-    icon: Library,
+    title: "Users",
+    href: "/dashboard/users",
+    icon: UsersRound,
   },
   {
-    title: "Science",
-    href: "/science",
-    icon: Microscope,
+    title: "Reviews",
+    href: "/dashboard/reviews",
+    icon: Star,
+  },
+  {
+    title: "Marketing",
+    href: "/dashboard/marketing",
+    icon: BadgePercent,
+  },
+  {
+    title: "Payments",
+    href: "/dashboard/payments",
+    icon: CreditCard,
+  },
+  {
+    title: "Content",
+    href: "/dashboard/content",
+    icon: Layers3,
   },
 ];
 
@@ -60,7 +84,7 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
         collapsible="icon"
         variant="floating"
         className="left-4 top-1/2 h-[78svh] -translate-y-1/2 p-1.5"
-        containerClassName="rounded-xl shadow-xl shadow-primary/10"
+        containerClassName="dashboard-sidebar-surface rounded-2xl"
       >
         <div className="py-3" />
         <SidebarContent>
@@ -79,7 +103,7 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
                       <SidebarMenuButton
                         asChild
                         isActive={isActive}
-                        className="size-12 justify-center rounded-xl"
+                        className="relative size-12 justify-center rounded-xl text-sidebar-foreground/65 transition duration-300 hover:-translate-y-0.5 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-lg data-[active=true]:shadow-primary/25"
                       >
                         <Link href={item.href} aria-label={item.title}>
                           <Icon className="!size-6" />
@@ -98,7 +122,7 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                className="size-12 justify-center rounded-xl"
+                className="size-12 justify-center rounded-xl text-sidebar-foreground/65 transition duration-300 hover:-translate-y-0.5 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <Link href="/" aria-label="Home">
                   <Home className="!size-6" />

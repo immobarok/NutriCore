@@ -171,6 +171,54 @@
   animation: fadeIn 0.4s ease forwards;
 }
 
+@keyframes dashboardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.dashboard-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in oklch, var(--secondary) 72%, transparent) 0, transparent 32rem),
+    radial-gradient(circle at 92% 12%, color-mix(in oklch, var(--primary) 14%, transparent) 0, transparent 28rem),
+    linear-gradient(135deg, var(--background), color-mix(in oklch, var(--secondary) 34%, var(--background)));
+}
+
+.dashboard-shell::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--primary) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--primary) 13%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+.dashboard-shell::after {
+  animation: dashboardFloat 9s ease-in-out infinite;
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  right: 7%;
+  top: 9%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--chart-4) 24%, transparent);
+  filter: blur(58px);
+}
+
+.dashboard-sidebar-surface {
+  box-shadow:
+    0 24px 70px color-mix(in oklch, var(--primary) 18%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.62);
+}
+
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
