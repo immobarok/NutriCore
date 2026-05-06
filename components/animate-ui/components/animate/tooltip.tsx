@@ -15,6 +15,8 @@ function TooltipProvider({ children }: TooltipProviderProps) {
 
 type TooltipProps = {
   children: React.ReactNode;
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
 };
 
 function Tooltip({ children }: TooltipProps) {

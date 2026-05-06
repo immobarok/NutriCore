@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Lobster_Two } from "next/font/google";
+import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import "../globals.css";
 
@@ -114,7 +115,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${lobsterTwo.variable} antialiased`}
         suppressHydrationWarning
       >
-        {children}
+        <DashboardSidebar>
+          <main className="min-h-svh flex-1 bg-background p-4 md:p-6">
+            {children}
+          </main>
+        </DashboardSidebar>
       </body>
     </html>
   );

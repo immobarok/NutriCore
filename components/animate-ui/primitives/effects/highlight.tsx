@@ -18,6 +18,12 @@ function Highlight({
   children,
   containerClassName,
   className,
+  enabled: _enabled,
+  hover: _hover,
+  controlledItems: _controlledItems,
+  mode: _mode,
+  transition: _transition,
+  forceUpdateBounds: _forceUpdateBounds,
   ...props
 }: HighlightProps) {
   return (
@@ -38,7 +44,7 @@ function HighlightItem({
   activeClassName,
   className,
 }: HighlightItemProps) {
-  if (React.isValidElement(children)) {
+  if (React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
       className: cn(children.props.className, className, activeClassName),
     });
