@@ -44,7 +44,7 @@ export function ProductGallery({ videoSrc, images }: ProductGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[4/5] md:aspect-square rounded-3xl overflow-hidden bg-[#1a3c1a]">
+      <div className="relative aspect-4/5 md:aspect-square rounded-3xl overflow-hidden bg-[#1a3c1a]">
         <video
           autoPlay
           muted
@@ -57,12 +57,12 @@ export function ProductGallery({ videoSrc, images }: ProductGalleryProps) {
         </video>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-4 gap-3">
         {images.map((img, index) => (
           <button
             key={index}
             onClick={() => openLightbox(index)}
-            className="relative aspect-square rounded-2xl overflow-hidden bg-[#e8ebe3] group cursor-zoom-in"
+            className="relative h-20 w-20 md:h-40 md:w-40 rounded-sm md:rounded-2xl overflow-hidden bg-[#e8ebe3] group cursor-zoom-in"
           >
             <Image
               src={img}
