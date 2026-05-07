@@ -1,5 +1,10 @@
+import DS01BenefitsSection from "./benefits-section";
+import DS01CompareSection from "./compare-section";
+import HealthyGutSection from "./healthy-gut-section";
 import { ProductGallery } from "./product-gallery";
 import { ProductSidebar } from "./product-sidebar";
+import SustainableDeliverySection from "./sustainable-delivery-section";
+import TestingAndFAQSection from "./testing-and-faq-section";
 
 
 const product = {
@@ -38,13 +43,17 @@ export function ProductDetails() {
     <section className="w-full bg-[#fafaf8] py-12 md:py-20 mt-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-0">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <ProductGallery
-            videoSrc={product.videoSrc}
-            images={product.images}
-          />
+          <ProductGallery videoSrc={product.videoSrc} images={product.images} />
           <ProductSidebar product={product} />
         </div>
+        <div>
+          <HealthyGutSection />
+          <DS01BenefitsSection />
+        </div>
       </div>
+      <DS01CompareSection />
+      <SustainableDeliverySection />
+      <TestingAndFAQSection />
     </section>
   );
 }
