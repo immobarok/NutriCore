@@ -1,10 +1,4 @@
-import {
-  BadgeCheck,
-  Boxes,
-  ImageIcon,
-  PackagePlus,
-  Star,
-} from "lucide-react";
+import { BadgeCheck, Boxes, ImageIcon, PackagePlus, Star } from "lucide-react";
 
 import {
   AdminPageHeader,
@@ -33,10 +27,30 @@ export default function ProductsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Total products" value="86" detail="74 active" icon={Boxes} />
-        <MetricCard label="Low stock" value="12" detail="Needs action" icon={PackagePlus} />
-        <MetricCard label="Media assets" value="248" detail="Images/videos" icon={ImageIcon} />
-        <MetricCard label="Avg rating" value="4.8" detail="312 reviews" icon={Star} />
+        <MetricCard
+          label="Total products"
+          value="86"
+          detail="74 active"
+          icon={Boxes}
+        />
+        <MetricCard
+          label="Low stock"
+          value="12"
+          detail="Needs action"
+          icon={PackagePlus}
+        />
+        <MetricCard
+          label="Media assets"
+          value="248"
+          detail="Images/videos"
+          icon={ImageIcon}
+        />
+        <MetricCard
+          label="Avg rating"
+          value="4.8"
+          detail="312 reviews"
+          icon={Star}
+        />
       </div>
 
       <section className="grid gap-6 xl:grid-cols-[1.35fr_0.75fr]">
@@ -60,8 +74,12 @@ export default function ProductsPage() {
               <tbody>
                 {products.map(([name, category, price, stock, status]) => (
                   <tr key={name} className="bg-muted/45">
-                    <td className="rounded-l-xl px-3 py-4 font-semibold">{name}</td>
-                    <td className="px-3 py-4 text-muted-foreground">{category}</td>
+                    <td className="rounded-l-xl px-3 py-4 font-semibold">
+                      {name}
+                    </td>
+                    <td className="px-3 py-4 text-muted-foreground">
+                      {category}
+                    </td>
                     <td className="px-3 py-4 font-bold">{price}</td>
                     <td className="px-3 py-4">{stock}</td>
                     <td className="rounded-r-xl px-3 py-4">
@@ -86,7 +104,10 @@ export default function ProductsPage() {
               "Thumbnail image, video, gallery order",
               "Category relation and offer relation",
             ].map((item) => (
-              <div key={item} className="flex items-center gap-3 rounded-xl bg-background p-4">
+              <div
+                key={item}
+                className="flex items-center gap-3 rounded-xl bg-background p-4"
+              >
                 <BadgeCheck className="size-5 text-primary" />
                 <span className="text-sm font-semibold">{item}</span>
               </div>
