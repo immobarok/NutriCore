@@ -7,6 +7,7 @@ import {
   Boxes,
   ImageIcon,
   PackagePlus,
+  Plus,
   Star,
   X,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Sheet,
   SheetClose,
@@ -67,7 +69,7 @@ export default function ProductsPage() {
           <SheetOverlay className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm" />
           <SheetContent
             side="right"
-            className="z-50 flex h-dvh w-full max-w-xl flex-col border-l border-border bg-background shadow-2xl sm:max-w-2xl"
+            className="z-50 flex h-dvh w-full max-w-xl flex-col border-l border-border bg-background shadow-2xl sm:max-w-4xl"
           >
             <SheetHeader className="flex flex-row items-start justify-between gap-4 border-b border-border px-6 py-5">
               <div>
@@ -94,126 +96,7 @@ export default function ProductsPage() {
               className="flex min-h-0 flex-1 flex-col"
               onSubmit={(event) => event.preventDefault()}
             >
-              <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Product title" htmlFor="product-title">
-                    <Input
-                      id="product-title"
-                      name="title"
-                      placeholder="Daily Microbiome Blend"
-                    />
-                  </Field>
-                  <Field label="Slug" htmlFor="product-slug">
-                    <Input
-                      id="product-slug"
-                      name="slug"
-                      placeholder="daily-microbiome-blend"
-                    />
-                  </Field>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Category" htmlFor="product-category">
-                    <Select name="category">
-                      <SelectTrigger
-                        id="product-category"
-                        className="h-8 w-full"
-                      >
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="gut-health">Gut Health</SelectItem>
-                        <SelectItem value="cognitive-energy">Cognitive Energy</SelectItem>
-                        <SelectItem value="nutrition">Nutrition</SelectItem>
-                        <SelectItem value="recovery">Recovery</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                  <Field label="Badge" htmlFor="product-badge">
-                    <Input
-                      id="product-badge"
-                      name="badge"
-                      placeholder="Best seller"
-                    />
-                  </Field>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <Field label="Price" htmlFor="product-price">
-                    <Input
-                      id="product-price"
-                      name="price"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="48.00"
-                    />
-                  </Field>
-                  <Field label="Compare price" htmlFor="product-compare-price">
-                    <Input
-                      id="product-compare-price"
-                      name="compareAtPrice"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="58.00"
-                    />
-                  </Field>
-                  <Field label="Stock" htmlFor="product-stock">
-                    <Input
-                      id="product-stock"
-                      name="stock"
-                      type="number"
-                      min="0"
-                      placeholder="42"
-                    />
-                  </Field>
-                </div>
-
-                <Field label="Short description" htmlFor="product-short-description">
-                  <Input
-                    id="product-short-description"
-                    name="shortDescription"
-                    placeholder="Clinically informed daily probiotic support."
-                  />
-                </Field>
-
-                <Field label="Product details" htmlFor="product-details">
-                  <Textarea
-                    id="product-details"
-                    name="details"
-                    className="min-h-32"
-                    placeholder="Describe benefits, ingredients, dosage, usage guidance, and product notes."
-                  />
-                </Field>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Thumbnail image URL" htmlFor="product-thumbnail">
-                    <Input
-                      id="product-thumbnail"
-                      name="thumbnail"
-                      placeholder="/images/product.png"
-                    />
-                  </Field>
-                  <Field label="Video URL" htmlFor="product-video">
-                    <Input
-                      id="product-video"
-                      name="video"
-                      placeholder="/videos/product.mp4"
-                    />
-                  </Field>
-                </div>
-
-                <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
-                  <div>
-                    <Label htmlFor="product-active">Active product</Label>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Show this product in the storefront catalog.
-                    </p>
-                  </div>
-                  <Switch id="product-active" name="active" defaultChecked />
-                </div>
-              </div>
+              <ProductDetailsForm />
 
               <SheetFooter className="flex flex-col-reverse gap-3 border-t border-border px-6 py-4 sm:flex-row sm:justify-end">
                 <SheetClose asChild>
@@ -321,6 +204,660 @@ export default function ProductsPage() {
   );
 }
 
+function ProductDetailsForm() {
+  const [galleryImageCount, setGalleryImageCount] = useState(3);
+  const [benefitCount, setBenefitCount] = useState(3);
+  const [ingredientCount, setIngredientCount] = useState(3);
+  const [timelineCount, setTimelineCount] = useState(3);
+  const [descriptionBlockCount, setDescriptionBlockCount] = useState(2);
+  const [competitorCount, setCompetitorCount] = useState(3);
+  const [featureCount, setFeatureCount] = useState(3);
+  const [offerCount, setOfferCount] = useState(3);
+
+  return (
+    <Tabs defaultValue="core" className="min-h-0 flex-1">
+      <div className="border-b border-border px-6 py-3">
+        <TabsList className="h-auto w-full flex-wrap justify-start">
+          <TabsTrigger value="core">Core</TabsTrigger>
+          <TabsTrigger value="media">Media</TabsTrigger>
+          <TabsTrigger value="content">Content</TabsTrigger>
+          <TabsTrigger value="comparison">Compare</TabsTrigger>
+          <TabsTrigger value="commerce">Commerce</TabsTrigger>
+        </TabsList>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        <TabsContent value="core" className="m-0 space-y-6">
+          <FormSection
+            title="Product identity"
+            description="Fields from Product and Category relations."
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Product title" htmlFor="product-title">
+                <Input
+                  id="product-title"
+                  name="title"
+                  placeholder="Daily Microbiome Blend"
+                  required
+                />
+              </Field>
+              <Field label="Slug" htmlFor="product-slug">
+                <Input
+                  id="product-slug"
+                  name="slug"
+                  placeholder="daily-microbiome-blend"
+                  required
+                />
+              </Field>
+              <Field label="Category" htmlFor="product-category-id">
+                <Select name="categoryId" required>
+                  <SelectTrigger id="product-category-id" className="h-8 w-full">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="gut-health">Gut Health</SelectItem>
+                    <SelectItem value="cognitive-energy">
+                      Cognitive Energy
+                    </SelectItem>
+                    <SelectItem value="nutrition">Nutrition</SelectItem>
+                    <SelectItem value="recovery">Recovery</SelectItem>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field label="Badge" htmlFor="product-badge">
+                <Input
+                  id="product-badge"
+                  name="badge"
+                  placeholder="Clinically Studied"
+                />
+              </Field>
+            </div>
+
+            <Field label="Short description" htmlFor="product-short-description">
+              <Textarea
+                id="product-short-description"
+                name="shortDescription"
+                placeholder="Brief text for product cards and previews."
+              />
+            </Field>
+
+            <Field label="Main description" htmlFor="product-description">
+              <Textarea
+                id="product-description"
+                name="description"
+                className="min-h-40"
+                placeholder="Main HTML or markdown product description."
+                required
+              />
+            </Field>
+
+            <Field label="How to use" htmlFor="product-how-to-use">
+              <Textarea
+                id="product-how-to-use"
+                name="howToUse"
+                placeholder="Dosage, timing, usage guidance, and notes."
+              />
+            </Field>
+          </FormSection>
+
+          <FormSection title="Pricing and inventory">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Field label="Price" htmlFor="product-price">
+                <Input
+                  id="product-price"
+                  name="price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="48.00"
+                  required
+                />
+              </Field>
+              <Field label="Compare-at price" htmlFor="product-compare-price">
+                <Input
+                  id="product-compare-price"
+                  name="compareAtPrice"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="58.00"
+                />
+              </Field>
+              <Field label="Stock" htmlFor="product-stock">
+                <Input
+                  id="product-stock"
+                  name="stock"
+                  type="number"
+                  min="0"
+                  placeholder="42"
+                  defaultValue="0"
+                />
+              </Field>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Average rating" htmlFor="product-average-rating">
+                <Input
+                  id="product-average-rating"
+                  name="averageRating"
+                  type="number"
+                  min="0"
+                  max="5"
+                  step="0.1"
+                  defaultValue="0"
+                />
+              </Field>
+              <Field label="Total reviews" htmlFor="product-total-reviews">
+                <Input
+                  id="product-total-reviews"
+                  name="totalReviews"
+                  type="number"
+                  min="0"
+                  defaultValue="0"
+                />
+              </Field>
+            </div>
+
+            <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
+              <div>
+                <Label htmlFor="product-active">Active product</Label>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Show this product in the storefront catalog.
+                </p>
+              </div>
+              <Switch id="product-active" name="isActive" defaultChecked />
+            </div>
+          </FormSection>
+        </TabsContent>
+
+        <TabsContent value="media" className="m-0 space-y-6">
+          <FormSection
+            title="Primary media"
+            description="Fields from Product.thumbnailImage and Product.thumbnailVideo."
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Thumbnail image URL" htmlFor="product-thumbnail">
+                <Input
+                  id="product-thumbnail"
+                  name="thumbnailImage"
+                  placeholder="/images/product.png"
+                  required
+                />
+              </Field>
+              <Field label="Thumbnail video URL" htmlFor="product-video">
+                <Input
+                  id="product-video"
+                  name="thumbnailVideo"
+                  placeholder="/videos/product.mp4"
+                />
+              </Field>
+            </div>
+          </FormSection>
+
+          <RepeaterSection
+            title="Gallery images"
+            description="ProductImage rows: url, alt text, and sort order."
+            buttonLabel="Add gallery image"
+            onAdd={() => setGalleryImageCount((count) => count + 1)}
+          >
+            {Array.from({ length: galleryImageCount }, (_, index) => (
+              <RepeaterCard key={index} title={`Image ${index + 1}`}>
+                <div className="grid gap-4 sm:grid-cols-[1fr_1fr_120px]">
+                  <Field
+                    label="Image URL"
+                    htmlFor={`product-image-${index}-url`}
+                  >
+                    <Input
+                      id={`product-image-${index}-url`}
+                      name={`images.${index}.url`}
+                      placeholder="/images/product-gallery.png"
+                    />
+                  </Field>
+                  <Field label="Alt text" htmlFor={`product-image-${index}-alt`}>
+                    <Input
+                      id={`product-image-${index}-alt`}
+                      name={`images.${index}.alt`}
+                      placeholder="Bottle and capsule pack"
+                    />
+                  </Field>
+                  <Field label="Order" htmlFor={`product-image-${index}-order`}>
+                    <Input
+                      id={`product-image-${index}-order`}
+                      name={`images.${index}.order`}
+                      type="number"
+                      min="0"
+                      defaultValue={index}
+                    />
+                  </Field>
+                </div>
+              </RepeaterCard>
+            ))}
+          </RepeaterSection>
+        </TabsContent>
+
+        <TabsContent value="content" className="m-0 space-y-6">
+          <RepeaterSection
+            title="Benefits"
+            description="ProductBenefit rows for the detail page."
+            buttonLabel="Add benefit"
+            onAdd={() => setBenefitCount((count) => count + 1)}
+          >
+            {Array.from({ length: benefitCount }, (_, index) => (
+              <RepeaterCard key={index} title={`Benefit ${index + 1}`}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Title" htmlFor={`benefit-${index}-title`}>
+                    <Input
+                      id={`benefit-${index}-title`}
+                      name={`benefits.${index}.title`}
+                      placeholder="Sustained Energy"
+                    />
+                  </Field>
+                  <Field label="Icon" htmlFor={`benefit-${index}-icon`}>
+                    <Input
+                      id={`benefit-${index}-icon`}
+                      name={`benefits.${index}.icon`}
+                      placeholder="Zap or /icons/energy.svg"
+                    />
+                  </Field>
+                </div>
+                <Field
+                  label="Description"
+                  htmlFor={`benefit-${index}-description`}
+                >
+                  <Textarea
+                    id={`benefit-${index}-description`}
+                    name={`benefits.${index}.description`}
+                    placeholder="Explain the customer benefit."
+                  />
+                </Field>
+              </RepeaterCard>
+            ))}
+          </RepeaterSection>
+
+          <RepeaterSection
+            title="Ingredients"
+            description="Ingredient rows including molecular imagery and activation timeline."
+            buttonLabel="Add ingredient"
+            onAdd={() => setIngredientCount((count) => count + 1)}
+          >
+            {Array.from({ length: ingredientCount }, (_, index) => (
+              <RepeaterCard key={index} title={`Ingredient ${index + 1}`}>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <Field label="Name" htmlFor={`ingredient-${index}-name`}>
+                    <Input
+                      id={`ingredient-${index}-name`}
+                      name={`ingredients.${index}.name`}
+                      placeholder="SoWell Methylliberine"
+                    />
+                  </Field>
+                  <Field
+                    label="Molecular image"
+                    htmlFor={`ingredient-${index}-molecular-image`}
+                  >
+                    <Input
+                      id={`ingredient-${index}-molecular-image`}
+                      name={`ingredients.${index}.molecularImage`}
+                      placeholder="/images/molecule.svg"
+                    />
+                  </Field>
+                  <Field
+                    label="Activation timeline"
+                    htmlFor={`ingredient-${index}-activation`}
+                  >
+                    <Input
+                      id={`ingredient-${index}-activation`}
+                      name={`ingredients.${index}.activationTimeline`}
+                      placeholder="Reaches peak efficacy within 1 hour"
+                    />
+                  </Field>
+                </div>
+                <Field
+                  label="Description"
+                  htmlFor={`ingredient-${index}-description`}
+                >
+                  <Textarea
+                    id={`ingredient-${index}-description`}
+                    name={`ingredients.${index}.description`}
+                    placeholder="Describe the ingredient and its role."
+                  />
+                </Field>
+              </RepeaterCard>
+            ))}
+          </RepeaterSection>
+
+          <RepeaterSection
+            title="Time-based benefits"
+            description="Week or day milestones for the detail page timeline."
+            buttonLabel="Add timeline item"
+            onAdd={() => setTimelineCount((count) => count + 1)}
+          >
+            {Array.from({ length: timelineCount }, (_, index) => (
+              <RepeaterCard key={index} title={`Timeline item ${index + 1}`}>
+                <div className="grid gap-4 sm:grid-cols-[120px_1fr_120px]">
+                  <Field label="Label" htmlFor={`timeline-${index}-label`}>
+                    <Input
+                      id={`timeline-${index}-label`}
+                      name={`timeBasedBenefits.${index}.weekLabel`}
+                      placeholder="Week 1"
+                    />
+                  </Field>
+                  <Field label="Title" htmlFor={`timeline-${index}-title`}>
+                    <Input
+                      id={`timeline-${index}-title`}
+                      name={`timeBasedBenefits.${index}.title`}
+                      placeholder="Noticeable focus support"
+                    />
+                  </Field>
+                  <Field label="Order" htmlFor={`timeline-${index}-order`}>
+                    <Input
+                      id={`timeline-${index}-order`}
+                      name={`timeBasedBenefits.${index}.order`}
+                      type="number"
+                      min="0"
+                      defaultValue={index}
+                    />
+                  </Field>
+                </div>
+                <Field
+                  label="Description"
+                  htmlFor={`timeline-${index}-description`}
+                >
+                  <Textarea
+                    id={`timeline-${index}-description`}
+                    name={`timeBasedBenefits.${index}.description`}
+                    placeholder="Describe what the customer can expect."
+                  />
+                </Field>
+              </RepeaterCard>
+            ))}
+          </RepeaterSection>
+
+          <RepeaterSection
+            title="Additional descriptions"
+            description="Icon and text blocks for extra product detail sections."
+            buttonLabel="Add description block"
+            onAdd={() => setDescriptionBlockCount((count) => count + 1)}
+          >
+            {Array.from({ length: descriptionBlockCount }, (_, index) => (
+              <RepeaterCard key={index} title={`Description block ${index + 1}`}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field
+                    label="Icon"
+                    htmlFor={`additional-description-${index}-icon`}
+                  >
+                    <Input
+                      id={`additional-description-${index}-icon`}
+                      name={`additionalDescriptions.${index}.icon`}
+                      placeholder="Shield or /icons/shield.svg"
+                    />
+                  </Field>
+                  <Field
+                    label="Title"
+                    htmlFor={`additional-description-${index}-title`}
+                  >
+                    <Input
+                      id={`additional-description-${index}-title`}
+                      name={`additionalDescriptions.${index}.title`}
+                      placeholder="Clinically backed"
+                    />
+                  </Field>
+                </div>
+                <Field
+                  label="Description"
+                  htmlFor={`additional-description-${index}-description`}
+                >
+                  <Textarea
+                    id={`additional-description-${index}-description`}
+                    name={`additionalDescriptions.${index}.description`}
+                    placeholder="Add supporting text for this block."
+                  />
+                </Field>
+              </RepeaterCard>
+            ))}
+          </RepeaterSection>
+        </TabsContent>
+
+        <TabsContent value="comparison" className="m-0 space-y-6">
+          <FormSection
+            title="Comparison table"
+            description="ProductComparison with competitor columns, feature rows, and matrix values."
+          >
+            <RepeaterCard title="Competitors">
+              {Array.from({ length: competitorCount }, (_, index) => (
+                <div
+                  key={index}
+                  className="grid gap-4 border-b border-border pb-4 last:border-b-0 last:pb-0 sm:grid-cols-[1fr_1fr_120px]"
+                >
+                  <Field
+                    label={`Competitor ${index + 1}`}
+                    htmlFor={`comparison-competitor-${index}-name`}
+                  >
+                    <Input
+                      id={`comparison-competitor-${index}-name`}
+                      name={`comparison.competitors.${index}.name`}
+                      placeholder="Energy Drinks"
+                    />
+                  </Field>
+                  <Field
+                    label="Logo"
+                    htmlFor={`comparison-competitor-${index}-logo`}
+                  >
+                    <Input
+                      id={`comparison-competitor-${index}-logo`}
+                      name={`comparison.competitors.${index}.logo`}
+                      placeholder="/logos/energy.svg"
+                    />
+                  </Field>
+                  <Field
+                    label="Order"
+                    htmlFor={`comparison-competitor-${index}-order`}
+                  >
+                    <Input
+                      id={`comparison-competitor-${index}-order`}
+                      name={`comparison.competitors.${index}.order`}
+                      type="number"
+                      min="0"
+                      defaultValue={index}
+                    />
+                  </Field>
+                </div>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => setCompetitorCount((count) => count + 1)}
+              >
+                <Plus className="size-4" />
+                Add competitor
+              </Button>
+            </RepeaterCard>
+
+            <RepeaterCard title="Feature matrix">
+              {Array.from({ length: featureCount }, (_, featureIndex) => (
+                <div
+                  key={featureIndex}
+                  className="grid gap-4 border-b border-border pb-4 last:border-b-0 last:pb-0 lg:grid-cols-[1fr_120px_1fr]"
+                >
+                  <Field
+                    label={`Feature ${featureIndex + 1}`}
+                    htmlFor={`comparison-feature-${featureIndex}-name`}
+                  >
+                    <Input
+                      id={`comparison-feature-${featureIndex}-name`}
+                      name={`comparison.features.${featureIndex}.name`}
+                      placeholder="Fast-acting energy within 1 hour"
+                    />
+                  </Field>
+                  <Field
+                    label="Order"
+                    htmlFor={`comparison-feature-${featureIndex}-order`}
+                  >
+                    <Input
+                      id={`comparison-feature-${featureIndex}-order`}
+                      name={`comparison.features.${featureIndex}.order`}
+                      type="number"
+                      min="0"
+                      defaultValue={featureIndex}
+                    />
+                  </Field>
+                  <div className="grid gap-2">
+                    <Label>Feature availability</Label>
+                    <div className="grid gap-2 rounded-lg border border-border bg-background p-3">
+                      {Array.from(
+                        { length: competitorCount },
+                        (_, competitorIndex) => (
+                        <ToggleRow
+                          key={competitorIndex}
+                          id={`comparison-value-${featureIndex}-${competitorIndex}`}
+                          label={`Competitor ${competitorIndex + 1}`}
+                          name={`comparison.values.${featureIndex}.${competitorIndex}.hasFeature`}
+                        />
+                        ),
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => setFeatureCount((count) => count + 1)}
+              >
+                <Plus className="size-4" />
+                Add feature
+              </Button>
+            </RepeaterCard>
+          </FormSection>
+        </TabsContent>
+
+        <TabsContent value="commerce" className="m-0 space-y-6">
+          <FormSection
+            title="Offer assignment"
+            description="ProductOffer links existing product discounts to this product."
+          >
+            {Array.from({ length: offerCount }, (_, index) => (
+              <div
+                key={index}
+                className="grid gap-4 rounded-lg border border-border bg-card p-4 sm:grid-cols-[1fr_auto]"
+              >
+                <Field label={`Offer ${index + 1}`} htmlFor={`offer-${index}`}>
+                  <Select name={`offers.${index}.offerId`}>
+                    <SelectTrigger id={`offer-${index}`} className="h-8 w-full">
+                      <SelectValue placeholder="Select offer" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="summer-sale">Summer Sale</SelectItem>
+                      <SelectItem value="bundle-boost">Bundle Boost</SelectItem>
+                      <SelectItem value="focus20">FOCUS20</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+                <ToggleRow
+                  id={`offer-${index}-enabled`}
+                  label="Assign"
+                  name={`offers.${index}.enabled`}
+                />
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              onClick={() => setOfferCount((count) => count + 1)}
+            >
+              <Plus className="size-4" />
+              Add offer assignment
+            </Button>
+          </FormSection>
+
+          <FormSection
+            title="Admin notes"
+            description="Non-schema helper fields for preparing database writes."
+          >
+            <Field label="Source product id" htmlFor="source-product-id">
+              <Input
+                id="source-product-id"
+                name="sourceProductId"
+                placeholder="Use when duplicating an existing product"
+              />
+            </Field>
+            <Field label="Publishing notes" htmlFor="publishing-notes">
+              <Textarea
+                id="publishing-notes"
+                name="publishingNotes"
+                placeholder="Internal launch notes, content gaps, or media tasks."
+              />
+            </Field>
+          </FormSection>
+        </TabsContent>
+      </div>
+    </Tabs>
+  );
+}
+
+function FormSection({
+  children,
+  description,
+  title,
+}: {
+  children: ReactNode;
+  description?: string;
+  title: string;
+}) {
+  return (
+    <section className="space-y-4 rounded-xl border border-border bg-card/60 p-4">
+      <div>
+        <h3 className="text-base font-bold text-foreground">{title}</h3>
+        {description ? (
+          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+        ) : null}
+      </div>
+      <div className="space-y-4">{children}</div>
+    </section>
+  );
+}
+
+function RepeaterSection({
+  buttonLabel,
+  children,
+  description,
+  onAdd,
+  title,
+}: {
+  buttonLabel: string;
+  children: ReactNode;
+  description: string;
+  onAdd: () => void;
+  title: string;
+}) {
+  return (
+    <FormSection title={title} description={description}>
+      <div className="space-y-4">{children}</div>
+      <Button type="button" variant="outline" className="w-full" onClick={onAdd}>
+        <Plus className="size-4" />
+        {buttonLabel}
+      </Button>
+    </FormSection>
+  );
+}
+
+function RepeaterCard({
+  children,
+  title,
+}: {
+  children: ReactNode;
+  title: string;
+}) {
+  return (
+    <div className="space-y-4 rounded-lg border border-border bg-background p-4">
+      <p className="text-sm font-semibold text-foreground">{title}</p>
+      {children}
+    </div>
+  );
+}
+
 function Field({
   children,
   htmlFor,
@@ -334,6 +871,25 @@ function Field({
     <div className="grid gap-2">
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
+    </div>
+  );
+}
+
+function ToggleRow({
+  id,
+  label,
+  name,
+}: {
+  id: string;
+  label: string;
+  name: string;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <Label htmlFor={id} className="text-sm text-muted-foreground">
+        {label}
+      </Label>
+      <Switch id={id} name={name} />
     </div>
   );
 }
