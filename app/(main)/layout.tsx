@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Lobster_Two } from "next/font/google";
+import { Geist, Lobster_Two } from "next/font/google";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import "../globals.css";
 import { Header } from "@/components/layout/header";
@@ -94,7 +94,11 @@ export default function RootLayout({
     const jsonLd = generateWebSiteJsonLd();
 
     return (
-        <html lang="en" className={lobsterTwo.variable} suppressHydrationWarning>
+        <html
+            lang="en"
+            className={`${geistSans.variable} ${lobsterTwo.variable}`}
+            suppressHydrationWarning
+        >
             <head>
                 <script
                     type="application/ld+json"
@@ -102,7 +106,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${geistSans.variable} ${lobsterTwo.variable} antialiased`}
+                className="font-sans antialiased"
                 suppressHydrationWarning
             >
                 <Header />
@@ -112,4 +116,3 @@ export default function RootLayout({
         </html>
     );
 }
-

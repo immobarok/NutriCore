@@ -50,7 +50,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         </div>
 
         {/* Rating */}
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2 text-md">
           <span className="font-semibold text-[#1a3c1a]">{product.rating}</span>
           <div className="flex items-center">
             {[...Array(5)].map((_, i) => (
@@ -70,7 +70,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
       </div>
 
       {/* Description */}
-      <p className="text-sm text-[#1a3c1a]/70 leading-relaxed">
+      <p className="text-md font-medium text-primary leading-relaxed">
         {product.description}
       </p>
 
@@ -84,7 +84,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         </span>
       </div>
 
-      <p className="text-xs text-[#1a3c1a]/60 -mt-3">
+      <p className="text-sm text-[#1a3c1a]/60 -mt-3">
         30-day supply delivered monthly. Pause or cancel anytime.
       </p>
 
@@ -97,19 +97,19 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         {isSubmitting ? "Processing..." : "Start Now"}
       </Button>
 
-      <p className="text-xs text-center text-[#1a3c1a]/40 -mt-3">
+      <p className="text-xs text-center text-[#1a3c1a]/70 -mt-3">
         30-day risk-free guarantee. Free US shipping.
       </p>
 
       {/* Accordions */}
       <div className="space-y-0 pt-2">
         <Collapsible open={benefitsOpen} onOpenChange={setBenefitsOpen}>
-          <CollapsibleTrigger className="flex w-full items-center justify-between py-4 text-sm font-semibold text-[#1a3c1a] border-b border-[#1a3c1a]/10 hover:opacity-70 transition-opacity">
+          <CollapsibleTrigger className="flex w-full items-center justify-between py-4 text-md font-semibold text-[#1a3c1a] border-b border-[#1a3c1a]/10 hover:opacity-70 transition-opacity">
             Benefits*
             {benefitsOpen ? (
-              <Minus className="w-4 h-4 text-[#1a3c1a]" />
+              <Minus className="w-4 h-4 text-primary" />
             ) : (
-              <Plus className="w-4 h-4 text-[#1a3c1a]" />
+              <Plus className="w-4 h-4 text-primary" />
             )}
           </CollapsibleTrigger>
           <CollapsibleContent className="py-4">
@@ -117,7 +117,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
               {product.benefits.map((benefit, i) => (
                 <li
                   key={i}
-                  className="text-sm text-[#1a3c1a]/70 flex items-start gap-2"
+                  className="text-md text-[#1a3c1a] flex items-start gap-2"
                 >
                   <span className="text-[#1a3c1a] mt-1">•</span>
                   {benefit}
@@ -126,7 +126,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
             </ul>
             <Link
               href="#"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1a3c1a] mt-5 hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-md font-medium text-[#1a3c1a] mt-5 hover:underline underline-offset-4"
             >
               View Clinical Trials
               <ArrowRight className="w-3.5 h-3.5" />
@@ -135,7 +135,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         </Collapsible>
 
         <Collapsible open={ingredientsOpen} onOpenChange={setIngredientsOpen}>
-          <CollapsibleTrigger className="flex w-full items-center justify-between py-4 text-sm font-semibold text-[#1a3c1a] border-b border-[#1a3c1a]/10 hover:opacity-70 transition-opacity">
+          <CollapsibleTrigger className="flex w-full items-center justify-between py-4 text-md font-semibold text-[#1a3c1a] border-b border-[#1a3c1a]/10 hover:opacity-70 transition-opacity">
             Ingredients
             {ingredientsOpen ? (
               <Minus className="w-4 h-4 text-[#1a3c1a]" />
@@ -144,7 +144,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
             )}
           </CollapsibleTrigger>
           <CollapsibleContent className="py-4">
-            <p className="text-sm text-[#1a3c1a]/70 leading-relaxed">
+            <p className="text-md text-[#1a3c1a] leading-relaxed">
               DS-01® contains 24 clinically and scientifically studied probiotic
               strains alongside a polyphenol-based prebiotic. Formulated without
               animal-derived ingredients, allergens, or preservatives.
@@ -154,7 +154,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
       </div>
 
       {/* Bundle Upsell */}
-      <div className="flex items-start gap-4 p-4 rounded-2xl border border-[#1a3c1a]/10 bg-white/50">
+      <div className="flex items-start gap-4 p-8 rounded-2xl border border-gray-100 bg-[#f6f7f0]">
         <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#e8ebe3] flex-shrink-0">
           <Image
             src={product.bundleImage}
@@ -166,15 +166,15 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
           />
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="text-sm font-semibold text-[#1a3c1a]">
+          <h4 className="text-md font-semibold text-[#1a3c1a]">
             Bundle + Save 25%
           </h4>
-          <p className="text-xs text-[#1a3c1a]/60 mt-1 leading-relaxed">
+          <p className="text-xs text-[#1a3c1a]/80 mt-1 leading-relaxed">
             Add DM-02™ Daily Multivitamin to your routine and save on your first
             order.
           </p>
           <div className="flex items-center gap-2 mt-2">
-            <span className="text-sm font-semibold text-[#1a3c1a]">
+            <span className="text-sm font-semibold text-primary">
               {product.bundlePrice}
             </span>
             <span className="text-xs text-[#1a3c1a]/40 line-through">
@@ -184,7 +184,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         </div>
         <Button
           variant="outline"
-          className="rounded-full px-5 py-1.5 h-auto text-xs font-semibold border-[#1a3c1a]/20 text-[#1a3c1a] hover:bg-[#1a3c1a] hover:text-white transition-colors flex-shrink-0"
+          className="rounded-full px-5 py-1.5 h-auto text-md font-semibold border-[#1a3c1a]/20 text-[#1a3c1a] hover:bg-[#1a3c1a] hover:text-white transition-colors flex-shrink-0"
         >
           Add
         </Button>
