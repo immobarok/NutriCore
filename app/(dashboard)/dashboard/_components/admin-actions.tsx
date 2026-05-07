@@ -10,6 +10,7 @@ type AdminActionButtonProps = ComponentProps<"button"> & {
   action: string;
   description?: string;
   href?: string;
+  onClick?: () => void;
   children: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function AdminActionButton({
   action,
   description,
   href,
+  onClick,
   children,
   className,
   ...props
@@ -31,12 +33,16 @@ export function AdminActionButton({
         className,
       )}
       onClick={() => {
-        toast.success(action, {
-          description: description ?? "The admin action is ready to continue.",
-        });
+        if (onClick) {
+          onClick();
+        } else {
+          toast.success(action, {
+            description: description ?? "The admin action is ready to continue.",
+          });
 
-        if (href) {
-          router.push(href);
+          if (href) {
+            router.push(href);
+          }
         }
       }}
       {...props}

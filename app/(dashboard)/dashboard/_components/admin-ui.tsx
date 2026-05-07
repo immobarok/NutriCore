@@ -9,6 +9,7 @@ type AdminPageHeaderProps = {
   description: string;
   action?: string;
   actionHref?: string;
+  onActionClick?: () => void;
 };
 
 export function AdminPageHeader({
@@ -17,6 +18,7 @@ export function AdminPageHeader({
   description,
   action,
   actionHref,
+  onActionClick,
 }: AdminPageHeaderProps) {
   return (
     <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -48,7 +50,8 @@ export function AdminPageHeader({
         {action ? (
           <AdminActionButton
             action={action}
-            href={actionHref}
+            href={onActionClick ? undefined : actionHref}
+            onClick={onActionClick}
             className="h-11 bg-primary px-5 text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
           >
             {action}
@@ -68,7 +71,7 @@ type MetricCardProps = {
 
 export function MetricCard({ label, value, detail, icon: Icon }: MetricCardProps) {
   return (
-    <article className="rounded-xl border border-border bg-card p-5 shadow-sm">
+    <article className="rounded-xl border border-border bg-gradient-to-br from-card to-card/50 p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex size-11 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
           <Icon className="size-5" />
@@ -97,7 +100,7 @@ export function SectionCard({
   actionHref?: string;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+    <section className="rounded-2xl border border-border bg-gradient-to-t from-card to-card/60 p-5 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-foreground">{title}</h2>
