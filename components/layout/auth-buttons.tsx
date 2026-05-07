@@ -22,7 +22,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
 
   const handleSignIn = () => {
     startTransition(() => {
-      router.push("/sign-in");
+      router.push("/signin");
     });
   };
 
@@ -87,7 +87,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   return (
     <div className="flex items-center gap-4">
       <Link
-        href="/sign-in"
+        href="/signin"
         onClick={(e) => {
           e.preventDefault();
           handleSignIn();

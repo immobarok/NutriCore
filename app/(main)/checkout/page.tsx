@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  CreditCard,
   LockKeyhole,
   MapPin,
   ShieldCheck,
@@ -149,49 +148,19 @@ export default function CheckoutPage() {
               </section>
 
               <section className="rounded-3xl border border-[#1a3c1a]/5 bg-white p-6 shadow-sm md:p-8">
-                <div className="mb-6 flex items-center gap-3">
+                <div className="flex items-center gap-3">
                   <div className="flex size-10 items-center justify-center rounded-2xl bg-[#d4f291]/35 text-[#1a3c1a]">
-                    <CreditCard className="size-5" />
+                    <LockKeyhole className="size-5" />
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-[#1a3c1a]">
-                      Payment
+                      Stripe payment
                     </h2>
                     <p className="text-sm text-[#1a3c1a]/45">
-                      Your card is charged after you review the subscription.
+                      Payment details are collected securely on Stripe after
+                      you continue.
                     </p>
                   </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <Field label="Card number">
-                      <input
-                        className={inputClass}
-                        type="text"
-                        inputMode="numeric"
-                        placeholder="1234 1234 1234 1234"
-                        required
-                      />
-                    </Field>
-                  </div>
-                  <Field label="Expiration">
-                    <input
-                      className={inputClass}
-                      type="text"
-                      placeholder="MM / YY"
-                      required
-                    />
-                  </Field>
-                  <Field label="CVC">
-                    <input
-                      className={inputClass}
-                      type="text"
-                      inputMode="numeric"
-                      placeholder="CVC"
-                      required
-                    />
-                  </Field>
                 </div>
               </section>
             </div>
@@ -274,7 +243,7 @@ export default function CheckoutPage() {
                 form="checkout-form"
                 className="mt-8 flex w-full items-center justify-center rounded-full bg-[#1a3c1a] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#142e14]"
               >
-                Place order
+                Continue to Stripe
               </button>
 
               <div className="mt-6 space-y-3 border-t border-[#1a3c1a]/5 pt-6">

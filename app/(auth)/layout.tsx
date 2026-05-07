@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Leaf } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface AuthSplitLayoutProps {
   children: ReactNode;
@@ -30,9 +31,11 @@ export function AuthSplitLayout({
         )}
       >
         <div className="absolute inset-0 bg-primary/10 z-10" />
-        <img
+        <Image
           src={imageSrc}
           alt={imageAlt}
+          width={1000}
+          height={1000}
           className="absolute inset-0 w-full h-full object-cover"
         />
         {/* Overlay Content */}
@@ -48,7 +51,7 @@ export function AuthSplitLayout({
           
           <div className="space-y-4 animate-fade-in">
             <blockquote className="font-heading text-3xl leading-relaxed">
-              "Nature does not hurry, yet everything is accomplished."
+              &quot;Nature does not hurry, yet everything is accomplished.&quot;
             </blockquote>
             <p className="text-primary-foreground/80 font-sans">
               Join our community of mindful creators.
