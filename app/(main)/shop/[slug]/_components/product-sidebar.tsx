@@ -184,7 +184,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         </div>
         <Button
           variant="outline"
-          className="rounded-full px-5 py-1.5 h-auto text-md font-semibold border-[#1a3c1a]/20 text-[#1a3c1a] hover:bg-[#1a3c1a] hover:text-white transition-colors flex-shrink-0"
+          className="rounded-full px-5 py-1.5 h-auto text-md font-semibold border-[#1a3c1a]/20 text-[#1a3c1a] hover:bg-[#1a3c1a] hover:text-white transition-colors shrink-0"
         >
           Add
         </Button>
