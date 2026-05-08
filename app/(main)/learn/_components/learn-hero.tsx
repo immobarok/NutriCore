@@ -18,29 +18,26 @@ export function LearnHero() {
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section
-      ref={containerRef}
-      className="relative h-[100vh] overflow-hidden"
-    >
+    <section ref={containerRef} className="relative h-[100vh] overflow-hidden">
       {/* Background Image with Parallax */}
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1920&h=1080&fit=crop&q=80"
+          src="https://i.ibb.co.com/wNTXt5y1/Chat-GPT-Image-May-8-2026-06-03-03-AM.png"
           alt="Green leaf texture on white"
           fill
           className="object-cover"
           priority
           unoptimized
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a3c1a] via-[#1a3c1a]/60 to-[#1a3c1a]/20" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#1a3c1a]/10 via-[#1a3c1a]/20 to-[#1a3c1a]/0" />
       </motion.div>
 
       {/* Content */}
       <motion.div
         style={{ opacity }}
-        className="relative h-full container mx-auto px-6 sm:px-8 lg:px-4 flex flex-col justify-end pb-16 md:pb-24"
+        className="relative h-full container mx-auto px-6 sm:px-8 lg:px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-end lg:items-center pb-16 md:pb-24"
       >
-        <div className="max-w-3xl">
+        <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -59,7 +56,8 @@ export function LearnHero() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[0.95] tracking-tight mb-6"
           >
-            The Invisible <span className="text-[#d4f291]">Ecosystem</span><br />
+            The Invisible <span className="text-[#d4f291]">Ecosystem</span>
+            <br />
             Inside You
           </motion.h1>
 
@@ -69,7 +67,8 @@ export function LearnHero() {
             transition={{ duration: 0.7, delay: 0.5 }}
             className="text-lg text-white/60 max-w-xl mb-8 leading-relaxed"
           >
-            A visual journey through the 38 trillion microbes that shape your digestion, immunity, mood, and skin — and how to keep them thriving.
+            A visual journey through the 38 trillion microbes that shape your
+            digestion, immunity, mood, and skin — and how to keep them thriving.
           </motion.p>
 
           <motion.div
@@ -93,6 +92,31 @@ export function LearnHero() {
             </button>
           </motion.div>
         </div>
+
+        {/* Video Column */}
+        <motion.div
+          initial={{ opacity: 0, x: 40, scale: 0.95 }}
+          animate={isInView ? { opacity: 1, x: 0, scale: 1 } : {}}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="relative hidden lg:block"
+        >
+          <div className="relative ">
+            <video
+              src="/videos/ds-06.webm"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 " />
+            <div className="absolute inset-0 rounded-2xl pointer-events-none" />
+          </div>
+
+          {/* Decorative glow behind video */}
+          <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#d4f291]/10 blur-[80px] rounded-full pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-white/5 blur-[100px] rounded-full pointer-events-none" />
+        </motion.div>
       </motion.div>
 
       {/* Scroll indicator */}
