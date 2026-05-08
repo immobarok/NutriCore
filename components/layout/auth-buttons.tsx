@@ -25,7 +25,6 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
     startTransition(() => router.push("/cart"));
   };
 
-  // Mobile variant
   if (variant === "mobile") {
     return (
       <div className="mt-auto pb-8 space-y-3">
@@ -48,7 +47,6 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
     );
   }
 
-  // Hero variant
   if (variant === "hero") {
     return (
       <div className="flex flex-wrap items-center gap-4">
@@ -79,10 +77,10 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
       <button
         onClick={handleGetStarted}
         className={cn(
-          "flex items-center gap-2.5 rounded-full backdrop-blur-md border px-4 py-2 transition-all duration-300 group",
+          "flex items-center gap-2.5 rounded-full backdrop-blur-md border px-4 py-2 transition-all duration-500 group",
           isWhite
-            ? "bg-white/10 border-white/10 hover:bg-white/20 text-white"
-            : "bg-black/5 border-black/5 hover:bg-black/10 text-[#1a3c1a]"
+            ? "bg-white/10 border-white/20 hover:bg-white/20 text-white"
+            : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
         )}
       >
         <Lock className="h-3.5 w-3.5 opacity-70" />
@@ -96,10 +94,10 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
       <button
         onClick={handleSignIn}
         className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md border transition-all duration-300",
+          "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md border transition-all duration-500",
           isWhite
-            ? "bg-white/10 border-white/10 hover:bg-white/20 text-white"
-            : "bg-black/5 border-black/5 hover:bg-black/10 text-[#1a3c1a]"
+            ? "bg-white/10 border-white/20 hover:bg-white/20 text-white"
+            : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
         )}
       >
         <User className="h-4 w-4" />
