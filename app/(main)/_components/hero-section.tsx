@@ -1,9 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import {
-  RippleButton,
-  RippleButtonRipples,
-} from "@/components/animate-ui/primitives/buttons/ripple";
 import { ScienceBackedCard } from "./ScienceBackedSection";
 
 export function HeroSection() {
@@ -11,8 +6,8 @@ export function HeroSection() {
     <section className="w-full relative overflow-hidden">
       <div className="container mx-auto px-4 min-h-screen relative z-10 flex items-center">
         {/* Left Content — vertically centered */}
-        <div className="w-full max-w-4xl px-4 lg:pr-80 py-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium text-primary mb-6">
+        <div className="w-full max-w-4xl px-4 md:px-0 lg:pr-80 py-10">
+          <div className="inline-flex items-center gap-2 px-0 py-1 rounded-full text-xs font-medium text-primary mb-6">
             <Link
               href="/quiz"
               className="px-1.5 py-0.5 rounded-full border border-primary text-[16px] font-medium cursor-pointer hover:bg-primary/10 transition-colors"
