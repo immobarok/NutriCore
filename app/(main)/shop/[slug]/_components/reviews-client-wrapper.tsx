@@ -3,8 +3,8 @@
 import { useState, useMemo } from "react";
 import ReviewFilters from "./review-filters";
 import ReviewCard from "./review-card";
-import Pagination from "./pagination";
 import { Review } from "./data";
+import Pagination from "./pagination";
 
 interface ReviewsClientWrapperProps {
   reviews: Review[];
