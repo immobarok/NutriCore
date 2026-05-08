@@ -18,6 +18,7 @@ const navLinks = [
   { href: "/shop", label: "Shop" },
   { href: "/science", label: "Science" },
   { href: "/learn", label: "Learn" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function MobileNav() {

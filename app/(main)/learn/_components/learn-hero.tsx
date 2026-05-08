@@ -49,7 +49,7 @@ export function LearnHero() {
             </span>
             <span className="text-xs text-white/50">12 min read</span>
           </motion.div>
-
+    
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
