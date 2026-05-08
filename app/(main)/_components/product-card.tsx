@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Product } from "../types/product";
+import { RippleButton } from "@/components/animate-ui/components/buttons/ripple";
 
 interface ProductCardProps {
   product: Product;
@@ -102,17 +102,17 @@ export function ProductCard({ product, isActive, onMouseEnter }: ProductCardProp
 
       {/* Footer */}
       <div className="flex flex-col items-center gap-3 pb-7 px-6">
-        <Button
+        <RippleButton
           asChild
-          className="rounded-full px-7 py-2 h-auto text-sm font-semibold transition-all duration-200"
+          className="rounded-full px-7 py-2 h-auto text-sm font-semibold transition-all duration-200 hover:bg-white hover:text-primary"
         >
           <Link
             href={`/shop/${product.slug}`}
-            className="flex items-center group-hover:scale-110 group-hover:bg-white group-hover:text-primary"
+            className="flex items-center group-hover:scale-110 group-hover:bg-white group-hover:text-primary "
           >
             Shop Now
           </Link>
-        </Button>
+        </RippleButton>
 
         <span className="text-white/40 text-xs font-medium">
           Starting at {product.price} per month
