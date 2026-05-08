@@ -12,7 +12,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  const isLearn = pathname?.startsWith("/learn");
+  const isLearn = pathname?.startsWith("/learn") || pathname?.startsWith("/science");
   const isWhite = isLearn && !scrolled;
 
   useEffect(() => {
