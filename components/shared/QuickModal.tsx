@@ -79,7 +79,7 @@ export function ScrollOfferGate() {
             {/* Close */}
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white flex items-center justify-center transition-colors shadow-sm"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white flex items-center justify-center transition-colors shadow-sm hover:shadow-md cursor-pointer"
             >
               <X className="w-5 h-5 text-[#1a3c1a]" />
             </button>
@@ -183,7 +183,7 @@ export function ScrollOfferGate() {
                   </Link>
                   <button
                     onClick={handleClose}
-                    className="flex items-center justify-center px-6 py-4 bg-[#1a3c1a]/5 hover:bg-[#1a3c1a]/10 text-[#1a3c1a] text-sm font-medium rounded-full transition-colors"
+                    className="flex items-center justify-center px-6 py-4 bg-[#1a3c1a]/5 hover:bg-[#1a3c1a]/10 text-[#1a3c1a] text-sm font-medium rounded-full transition-colors cursor-pointer"
                   >
                     Maybe Later
                   </button>

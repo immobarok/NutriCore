@@ -9,17 +9,17 @@ import { StoriesSection } from "./_components/stories-section";
 import { DualCardsContent } from "./_components/dual-cards-content";
 
 const Page = () => {
-  return (
+  return (  
     <main >
       <section  className="relative min-h-screen">
         <div className="absolute inset-0 z-[-50]">
         <Image
-          src="https://i.ibb.co.com/Xrm8FGv4/science-and-tech-desktop.webp"
+          src="/images/banner-6.png"
           alt="Hero background"
           fill
           priority
           className="object-cover rounded-b-[50px]"
-        />  
+        /> 
       </div>
       <HeroSection />
       </section>
