@@ -85,7 +85,7 @@ export default function DS01CompareSection() {
         style={{ x: bgX, y: bgY, scale: 1.15 }}
       >
         <Image
-          src="https://i.ibb.co.com/rfpn7TLN/2-1.webp"
+          src="https://i.ibb.co.com/nq5Yh41v/Chat-GPT-Image-May-8-2026-06-03-13-AM.png"
           alt="Background texture"
           fill
           className="object-cover"

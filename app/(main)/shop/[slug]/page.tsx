@@ -5,7 +5,7 @@ export default function ProductPage() {
   return (
     <main>
       <ProductDetails />
-      <MemberReviewsSection />
+      <MemberReviewsSection /> 
     </main>
   );
 }
