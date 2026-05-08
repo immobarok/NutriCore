@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Loader2, ArrowRight, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
+import { HiMiniShoppingBag } from "react-icons/hi2";
 
 interface AuthButtonsProps {
   variant?: "header" | "hero" | "mobile";
@@ -83,7 +84,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
             : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
         )}
       >
-        <Lock className="h-3.5 w-3.5 opacity-70" />
+        <HiMiniShoppingBag className="h-3.5 w-3.5 " />
         <span className="text-sm font-medium">My Cart</span>
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6b9b37] text-[10px] font-bold text-white">
           3
