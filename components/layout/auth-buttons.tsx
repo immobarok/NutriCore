@@ -1,15 +1,12 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { HiShoppingBag } from "react-icons/hi2";
 
+import { cn } from "@/lib/utils";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2, ArrowRight, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  RippleButton,
-} from "../animate-ui/primitives/buttons/ripple";
+import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
 
 interface AuthButtonsProps {
   variant?: "header" | "hero" | "mobile";
@@ -21,15 +18,11 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const [isPending, startTransition] = useTransition();
 
   const handleSignIn = () => {
-    startTransition(() => {
-      router.push("/signin");
-    });
+    startTransition(() => router.push("/signin"));
   };
 
   const handleGetStarted = () => {
-    startTransition(() => {
-      router.push("/cart");
-    });
+    startTransition(() => router.push("/cart"));
   };
 
   // Mobile variant
@@ -42,11 +35,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
           onClick={handleSignIn}
           disabled={isPending}
         >
-          {isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            "Sign In"
-          )}
+          {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign In"}
         </Button>
         <RippleButton
           onClick={handleGetStarted}
@@ -83,32 +72,38 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
     );
   }
 
-  // Default header variant — no loading shown
+  // Header variant — Glassmorphic cart + user
   return (
-    <div className="flex items-center gap-4">
-      <Link
-        href="/signin"
-        onClick={(e) => {
-          e.preventDefault();
-          handleSignIn();
-        }}
+    <div className="hidden md:flex items-center gap-3">
+      {/* Cart Pill */}
+      <button
+        onClick={handleGetStarted}
         className={cn(
-          "hidden md:inline-flex items-center text-[20px] font-medium transition-colors",
-          isWhite ? "text-white/80 hover:text-white" : "text-[#1a3c1a]/80 hover:text-[#1a3c1a]"
+          "flex items-center gap-2.5 rounded-full backdrop-blur-md border px-4 py-2 transition-all duration-300 group",
+          isWhite
+            ? "bg-white/10 border-white/10 hover:bg-white/20 text-white"
+            : "bg-black/5 border-black/5 hover:bg-black/10 text-[#1a3c1a]"
         )}
       >
-        Sign In
-      </Link>
+        <Lock className="h-3.5 w-3.5 opacity-70" />
+        <span className="text-sm font-medium">My Cart</span>
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6b9b37] text-[10px] font-bold text-white">
+          3
+        </span>
+      </button>
 
-      <RippleButton
-        onClick={handleGetStarted}
-        className="hidden md:inline-flex bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full px-6 py-1.5 text-[18px] cursor-pointer relative overflow-hidden"
-        rippleColor="rgba(255, 255, 255, 0.3)"
+      {/* User Icon */}
+      <button
+        onClick={handleSignIn}
+        className={cn(
+          "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md border transition-all duration-300",
+          isWhite
+            ? "bg-white/10 border-white/10 hover:bg-white/20 text-white"
+            : "bg-black/5 border-black/5 hover:bg-black/10 text-[#1a3c1a]"
+        )}
       >
-        <div className="flex items-center gap-2">
-          <HiShoppingBag className="h-4 w-4" /> Cart
-        </div>
-      </RippleButton>
+        <User className="h-4 w-4" />
+      </button>
     </div>
   );
 }

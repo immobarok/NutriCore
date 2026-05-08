@@ -15,11 +15,15 @@ export function Header() {
   const pathname = usePathname();
 
   const isHome = pathname === "/";
-  const isLearn =
-    pathname?.startsWith("/learn") ||
+  
+  // Science, Learn, Contact page e initially white
+  const isDarkPage =
     pathname?.startsWith("/science") ||
+    pathname?.startsWith("/learn") ||
     pathname?.startsWith("/contact");
-  const isWhite = isLearn && !scrolled;
+
+  // Initially white for dark pages, scroll korle shob page e white
+  const isWhite = scrolled || isDarkPage;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -33,13 +37,15 @@ export function Header() {
       className={cn(
         "fixed top-0 left-0 z-50 w-full transition-all duration-500 ease-out",
         scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-black/5 border-b border-white/20"
-          : "bg-transparent",
+          ? "bg-[#1a3c1a]/90 backdrop-blur-xl shadow-lg shadow-black/10"
+          : isDarkPage
+            ? "bg-transparent"
+            : "bg-transparent"
       )}
     >
-      {/* ─── Announcement Bar ─── */}
+      {/* Announcement Bar — only home page */}
       {isHome && showAnnouncement && (
-        <div className="relative w-full bg-[#1a3c1a] text-white text-center py-2.5 px-12 text-sm font-medium">
+        <div className="relative w-full bg-[#1a3c1a] text-white text-center py-2 px-12 text-sm font-medium">
           <span>🌿 Free shipping on orders over $50 — Limited time offer!</span>
           <button
             onClick={() => setShowAnnouncement(false)}
@@ -48,26 +54,26 @@ export function Header() {
           >
             <X className="w-4 h-4" />
           </button>
-        </div>  
+        </div>
       )}
 
-      {/* ─── Main Nav ─── */}
+      {/* Main Nav */}
       <div
         className={cn(
           "container mx-auto transition-all duration-500",
-          scrolled ? "py-2" : "py-4",
+          scrolled ? "py-2" : "py-4"
         )}
       >
-        <div
-          className={cn(
-            "flex items-center justify-between px-4 transition-all duration-500",
-            scrolled ? "h-14" : "h-16",
-          )}
-        >
-          <div className="flex items-center gap-10">
-            <Logo isWhite={isWhite} />
+        <div className="flex items-center justify-between px-4 h-14">
+          {/* Logo */}
+          <Logo isWhite={isWhite} />
+
+          {/* Center Glass Nav */}
+          <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
             <Nav isWhite={isWhite} />
           </div>
+
+          {/* Right Actions */}
           <div className="flex items-center gap-2">
             <AuthButtons variant="header" isWhite={isWhite} />
             <div className="md:hidden">
