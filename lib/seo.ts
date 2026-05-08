@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 // ─── Configuration ──────────────────────────────────────
 const siteConfig = {
-    name: process.env.NEXT_PUBLIC_APP_NAME || "My Next App",
+    name: process.env.NEXT_PUBLIC_APP_NAME || "Seed Health | Home - Science-Backed Probiotics & Prebiotics",
     url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-    description: "A professional Next.js application",
+    description: "Seed Health is a science-first microbiome company dedicated to improving health through the power of the microbiome. We create clinically validated probiotics and prebiotics, backed by rigorous research and a commitment to transparency.",
     locale: "en_US",
 };
 

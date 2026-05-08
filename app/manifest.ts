@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NutriCore",
-    short_name: "NutriCore",
-    description: "Your personal nutritionist",
+    name: "Seed Health",
+    short_name: "Seed Health",
+    description: "Seed Health is a science-first microbiome company dedicated to improving health through the power of the microbiome. We create clinically validated probiotics and prebiotics, backed by rigorous research and a commitment to transparency.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
