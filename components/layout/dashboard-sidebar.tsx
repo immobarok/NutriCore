@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BadgeCheck,
   BadgePercent,
   Boxes,
   CreditCard,
@@ -140,7 +139,7 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
 
         <SidebarSeparator />
 
-        <SidebarContent className="px-1 py-3">
+        <SidebarContent className="px-1 py-3 scrollbar-hide">
           {navigationGroups.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
@@ -182,20 +181,6 @@ export function DashboardSidebar({ children }: { children: React.ReactNode }) {
         <SidebarSeparator />
 
         <SidebarFooter className="p-3">
-          <div className="group-data-[collapsible=icon]:hidden">
-            <div className="rounded-xl border border-sidebar-border bg-sidebar-accent/70 p-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-sidebar-accent-foreground">
-                <BadgeCheck className="size-4" />
-                Content health
-              </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-background">
-                <div className="h-full w-[82%] rounded-full bg-primary" />
-              </div>
-              <p className="mt-2 text-xs text-sidebar-foreground/62">
-                Product pages are 82% configured.
-              </p>
-            </div>
-          </div>
           <SidebarGroupContent>
             <SidebarMenu className="gap-1.5">
               <SidebarMenuItem>
