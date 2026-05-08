@@ -8,8 +8,8 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
   { href: "/science", label: "Science" },
-  { href: "/ingredients", label: "Ingredients" },
-  { href: "/reviews", label: "Reviews" },
+  { href: "/learn", label: "Learn" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Nav({ isWhite }: { isWhite?: boolean }) {
