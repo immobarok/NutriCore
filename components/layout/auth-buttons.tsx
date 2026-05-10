@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, ArrowRight, Lock, User } from "lucide-react";
+import { Loader2, ArrowRight, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
 import { HiMiniShoppingBag } from "react-icons/hi2";
