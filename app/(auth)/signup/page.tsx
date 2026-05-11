@@ -29,6 +29,7 @@ export default function SignUpPage() {
     confirmPassword: "",
   });
 
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -41,6 +42,11 @@ export default function SignUpPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFieldErrors({});
+
+    if (!termsAccepted) {
+      setFieldErrors({ terms: "You must agree to the Terms of Service and Privacy Policy" });
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       setFieldErrors({ confirmPassword: "Passwords do not match" });
@@ -262,30 +268,44 @@ export default function SignUpPage() {
           )}
         </div>
 
-        <div className="flex items-start space-x-2">
-          <Checkbox
-            id="terms"
-            className="mt-1 border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-          />
-          <Label
-            htmlFor="terms"
-            className="text-xs text-muted-foreground leading-relaxed cursor-pointer"
-          >
-            I agree to the{" "}
-            <Link
-              href="/terms"
-              className="text-primary hover:underline font-medium"
+        <div className="flex flex-col space-y-1">
+          <div className="flex flex-wrap items-start space-x-1 md:space-x-2">
+            <Checkbox
+              id="terms"
+              checked={termsAccepted}
+              onCheckedChange={(checked) => {
+                setTermsAccepted(checked as boolean);
+                if (checked && fieldErrors.terms) {
+                  setFieldErrors({ ...fieldErrors, terms: "" });
+                }
+              }}
+              className={`mt-0 md:mt-1 text-xs border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary ${
+                fieldErrors.terms ? "border-red-500" : ""
+              }`}
+            />
+            <Label
+              htmlFor="terms"
+              className="text-xs text-muted-foreground leading-relaxed cursor-pointer"
             >
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/privacy"
-              className="text-primary hover:underline font-medium"
-            >
-              Privacy Policy
-            </Link>
-          </Label>
+              I agree to the{" "}
+              <Link
+                href="/terms"
+                className="text-primary hover:underline font-medium"
+              >
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                className="text-primary hover:underline font-medium"
+              >
+                Privacy Policy
+              </Link>
+            </Label>
+          </div>
+          {fieldErrors.terms && (
+            <p className="text-xs text-red-500">{fieldErrors.terms}</p>
+          )}
         </div>
 
         <Button

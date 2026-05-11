@@ -68,7 +68,7 @@ export function AuthSplitLayout({
         )}
       >
         {/* Mobile Logo */}
-        <div className="lg:hidden absolute top-6 left-6 flex items-center gap-2">
+        <div className="hidden absolute top-6 left-6 md:flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
             <Leaf className="w-4 h-4 text-primary-foreground" />
           </div>
