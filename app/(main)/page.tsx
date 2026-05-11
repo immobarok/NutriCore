@@ -12,7 +12,7 @@ const Page = () => {
   return (
     <main>
       <section className="relative min-h-screen">
-        <div className="absolute inset-0 z-[-50]">
+        <div className="absolute inset-0 -z-50">
           {/* Mobile / Small Screen */}
           <Image
             src="https://i.ibb.co.com/LhJ99KyD/Chat-GPT-Image-May-10-2026-06-33-24-AM.png"

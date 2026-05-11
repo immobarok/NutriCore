@@ -1,13 +1,25 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useTransition } from "react";
+import { useTransition, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, ArrowRight, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
 import { HiMiniShoppingBag } from "react-icons/hi2";
+import { apiClient } from "@/services/api/client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { authService } from "@/services/auth";
+import { toast } from "sonner";
 
 interface AuthButtonsProps {
   variant?: "header" | "hero" | "mobile";
@@ -17,13 +29,36 @@ interface AuthButtonsProps {
 export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const token = apiClient.tokens.getAccessToken();
+    if (token) {
+      setIsAuthenticated(true);
+    }
+  }, []);
 
   const handleSignIn = () => {
-    startTransition(() => router.push("/signin"));
+    if (isAuthenticated) {
+      startTransition(() => router.push("/dashboard"));
+    } else {
+      startTransition(() => router.push("/signin"));
+    }
   };
 
   const handleGetStarted = () => {
     startTransition(() => router.push("/cart"));
+  };
+
+  const handleLogout = async () => {
+    try {
+      await authService.logout();
+      setIsAuthenticated(false);
+      toast.success("Logged out successfully");
+      startTransition(() => router.push("/"));
+    } catch (error) {
+      toast.error("Failed to logout");
+    }
   };
 
   if (variant === "mobile") {
@@ -92,17 +127,59 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
       </button>
 
       {/* User Icon */}
-      <button
-        onClick={handleSignIn}
-        className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md border transition-all duration-500",
-          isWhite
-            ? "bg-white/10 border-white/20 hover:bg-white/20 text-white"
-            : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
-        )}
-      >
-        <User className="h-4 w-4" />
-      </button>
+      {isAuthenticated ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild className="border-none">
+            <button
+              className={cn(
+                "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition-all duration-500 cursor-pointer",
+                isWhite
+                  ? "bg-white/10 border-white/20 hover:bg-white/20 text-white"
+                  : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
+              )}
+            >
+              <Avatar className="h-full w-full">
+                <AvatarImage src="https://github.com/shadcn.png" alt="User" />
+                <AvatarFallback className={cn("text-xs", isWhite ? "bg-white/20 text-white" : "bg-primary/10 text-primary")}>
+                  U
+                </AvatarFallback>
+              </Avatar>
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48 bg-white border-primary/20  ring-0! shadow-lg">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-black/6" />
+            <DropdownMenuItem onClick={() => router.push("/account")} className="cursor-pointer">
+              Account
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push("/orders")} className="cursor-pointer">
+              Orders
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push("/wishlist")} className="cursor-pointer">
+              Wishlist
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push("/checkout")} className="cursor-pointer">
+              Checkout
+            </DropdownMenuItem>
+            <DropdownMenuSeparator className="bg-black/6" />
+            <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-600 hover:text-red-700 hover:bg-red-50">
+              Logout
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <button
+          onClick={handleSignIn}
+          className={cn(
+            "flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md border transition-all duration-500",
+            isWhite
+              ? "bg-white/10 border-white/20 hover:bg-white/20 text-white"
+              : "bg-black/5 border-black/10 hover:bg-black/10 text-primary"
+          )}
+        >
+          <User className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }

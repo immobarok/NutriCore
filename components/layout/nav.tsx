@@ -25,7 +25,7 @@ export function Nav({ isWhite }: { isWhite?: boolean }) {
       )}
     >
       {navLinks.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.href ;
         return (
           <Link
             key={link.href}

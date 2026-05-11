@@ -278,7 +278,7 @@ export default function DashboardPage() {
           <WeeklyCommerceAreaChart />
         </div>
 
-        <div className="rounded-2xl border border-border bg-gradient-to-br from-primary via-primary to-primary/80 p-5 text-primary-foreground shadow-xl shadow-primary/15">
+        <div className="rounded-2xl border border-border bg-linear-to-br from-primary via-primary to-primary/80 p-5 text-primary-foreground shadow-xl shadow-primary/15">
           <p className="text-sm font-semibold text-primary-foreground/70">
             Conversion health
           </p>
