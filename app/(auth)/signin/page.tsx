@@ -4,14 +4,86 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { AuthSplitLayout } from "../layout";
 import { SocialAuthButtons } from "./_components/SocialAuthButtons";
+import { authService } from "@/services/auth";
+import { toast } from "sonner";
+import { ApiError } from "@/services/api/errors";
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+    if (fieldErrors[e.target.id]) {
+      setFieldErrors({ ...fieldErrors, [e.target.id]: "" });
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setFieldErrors({});
+    setIsLoading(true);
+
+    try {
+      const response = await authService.login(formData);
+      
+      if (response && response.data) {
+        toast.success("Logged in successfully!");
+        router.push("/"); 
+      }
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const rawMessage = (error.raw as any)?.message;
+        const newFieldErrors: Record<string, string> = {};
+
+        // Helper to map error messages to specific fields
+        const mapErrorToField = (msg: string) => {
+          const lowerMsg = msg.toLowerCase();
+          if (lowerMsg.includes("email") || lowerMsg.includes("user")) {
+            newFieldErrors.email = msg;
+          } else if (lowerMsg.includes("password") || lowerMsg.includes("credentials")) {
+            newFieldErrors.password = msg;
+          } else {
+            toast.error(msg);
+          }
+        };
+
+        if (Array.isArray(rawMessage)) {
+          rawMessage.forEach((msg: string) => mapErrorToField(msg));
+        } else if (error.message && error.message.includes(";")) {
+          error.message.split(";").map((e) => e.trim()).filter(Boolean).forEach((msg) => {
+             mapErrorToField(msg);
+          });
+        } else if (error.message) {
+           mapErrorToField(error.message);
+        } else {
+          toast.error("Invalid credentials provided!!");
+        }
+
+        if (Object.keys(newFieldErrors).length > 0) {
+          setFieldErrors(newFieldErrors);
+        }
+      } else {
+        toast.error("An unexpected error occurred. Please try again later.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <AuthSplitLayout imagePosition="left">
@@ -41,7 +113,7 @@ export default function SignInPage() {
       </div>
 
       {/* Form */}
-      <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+      <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <Label htmlFor="email" className="text-foreground font-medium">
             Email
@@ -50,9 +122,17 @@ export default function SignInPage() {
             id="email"
             type="email"
             placeholder="name@example.com"
-            className="h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all"
+            className={`h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all ${
+              fieldErrors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+            }`}
             required
+            value={formData.email}
+            onChange={handleChange}
+            disabled={isLoading}
           />
+          {fieldErrors.email && (
+            <p className="text-sm text-red-500 mt-1">{fieldErrors.email}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -72,8 +152,13 @@ export default function SignInPage() {
               id="password"
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
-              className="h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all pr-10"
+              className={`h-11 bg-muted/50 border-input focus:border-primary focus:ring-primary/20 transition-all pr-10 ${
+                fieldErrors.password ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+              }`}
               required
+              value={formData.password}
+              onChange={handleChange}
+              disabled={isLoading}
             />
             <button
               type="button"
@@ -87,14 +172,22 @@ export default function SignInPage() {
               )}
             </button>
           </div>
+          {fieldErrors.password && (
+            <p className="text-sm text-red-500 mt-1">{fieldErrors.password}</p>
+          )}
         </div>
 
         <Button
           type="submit"
+          disabled={isLoading}
           className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all hover:shadow-lg hover:shadow-primary/25"
         >
-          <LogIn className="w-4 h-4 mr-2" />
-          Sign in
+          {isLoading ? (
+            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+          ) : (
+            <LogIn className="w-4 h-4 mr-2" />
+          )}
+          {isLoading ? "Signing in..." : "Sign in"}
         </Button>
       </form>
 

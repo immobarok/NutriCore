@@ -19,21 +19,23 @@ export interface AuthTokens {
 }
 
 export interface User {
-    id: number;
-    name: string;
+    id: string;
+    firstName?: string;
+    lastName?: string;
+    name?: string;
     email: string;
-    avatar: string | null;
+    avatar?: string | null;
     role: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
+    email_verified_at?: string | null;
+    created_at?: string;
+    updated_at?: string;
 }
 
 export interface LoginResponse {
     user: User;
     access_token: string;
     refresh_token?: string;
-    token_type: string;
+    token_type?: string;
     expires_in?: number;
 }
 
