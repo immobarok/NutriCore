@@ -41,7 +41,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="text-[#1a3c1a]"
+          className="text-white"
           onClick={() => setOpen(true)}
         >
           <Menu className="h-5 w-5" />
