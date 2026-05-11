@@ -86,8 +86,8 @@ export function ScrollOfferGate() {
 
             <div className="grid md:grid-cols-6">
               {/* Left - Video Section */}
-              <div className="md:col-span-3 relative bg-[#1a3c1a] flex items-center justify-center min-h-[280px] md:min-h-full overflow-hidden">
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:16px_16px]" />
+              <div className="md:col-span-3 relative bg-[#1a3c1a] flex items-center justify-center min-h-70 md:min-h-full overflow-hidden">
+                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,white_1px,transparent_1px)] bg-size-[16px_16px]" />
 
                 <div className="relative w-full h-full flex items-center justify-center p-6">
                   {/* Discount Badge */}
@@ -108,7 +108,7 @@ export function ScrollOfferGate() {
                   </motion.div>
 
                   {/* Video Container — fixed aspect ratio */}
-                  <div className="relative w-full max-w-[480px] overflow-hidden">
+                  <div className="relative w-full max-w-120 overflow-hidden">
                     <video
                       src="videos/ds-01.webm"
                       autoPlay
