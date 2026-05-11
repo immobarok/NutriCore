@@ -4,10 +4,11 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-    name: string;
     email: string;
+    firstName: string;
+    lastName: string;
     password: string;
-    password_confirmation: string;
+    confirm_password: string;
 }
 
 export interface AuthTokens {
@@ -37,10 +38,7 @@ export interface LoginResponse {
 }
 
 export interface RegisterResponse {
-    user: User;
-    access_token: string;
-    refresh_token?: string;
-    token_type: string;
+    message: string;
 }
 
 export interface ForgotPasswordRequest {

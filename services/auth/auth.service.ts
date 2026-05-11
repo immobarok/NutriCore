@@ -1,5 +1,6 @@
-import { apiClient, ENDPOINTS } from "@/services/api";
-import type { ApiResponse } from "@/services/api";
+import { apiClient } from "@/services/api/client";
+import { ENDPOINTS } from "@/services/api/endpoints";
+import type { ApiResponse } from "@/services/api/types";
 import type {
     LoginRequest,
     LoginResponse,
@@ -31,20 +32,11 @@ export const authService = {
     },
 
     register: async (data: RegisterRequest): Promise<ApiResponse<RegisterResponse>> => {
-        await apiClient.initCsrf();
-
         const response = await apiClient.post<ApiResponse<RegisterResponse>>(
             ENDPOINTS.AUTH.REGISTER,
             data,
             { auth: false }
         );
-
-        if (response.data.access_token) {
-            apiClient.tokens.setTokens(
-                response.data.access_token,
-                response.data.refresh_token
-            );
-        }
 
         return response;
     },

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Lobster_Two } from "next/font/google";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 // ─── Fonts ──────────────────────────────────────────────
@@ -108,6 +109,7 @@ export default function RootLayout({
                 suppressHydrationWarning
             >
                 {children}
+                <Toaster richColors position="top-center" />
             </body>
         </html>
     );

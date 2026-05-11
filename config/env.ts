@@ -11,7 +11,7 @@ const getEnvVar = (key: string, fallback?: string): string => {
 
 export const env = {
     // ─── API ─────────────────────────────────────────────
-    API_BASE_URL: getEnvVar("NEXT_PUBLIC_API_BASE_URL", "http://localhost:3001/api"),
+    API_BASE_URL: getEnvVar("NEXT_PUBLIC_API_BASE_URL", "http://localhost:8000/api/v1"),
     API_TIMEOUT: Number(getEnvVar("NEXT_PUBLIC_API_TIMEOUT", "30000")),
 
     // ─── Auth ────────────────────────────────────────────
