@@ -13,7 +13,11 @@ import type {
 const tokenStore = {
     getAccessToken: (): string | null => {
         if (typeof window === "undefined") return null;
-        return localStorage.getItem(env.AUTH_TOKEN_KEY);
+        const localToken = localStorage.getItem(env.AUTH_TOKEN_KEY);
+        if (localToken) return localToken;
+
+        const match = document.cookie.match(new RegExp('(^| )auth_token=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
     },
     getRefreshToken: (): string | null => {
         if (typeof window === "undefined") return null;
@@ -22,6 +26,12 @@ const tokenStore = {
     setTokens: (access: string, refresh?: string) => {
         if (typeof window === "undefined") return;
         localStorage.setItem(env.AUTH_TOKEN_KEY, access);
+        
+        // Set cookie for middleware (expires in 7 days)
+        const expires = new Date();
+        expires.setDate(expires.getDate() + 7);
+        document.cookie = `auth_token=${access}; path=/; expires=${expires.toUTCString()}; SameSite=Lax`;
+
         if (refresh) {
             localStorage.setItem(env.AUTH_REFRESH_TOKEN_KEY, refresh);
         }
@@ -30,6 +40,9 @@ const tokenStore = {
         if (typeof window === "undefined") return;
         localStorage.removeItem(env.AUTH_TOKEN_KEY);
         localStorage.removeItem(env.AUTH_REFRESH_TOKEN_KEY);
+        
+        // Clear cookie
+        document.cookie = "auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     },
 };
 

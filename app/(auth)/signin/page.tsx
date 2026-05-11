@@ -6,8 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, LogIn, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useState, FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useState, FormEvent, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AuthSplitLayout } from "../layout";
 import { SocialAuthButtons } from "./_components/SocialAuthButtons";
 import { authService } from "@/services/auth";
@@ -18,6 +18,13 @@ export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("error") === "forbidden") {
+      toast.error("Forbidden Access: You do not have permission to view the dashboard.");
+    }
+  }, [searchParams]);
 
   const [formData, setFormData] = useState({
     email: "",

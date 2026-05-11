@@ -54,7 +54,7 @@ export function MobileNav() {
           <SheetOverlay className="bg-black/20 backdrop-blur-sm md:hidden" />
           <SheetContent
             side="right"
-            className="md:hidden w-[85%] sm:w-[380px] bg-[#fafaf8] border-l-[#1a3c1a]/10 p-0"
+            className="md:hidden w-[85%] sm:w-95 bg-[#fafaf8] border-l-[#1a3c1a]/10 p-0"
           >
         <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
 
