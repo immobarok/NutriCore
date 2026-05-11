@@ -16,7 +16,7 @@ interface AuthSplitLayoutProps {
 export function AuthSplitLayout({
   children,
   imagePosition = "left",
-  imageSrc = "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1000&auto=format&fit=crop",
+  imageSrc = "/images/login1.png",
   imageAlt = "Authentication illustration",
 }: AuthSplitLayoutProps) {
   const isImageLeft = imagePosition === "left";
@@ -41,19 +41,19 @@ export function AuthSplitLayout({
         {/* Overlay Content */}
         <div className="relative z-20 flex flex-col justify-between p-12 text-primary-foreground">
           <Link href="/" className="flex items-center gap-2 animate-fade-in">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+            {/* <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
               <Leaf className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="font-heading text-2xl font-bold tracking-tight">
-              Verdant
+            </div> */}
+            <span className="font-heading text-2xl font-bold tracking-tight text-primary">
+              Seed.
             </span>
           </Link>
           
           <div className="space-y-4 animate-fade-in">
-            <blockquote className="font-heading text-3xl leading-relaxed">
+            <blockquote className="font-heading text-3xl leading-relaxed text-primary">
               &quot;Nature does not hurry, yet everything is accomplished.&quot;
             </blockquote>
-            <p className="text-primary-foreground/80 font-sans">
+            <p className="text-white font-sans">
               Join our community of mindful creators.
             </p>
           </div>
@@ -72,7 +72,7 @@ export function AuthSplitLayout({
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
             <Leaf className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="font-heading text-xl font-bold">Verdant</span>
+          <span className="font-heading text-xl font-bold">Seed.</span>
         </div>
 
         <div className="w-full max-w-sm space-y-6 animate-fade-in">
