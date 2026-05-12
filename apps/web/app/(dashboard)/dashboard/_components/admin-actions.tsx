@@ -37,7 +37,7 @@ export function AdminActionButton({
           onClick();
         } else {
           toast.success(action, {
-            description: description ?? "The admin action is ready to continue.",
+            description: description ?? "The admin action is ready to continue. If this is a mistake, please contact the administrator.",
           });
 
           if (href) {
