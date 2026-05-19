@@ -26,12 +26,7 @@ function isApiRoute(pathname: string): boolean {
 type AuthResponse = {
   success: boolean;
   message: string;
-  data?: {
-    id: number;
-    name: string;
-    email: string;
-    role: string;
-  };
+  data?: any;
   code: number;
 };
 
@@ -148,8 +143,13 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     }
 
     // Role-based protection: Only admin can access dashboard
-    const role = authResponse.data.role;
-    if (pathname.startsWith("/dashboard") && role !== "admin") {
+    // NestJS verify API wraps the response with TransformInterceptor so user is in authResponse.data.user
+    const userObj = authResponse.data.user || authResponse.data;
+    const role = userObj?.role;
+    const isAdmin = typeof role === "string" && role.toLowerCase() === "admin";
+
+    if (pathname.startsWith("/dashboard") && !isAdmin) {
+      console.log(`[Proxy] Role "${role}" is not admin. Redirecting to forbidden.`);
       const forbiddenUrl = new URL(LOGIN_PAGE, request.url);
       forbiddenUrl.searchParams.set("error", "forbidden");
       return NextResponse.redirect(forbiddenUrl);

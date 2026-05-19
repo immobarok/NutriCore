@@ -1,21 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Lobster_Two } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import { generateWebSiteJsonLd, siteConfig } from "@/lib/seo";
 import { Toaster } from "sonner";
 import "./globals.css";
 
 // ─── Fonts ──────────────────────────────────────────────
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-    display: "swap",
-});
+const geistSans = GeistSans;
 
 
-const lobsterTwo = Lobster_Two({
+const lobsterTwo = localFont({
+    src: "../font/ChicAvenue-Regular.otf",
     variable: "--font-lobster-two",
-    subsets: ["latin"],
-    weight: ["400", "700"],
     display: "swap",
 });
 

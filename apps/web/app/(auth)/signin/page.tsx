@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, LogIn, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useState, FormEvent, useEffect } from "react";
+import { Suspense, useState, FormEvent, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AuthSplitLayout } from "../layout";
 import { SocialAuthButtons } from "./_components/SocialAuthButtons";
@@ -14,7 +14,7 @@ import { authService } from "@/services/auth";
 import { toast } from "sonner";
 import { ApiError } from "@/services/api/errors";
 
-export default function SignInPage() {
+function SignInPageContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -209,5 +209,13 @@ export default function SignInPage() {
         </Link>
       </p>
     </AuthSplitLayout>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignInPageContent />
+    </Suspense>
   );
 }
