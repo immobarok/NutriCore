@@ -10,6 +10,11 @@ export const ENDPOINTS = {
         ME: "/auth/me",
     },
 
+    CART: {
+        GET: "/cart",
+        ADD_ITEM: "/cart/items",
+    },
+
     USERS: {
         INDEX: "/users",
         SHOW: (id: string | number) => `/users/${id}` as const,

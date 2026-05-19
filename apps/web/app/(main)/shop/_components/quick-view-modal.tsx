@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, ShoppingBag, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useCartStore } from "@/store/cart-store";
+import { toast } from "sonner";
 
 interface Product {
   id: string;
@@ -28,6 +30,9 @@ interface QuickViewModalProps {
 }
 
 export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
+  const addItem = useCartStore((state) => state.addItem);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     if (!product) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -128,9 +133,33 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                 </div>
 
                 <div className="flex gap-3">
-                  <button className="flex-1 flex items-center justify-center gap-2 bg-[#1a3c1a] hover:bg-[#142e14] text-white text-sm font-semibold py-4 rounded-full transition-colors">
+                  <button
+                    onClick={async () => {
+                      if (!product) return;
+                      setIsSubmitting(true);
+                      try {
+                        const priceValue = parseFloat(
+                          product.price.replace(/[^0-9.]/g, "")
+                        );
+                        await addItem({
+                          id: product.id,
+                          code: product.code,
+                          name: product.name,
+                          subtitle: product.subtitle,
+                          price: Number.isFinite(priceValue) ? priceValue : 0,
+                          quantity: 1,
+                          delivery: "Monthly subscription",
+                        });
+                        toast.success(`${product.name} added to your cart`);
+                      } finally {
+                        setIsSubmitting(false);
+                      }
+                    }}
+                    disabled={isSubmitting}
+                    className="flex-1 flex items-center justify-center gap-2 bg-[#1a3c1a] hover:bg-[#142e14] text-white text-sm font-semibold py-4 rounded-full transition-colors disabled:opacity-70"
+                  >
                     <ShoppingBag className="w-4 h-4" />
-                    Add to Cart
+                    {isSubmitting ? "Adding..." : "Add to Cart"}
                   </button>
                   <Link
                     href={`/shop/${product.id}`}

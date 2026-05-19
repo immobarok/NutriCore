@@ -8,6 +8,7 @@
 //   import { serverFetch, serverMutate } from "@/services/api/server";
 
 export { authService } from "./auth";
+export { cartService } from "./cart";
 export { userService } from "./user";
 export {
     apiClient,

@@ -1,11 +1,21 @@
+"use client";
+
+import { useMemo } from "react";
 import { CartItems } from "./components/cart-items";
 import { CartSummary } from "./components/cart-summary";
 import { CartUpsell } from "./components/cart-upsell";
 import { EmptyCart } from "./components/empty-cart";
-import { cartData } from "./cart-data";
+import { useCartStore } from "@/store/cart-store";
 
 export function CartPage() {
-  const hasItems = cartData.items.length > 0;
+  const items = useCartStore((state) => state.items);
+  const shipping = useCartStore((state) => state.shipping);
+  const discount = useCartStore((state) => state.discount);
+  const subtotal = useMemo(
+    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [items]
+  );
+  const hasItems = items.length > 0;
 
   return (
     <section className="w-full min-h-screen bg-[#fafaf8] pt-24 md:pt-32 pb-20">
@@ -21,7 +31,7 @@ export function CartPage() {
               </h1>
             </div>
             <span className="hidden md:block text-sm text-[#1a3c1a]/40 font-mono">
-              {String(cartData.items.length).padStart(2, "0")} items
+              {String(items.length).padStart(2, "0")} items
             </span>
           </div>
         </div>
@@ -29,16 +39,16 @@ export function CartPage() {
         {hasItems ? (
           <div className="container mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-7 space-y-10">
-              <CartItems items={cartData.items} />
+              <CartItems items={items} />
               <CartUpsell />
             </div>
 
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
                 <CartSummary
-                  subtotal={cartData.subtotal}
-                  shipping={cartData.shipping}
-                  discount={cartData.discount}
+                  subtotal={subtotal}
+                  shipping={shipping}
+                  discount={discount}
                 />
               </div>
             </div>

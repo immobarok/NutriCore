@@ -8,8 +8,10 @@ import TestingAndFAQSection from "./testing-and-faq-section";
 
 
 const product = {
+  id: "ds-01",
   code: "DS-01®",
   name: "Daily Synbiotic",
+  subtitle: "Probiotic + Prebiotic",
   rating: 4.8,
   reviewCount: "12,280",
   reviewLink: "#reviews",

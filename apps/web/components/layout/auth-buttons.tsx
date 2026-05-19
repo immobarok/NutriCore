@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { RippleButton } from "../animate-ui/primitives/buttons/ripple";
 import { HiMiniShoppingBag } from "react-icons/hi2";
 import { apiClient } from "@/services/api/client";
+import { useCartStore } from "@/store/cart-store";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -30,6 +31,9 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((sum, item) => sum + item.quantity, 0)
+  );
 
   useEffect(() => {
     const token = apiClient.tokens.getAccessToken();
@@ -122,7 +126,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
         <HiMiniShoppingBag className="h-3.5 w-3.5 " />
         <span className="text-sm font-medium">My Cart</span>
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6b9b37] text-[10px] font-bold text-white">
-          3
+          {cartCount}
         </span>
       </button>
 

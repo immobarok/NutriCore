@@ -7,11 +7,15 @@ import { Star, Minus, Plus, ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { useCartStore } from "@/store/cart-store";
+import { toast } from "sonner";
 
 interface ProductSidebarProps {
   product: {
+    id: string;
     code: string;
     name: string;
+    subtitle: string;
     rating: number;
     reviewCount: string;
     reviewLink: string;
@@ -29,11 +33,25 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [benefitsOpen, setBenefitsOpen] = useState(true);
   const [ingredientsOpen, setIngredientsOpen] = useState(false);
+  const addItem = useCartStore((state) => state.addItem);
 
   const handleStart = async () => {
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    setIsSubmitting(false);
+    try {
+      const priceValue = parseFloat(product.price.replace(/[^0-9.]/g, ""));
+      await addItem({
+        id: product.id,
+        code: product.code,
+        name: product.name,
+        subtitle: product.subtitle,
+        price: Number.isFinite(priceValue) ? priceValue : 0,
+        quantity: 1,
+        delivery: "Monthly subscription",
+      });
+      toast.success(`${product.name} added to your cart`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -94,7 +112,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         disabled={isSubmitting}
         className="w-full bg-[#1a3c1a] hover:bg-[#142e14] text-white rounded-full py-6 text-sm font-semibold transition-colors"
       >
-        {isSubmitting ? "Processing..." : "Start Now"}
+        {isSubmitting ? "Adding..." : "Add to Cart"}
       </Button>
 
       <p className="text-xs text-center text-[#1a3c1a]/70 -mt-3">

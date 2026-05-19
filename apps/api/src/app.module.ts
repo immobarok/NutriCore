@@ -25,6 +25,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { UploadModule } from './uplaod/upload.module';
 import { CategoriesModule } from './categories/categories.module';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { CategoriesModule } from './categories/categories.module';
     CloudinaryModule,
     UploadModule,
     CategoriesModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [

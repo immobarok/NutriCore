@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus, X, Truck } from "lucide-react";
+import { useCartStore } from "@/store/cart-store";
 
 interface CartItem {
   id: string;
@@ -19,31 +19,13 @@ interface CartItemsProps {
 }
 
 export function CartItems({ items }: CartItemsProps) {
-  const [quantities, setQuantities] = useState<Record<string, number>>(
-    Object.fromEntries(items.map((i) => [i.id, i.quantity]))
-  );
-
-  const updateQty = (id: string, delta: number) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: Math.max(1, Math.min(10, (prev[id] || 1) + delta)),
-    }));
-  };
-
-  const removeItem = (id: string) => {
-    setQuantities((prev) => {
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
-  };
-
-  const activeItems = items.filter((i) => quantities[i.id] !== undefined);
+  const updateQuantity = useCartStore((state) => state.updateQuantity);
+  const removeItem = useCartStore((state) => state.removeItem);
 
   return (
     <div className="space-y-0">
       <AnimatePresence mode="popLayout">
-        {activeItems.map((item, index) => (
+        {items.map((item, index) => (
           <motion.div
             key={item.id}
             layout
@@ -81,9 +63,9 @@ export function CartItems({ items }: CartItemsProps) {
                   {/* Price */}
                   <div className="text-right">
                     <span className="block text-lg font-semibold text-[#1a3c1a]">
-                      ${(item.price * quantities[item.id]).toFixed(2)}
+                      ${(item.price * item.quantity).toFixed(2)}
                     </span>
-                    {quantities[item.id] > 1 && (
+                    {item.quantity > 1 && (
                       <span className="text-xs text-[#1a3c1a]/40">
                         ${item.price.toFixed(2)} each
                       </span>
@@ -95,16 +77,16 @@ export function CartItems({ items }: CartItemsProps) {
                 <div className="flex items-center justify-between mt-6">
                   <div className="flex items-center gap-1">
                     <button
-                      onClick={() => updateQty(item.id, -1)}
+                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       className="w-9 h-9 rounded-lg border border-[#1a3c1a]/10 flex items-center justify-center text-[#1a3c1a]/50 hover:bg-[#1a3c1a] hover:text-white hover:border-[#1a3c1a] transition-all"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
                     <span className="w-10 text-center text-sm font-semibold text-[#1a3c1a] tabular-nums">
-                      {quantities[item.id]}
+                      {item.quantity}
                     </span>
                     <button
-                      onClick={() => updateQty(item.id, 1)}
+                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       className="w-9 h-9 rounded-lg border border-[#1a3c1a]/10 flex items-center justify-center text-[#1a3c1a]/50 hover:bg-[#1a3c1a] hover:text-white hover:border-[#1a3c1a] transition-all"
                     >
                       <Plus className="w-3.5 h-3.5" />

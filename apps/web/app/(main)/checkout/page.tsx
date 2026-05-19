@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,7 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 
-import { cartData } from "../cart/cart-data";
+import { useCartStore } from "@/store/cart-store";
 
 const inputClass =
   "w-full rounded-2xl border border-[#1a3c1a]/10 bg-white px-4 py-3 text-sm text-[#1a3c1a] outline-none transition-colors placeholder:text-[#1a3c1a]/30 focus:border-[#1a3c1a]/30";
@@ -45,7 +48,14 @@ function SummaryRow({
 }
 
 export default function CheckoutPage() {
-  const total = cartData.subtotal + cartData.shipping - cartData.discount;
+  const items = useCartStore((state) => state.items);
+  const shipping = useCartStore((state) => state.shipping);
+  const discount = useCartStore((state) => state.discount);
+  const subtotal = useMemo(
+    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [items]
+  );
+  const total = subtotal + shipping - discount;
 
   return (
     <section className="min-h-screen bg-[#fafaf8] pt-24 pb-20 md:pt-32">
@@ -173,12 +183,12 @@ export default function CheckoutPage() {
                   Order summary
                 </h2>
                 <span className="font-mono text-xs text-[#1a3c1a]/35">
-                  {String(cartData.items.length).padStart(2, "0")} items
+                  {String(items.length).padStart(2, "0")} items
                 </span>
               </div>
 
               <div className="space-y-5">
-                {cartData.items.map((item) => (
+                {items.map((item) => (
                   <div key={item.id} className="flex gap-4">
                     <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#1a3c1a]">
                       <span className="text-[10px] font-bold tracking-wider text-[#d4f291]">
@@ -212,21 +222,21 @@ export default function CheckoutPage() {
               <div className="space-y-4">
                 <SummaryRow
                   label="Subtotal"
-                  value={`$${cartData.subtotal.toFixed(2)}`}
+                  value={`$${subtotal.toFixed(2)}`}
                 />
                 <SummaryRow
                   label="Shipping"
                   value={
-                    cartData.shipping === 0
+                    shipping === 0
                       ? "Free"
-                      : `$${cartData.shipping.toFixed(2)}`
+                      : `$${shipping.toFixed(2)}`
                   }
                   muted
                 />
-                {cartData.discount > 0 ? (
+                {discount > 0 ? (
                   <SummaryRow
                     label="Discount"
-                    value={`-$${cartData.discount.toFixed(2)}`}
+                    value={`-$${discount.toFixed(2)}`}
                   />
                 ) : null}
                 <div className="h-px bg-[#1a3c1a]/5" />
