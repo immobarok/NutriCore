@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus, X, Truck } from "lucide-react";
 import { useCartStore } from "@/store/cart-store";
@@ -12,6 +13,7 @@ interface CartItem {
   price: number;
   quantity: number;
   delivery: string;
+  image: string;
 }
 
 interface CartItemsProps {
@@ -37,13 +39,15 @@ export function CartItems({ items }: CartItemsProps) {
           >
             <div className="flex items-start gap-6">
               {/* Product visual — abstract capsule shape */}
-              <div className="flex-shrink-0 w-20 h-24 md:w-24 md:h-28 rounded-2xl bg-[#1a3c1a] flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 opacity-20">
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-16 rounded-full border-2 border-[#d4f291]/30" />
-                </div>
-                <span className="relative z-10 text-xs font-bold text-[#d4f291] tracking-wider">
-                  {item.code}
-                </span>
+              <div className="flex-shrink-0 w-20 h-24 md:w-24 md:h-28 rounded-2xl bg-[#e8ebe3] relative overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 768px) 96px, 80px"
+                  unoptimized
+                />
               </div>
 
               {/* Details */}

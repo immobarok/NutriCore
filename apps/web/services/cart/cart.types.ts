@@ -4,6 +4,7 @@ export interface CartProduct {
     price: number | string;
     slug?: string;
     shortDescription?: string | null;
+    thumbnailImage?: string | null;
 }
 
 export interface CartItem {

@@ -16,6 +16,7 @@ interface ProductSidebarProps {
     code: string;
     name: string;
     subtitle: string;
+    image: string;
     rating: number;
     reviewCount: string;
     reviewLink: string;
@@ -47,6 +48,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         price: Number.isFinite(priceValue) ? priceValue : 0,
         quantity: 1,
         delivery: "Monthly subscription",
+        image: product.image,
       });
       toast.success(`${product.name} added to your cart`);
     } finally {

@@ -11,6 +11,7 @@ export interface CartItem {
     price: number;
     quantity: number;
     delivery: string;
+    image: string;
 }
 
 export interface AddCartItemInput {
@@ -21,6 +22,7 @@ export interface AddCartItemInput {
     price: number;
     quantity?: number;
     delivery?: string;
+    image: string;
 }
 
 interface CartState {
@@ -51,6 +53,7 @@ function mapApiItem(item: ApiCartItem): CartItem {
         price: parsePrice(item.product.price),
         quantity: item.quantity,
         delivery: DEFAULT_DELIVERY,
+        image: item.product.thumbnailImage ?? "",
     };
 }
 
@@ -75,13 +78,18 @@ export const useCartStore = create<CartState>()(
                                 price: item.price,
                                 quantity,
                                 delivery: item.delivery ?? DEFAULT_DELIVERY,
+                                image: item.image,
                             },
                         ];
                     }
 
                     return get().items.map((entry) =>
                         entry.id === item.id
-                            ? { ...entry, quantity: entry.quantity + quantity }
+                            ? {
+                                  ...entry,
+                                  quantity: entry.quantity + quantity,
+                                  image: item.image,
+                              }
                             : entry
                     );
                 })();

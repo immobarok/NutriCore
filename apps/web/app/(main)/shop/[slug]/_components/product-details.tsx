@@ -12,6 +12,7 @@ const product = {
   code: "DS-01®",
   name: "Daily Synbiotic",
   subtitle: "Probiotic + Prebiotic",
+  image: "https://i.ibb.co.com/35zjRBps/npd-am-c2391a6819effb5bc5dd96153dd97f37ef171204.webp",
   rating: 4.8,
   reviewCount: "12,280",
   reviewLink: "#reviews",

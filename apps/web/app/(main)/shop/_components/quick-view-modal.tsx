@@ -149,6 +149,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                           price: Number.isFinite(priceValue) ? priceValue : 0,
                           quantity: 1,
                           delivery: "Monthly subscription",
+                          image: product.image,
                         });
                         toast.success(`${product.name} added to your cart`);
                       } finally {
