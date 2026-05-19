@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs and caches
+.next
+**/.next
+.turbo
+**/.turbo
+dist
+**/dist
+build
+**/build
+out
+**/out
+
+# Local environment and tooling state
+.env
+.env.*
+.vercel
+coverage
+test-results
+playwright-report
+playwright/.cache
+
+# Logs and OS/editor noise
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+.idea
+.vscode
