@@ -13,10 +13,7 @@ export class CartController {
   }
 
   @Post('items')
-  async addItem(
-    @CurrentUser('id') userId: string,
-    @Body() dto: AddToCartDto,
-  ) {
+  async addItem(@CurrentUser('id') userId: string, @Body() dto: AddToCartDto) {
     return this.cartService.addItem(userId, dto);
   }
 }

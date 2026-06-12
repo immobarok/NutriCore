@@ -2,11 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { Logger, ValidationPipe, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
-import {
-  HttpExceptionFilter,
-  AllExceptionsFilter,
-  ValidationExceptionFilter,
-} from './common/filter';
+import { HttpExceptionFilter, AllExceptionsFilter } from './common/filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -59,10 +55,7 @@ async function bootstrap() {
   );
 
   // ── Global Filters (outermost → innermost) ─────────────────
-  app.useGlobalFilters(
-    new AllExceptionsFilter(),
-    new HttpExceptionFilter(),
-  );
+  app.useGlobalFilters(new AllExceptionsFilter(), new HttpExceptionFilter());
 
   app.enableShutdownHooks();
 

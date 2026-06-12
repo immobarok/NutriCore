@@ -83,7 +83,10 @@ export class ErrorInterceptor implements NestInterceptor {
           success: false,
           statusCode,
           message: Array.isArray(rawMessage) ? rawMessage : message,
-          error: errorName.replace('Exception', '').replace(/([A-Z])/g, ' $1').trim(),
+          error: errorName
+            .replace('Exception', '')
+            .replace(/([A-Z])/g, ' $1')
+            .trim(),
         };
 
         if (!isProduction) {

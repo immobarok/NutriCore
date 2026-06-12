@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useTransition, useEffect, useState } from "react";
+import { useTransition, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, ArrowRight, User } from "lucide-react";
@@ -30,17 +30,12 @@ interface AuthButtonsProps {
 export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(apiClient.tokens.getAccessToken())
+  );
   const cartCount = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.quantity, 0)
   );
-
-  useEffect(() => {
-    const token = apiClient.tokens.getAccessToken();
-    if (token) {
-      setIsAuthenticated(true);
-    }
-  }, []);
 
   const handleSignIn = () => {
     if (isAuthenticated) {
@@ -60,7 +55,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
       setIsAuthenticated(false);
       toast.success("Logged out successfully");
       startTransition(() => router.push("/"));
-    } catch (error) {
+    } catch {
       toast.error("Failed to logout");
     }
   };
@@ -68,14 +63,35 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   if (variant === "mobile") {
     return (
       <div className="mt-auto pb-8 space-y-3">
-        <Button
-          variant="ghost"
-          className="w-full justify-center text-[#1a3c1a] hover:bg-[#1a3c1a]/5"
-          onClick={handleSignIn}
-          disabled={isPending}
-        >
-          {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign In"}
-        </Button>
+        {isAuthenticated ? (
+          <>
+            <Button
+              variant="ghost"
+              className="w-full justify-center text-[#1a3c1a] hover:bg-[#1a3c1a]/5"
+              onClick={handleSignIn}
+              disabled={isPending}
+            >
+              {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Dashboard"}
+            </Button>
+            <Button
+              variant="ghost"
+              className="w-full justify-center text-red-600 hover:bg-red-50 hover:text-red-700"
+              onClick={handleLogout}
+              disabled={isPending}
+            >
+              Logout
+            </Button>
+          </>
+        ) : (
+          <Button
+            variant="ghost"
+            className="w-full justify-center text-[#1a3c1a] hover:bg-[#1a3c1a]/5"
+            onClick={handleSignIn}
+            disabled={isPending}
+          >
+            {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign In"}
+          </Button>
+        )}
         <RippleButton
           onClick={handleGetStarted}
           className="w-full justify-center bg-[#1a3c1a] hover:bg-[#1a3c1a]/90 text-white rounded-full relative overflow-hidden"

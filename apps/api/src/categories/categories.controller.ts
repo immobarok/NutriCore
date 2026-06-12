@@ -36,11 +36,13 @@ export class CategoriesController {
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
     @Query('search') search?: string,
-    @Query('sortBy', new DefaultValuePipe('createdAt')) sortBy: string='createdAt',
-    @Query('order', new DefaultValuePipe('desc')) order: 'asc' | 'desc'='desc',
+    @Query('sortBy', new DefaultValuePipe('createdAt'))
+    sortBy: string = 'createdAt',
+    @Query('order', new DefaultValuePipe('desc'))
+    order: 'asc' | 'desc' = 'desc',
   ) {
     const safeLimit = Math.min(limit, 100);
-    
+
     const result = await this.categoriesService.findAll({
       page,
       limit: safeLimit,
@@ -66,10 +68,7 @@ export class CategoriesController {
   }
 
   @Patch(':id')
-  async update(
-    @Param('id') id: string,
-    @Body() dto: UpdateCategoryDto,
-  ) {
+  async update(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
     const category = await this.categoriesService.update(id, dto);
     return {
       success: true,

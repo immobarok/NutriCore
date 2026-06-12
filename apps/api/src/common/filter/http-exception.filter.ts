@@ -49,19 +49,19 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     const statusCode = exception.getStatus();
     const exceptionResponse = exception.getResponse();
-    const correlationId = (request as any).correlationId as
-      | string
-      | undefined;
+    const correlationId = (request as any).correlationId as string | undefined;
 
     const isProduction = process.env.NODE_ENV === 'production';
 
     // Normalise the message and handle validation errors
     let message: string;
-    let errors: any[] | undefined = undefined;
 
     if (typeof exceptionResponse === 'string') {
       message = exceptionResponse;
-    } else if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
+    } else if (
+      typeof exceptionResponse === 'object' &&
+      exceptionResponse !== null
+    ) {
       message = (exceptionResponse as any).message || exception.message;
     } else {
       message = exception.message;
@@ -70,10 +70,13 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const body: any = {
       success: false,
       statusCode,
-      message: Array.isArray((exceptionResponse as any).message) 
-        ? (exceptionResponse as any).message 
+      message: Array.isArray((exceptionResponse as any).message)
+        ? (exceptionResponse as any).message
         : message,
-      error: exception.name.replace('Exception', '').replace(/([A-Z])/g, ' $1').trim(),
+      error: exception.name
+        .replace('Exception', '')
+        .replace(/([A-Z])/g, ' $1')
+        .trim(),
     };
 
     if (!isProduction) {

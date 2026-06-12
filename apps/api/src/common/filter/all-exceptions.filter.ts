@@ -6,7 +6,6 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { ErrorResponseBody } from './http-exception.filter';
 
 /**
  * AllExceptionsFilter – A safety-net filter that catches **any** unhandled
@@ -35,9 +34,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const request = ctx.getRequest<Request>();
     const response = ctx.getResponse<Response>();
 
-    const correlationId = (request as any).correlationId as
-      | string
-      | undefined;
+    const correlationId = (request as any).correlationId as string | undefined;
 
     // Log the full error for internal debugging
     this.logger.error(
@@ -46,7 +43,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     );
 
     const isProduction = process.env.NODE_ENV === 'production';
-    
+
     const body: any = {
       success: false,
       statusCode: HttpStatus.INTERNAL_SERVER_ERROR,

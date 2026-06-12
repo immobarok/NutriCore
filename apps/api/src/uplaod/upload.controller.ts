@@ -30,7 +30,7 @@ export class UploadController {
     file: Express.Multer.File,
   ) {
     const result = await this.cloudinaryService.uploadFile(file, 'images');
-    
+
     return {
       url: result.secure_url,
       publicId: result.public_id,
@@ -54,7 +54,7 @@ export class UploadController {
     file: Express.Multer.File,
   ) {
     const result = await this.cloudinaryService.uploadFile(file, 'videos');
-    
+
     return {
       url: result.secure_url,
       publicId: result.public_id,

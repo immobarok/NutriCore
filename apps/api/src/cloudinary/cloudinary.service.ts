@@ -19,7 +19,12 @@ export class CloudinaryService {
           fetch_format: 'auto',
         },
         (error: UploadApiErrorResponse, result: UploadApiResponse) => {
-          if (error) return reject(error);
+          if (error) {
+            const uploadError: Error =
+              error instanceof Error ? error : new Error(error.message);
+            reject(uploadError);
+            return;
+          }
           resolve(result);
         },
       );
@@ -28,7 +33,10 @@ export class CloudinaryService {
     });
   }
 
-  async deleteFile(publicId: string, resourceType: 'image' | 'video' = 'image') {
+  async deleteFile(
+    publicId: string,
+    resourceType: 'image' | 'video' = 'image',
+  ) {
     return cloudinary.uploader.destroy(publicId, {
       resource_type: resourceType,
     });

@@ -29,7 +29,10 @@ import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['env.local', '.env'],
+    }),
     PrismaModule,
     AuthModule,
     RedisModule,
@@ -60,6 +63,3 @@ export class AppModule implements NestModule {
       .forRoutes('*');
   }
 }
-
-
-

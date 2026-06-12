@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { createHash } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { MailService } from '../mail/mail.service';
@@ -17,6 +18,14 @@ import {
   RefreshTokenDto,
 } from './dto';
 import { Role } from '../common/decorators/roles.decorator';
+
+type RefreshTokenPayload = {
+  sub: string;
+  email: string;
+  role: string;
+  isVerified: boolean;
+  exp?: number;
+};
 
 @Injectable()
 export class AuthService {
@@ -57,7 +66,7 @@ export class AuthService {
 
   async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    
+
     if (!user) {
       throw new UnauthorizedException('No user found with this email');
     }
@@ -157,21 +166,68 @@ export class AuthService {
 
   async refreshToken(dto: RefreshTokenDto) {
     try {
-      const payload = this.jwtService.verify(dto.refreshToken, {
-        secret: process.env.JWT_SECRET,
-      });
+      const blacklistKey = this.getRefreshTokenBlacklistKey(dto.refreshToken);
+      const isBlacklisted = await this.redis.get(blacklistKey);
+      if (isBlacklisted) {
+        throw new UnauthorizedException('Refresh token has been revoked');
+      }
+
+      const payload = this.jwtService.verify<RefreshTokenPayload>(
+        dto.refreshToken,
+        {
+          secret: process.env.JWT_SECRET,
+        },
+      );
       const user = await this.prisma.user.findUnique({
         where: { id: payload.sub },
       });
       if (!user) throw new UnauthorizedException('User not found');
 
       return this.login(user);
-    } catch (e) {
+    } catch {
+      throw new UnauthorizedException('Invalid refresh token');
+    }
+  }
+
+  async logout(refreshToken: string): Promise<{ success: boolean }> {
+    try {
+      const payload = this.jwtService.verify<RefreshTokenPayload>(
+        refreshToken,
+        {
+          secret: process.env.JWT_SECRET,
+        },
+      );
+
+      const expiresInSeconds = this.getTokenRemainingTtl(payload);
+      if (expiresInSeconds > 0) {
+        await this.redis.set(
+          this.getRefreshTokenBlacklistKey(refreshToken),
+          'true',
+          expiresInSeconds,
+        );
+      }
+
+      return { success: true };
+    } catch {
       throw new UnauthorizedException('Invalid refresh token');
     }
   }
 
   private generateOtp(): string {
     return Math.floor(100000 + Math.random() * 900000).toString();
+  }
+
+  private getRefreshTokenBlacklistKey(refreshToken: string): string {
+    const tokenHash = createHash('sha256').update(refreshToken).digest('hex');
+    return `blacklist_refresh_token:${tokenHash}`;
+  }
+
+  private getTokenRemainingTtl(payload: RefreshTokenPayload): number {
+    if (!payload.exp) {
+      return 0;
+    }
+
+    const nowInSeconds = Math.floor(Date.now() / 1000);
+    return Math.max(payload.exp - nowInSeconds, 0);
   }
 }

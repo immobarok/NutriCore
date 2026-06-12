@@ -8,7 +8,9 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   onModuleInit() {
     const redisUrl = process.env.REDIS_URL;
     if (!redisUrl) {
-      console.warn('⚠️ REDIS_URL not found in environment. Redis features will be disabled.');
+      console.warn(
+        '⚠️ REDIS_URL not found in environment. Redis features will be disabled.',
+      );
       return;
     }
 
@@ -21,9 +23,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
         },
       });
 
-      this.redisClient.on('error', (err) => {
-        // Silent error to prevent crash, but could log if needed
-      });
+      this.redisClient.on('error', () => undefined);
     } catch (error) {
       console.error('Failed to initialize Redis:', error);
     }
@@ -41,14 +41,16 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       } else {
         await this.redisClient.set(key, value);
       }
-    } catch (e) {}
+    } catch {
+      return;
+    }
   }
 
   async get(key: string): Promise<string | null> {
     if (!this.redisClient) return null;
     try {
       return await this.redisClient.get(key);
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -57,7 +59,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     if (!this.redisClient) return 0;
     try {
       return await this.redisClient.del(key);
-    } catch (e) {
+    } catch {
       return 0;
     }
   }
@@ -66,7 +68,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     if (!this.redisClient) return 0;
     try {
       return await this.redisClient.exists(key);
-    } catch (e) {
+    } catch {
       return 0;
     }
   }

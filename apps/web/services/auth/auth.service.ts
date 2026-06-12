@@ -43,8 +43,16 @@ export const authService = {
 
 
     logout: async (): Promise<void> => {
+        const refreshToken = apiClient.tokens.getRefreshToken();
+
         try {
-            await apiClient.post(ENDPOINTS.AUTH.LOGOUT);
+            if (refreshToken) {
+                await apiClient.post(
+                    ENDPOINTS.AUTH.LOGOUT,
+                    { refreshToken },
+                    { auth: false }
+                );
+            }
         } finally {
             apiClient.tokens.clearTokens();
         }

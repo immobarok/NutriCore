@@ -19,25 +19,28 @@ export class CategoriesService {
     return name
       .toLowerCase()
       .trim()
-      .replace(/[^\w\s-]/g, '')     // Remove special chars
-      .replace(/\s+/g, '-')          // Replace spaces with -
-      .replace(/-+/g, '-');          // Remove consecutive -
+      .replace(/[^\w\s-]/g, '') // Remove special chars
+      .replace(/\s+/g, '-') // Replace spaces with -
+      .replace(/-+/g, '-'); // Remove consecutive -
   }
 
   // Helper: Ensure unique slug
-  private async ensureUniqueSlug(baseSlug: string, excludeId?: string): Promise<string> {
+  private async ensureUniqueSlug(
+    baseSlug: string,
+    excludeId?: string,
+  ): Promise<string> {
     let slug = baseSlug;
     let counter = 1;
-    
+
     while (true) {
       const existing = await this.prisma.category.findUnique({
         where: { slug },
       });
-      
+
       if (!existing || existing.id === excludeId) {
         return slug;
       }
-      
+
       slug = `${baseSlug}-${counter}`;
       counter++;
     }
@@ -78,7 +81,9 @@ export class CategoriesService {
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2002') {
-          throw new ConflictException('Category with this name/slug already exists');
+          throw new ConflictException(
+            'Category with this name/slug already exists',
+          );
         }
       }
       throw error;
@@ -125,7 +130,7 @@ export class CategoriesService {
     ]);
 
     return {
-      data: categories.map(c => this.mapToResponseDto(c)),
+      data: categories.map((c) => this.mapToResponseDto(c)),
       meta: {
         total,
         page,
@@ -156,13 +161,18 @@ export class CategoriesService {
     });
 
     if (!category) {
-      throw new NotFoundException(`Category with ID or slug '${idOrSlug}' not found`);
+      throw new NotFoundException(
+        `Category with ID or slug '${idOrSlug}' not found`,
+      );
     }
 
     return this.mapToResponseDto(category);
   }
 
-  async update(id: string, dto: UpdateCategoryDto): Promise<CategoryResponseDto> {
+  async update(
+    id: string,
+    dto: UpdateCategoryDto,
+  ): Promise<CategoryResponseDto> {
     const existing = await this.prisma.category.findUnique({ where: { id } });
     if (!existing) {
       throw new NotFoundException(`Category with ID '${id}' not found`);
@@ -181,7 +191,9 @@ export class CategoriesService {
         data: {
           ...(dto.name && { name: dto.name }),
           ...(slug !== existing.slug && { slug }),
-          ...(dto.description !== undefined && { description: dto.description }),
+          ...(dto.description !== undefined && {
+            description: dto.description,
+          }),
           ...(dto.image !== undefined && { image: dto.image }),
         },
         include: {
@@ -213,7 +225,7 @@ export class CategoriesService {
     // Prevent deletion if products exist
     if (existing._count.products > 0) {
       throw new BadRequestException(
-        `Cannot delete category. It has ${existing._count.products} associated products.`
+        `Cannot delete category. It has ${existing._count.products} associated products.`,
       );
     }
 
