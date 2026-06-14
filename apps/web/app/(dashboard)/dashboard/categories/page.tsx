@@ -1,9 +1,8 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import {
-  Eye,
   FolderTree,
   ImageIcon,
   Link2,
@@ -19,19 +18,10 @@ import {
   AdminShell,
   MetricCard,
   SectionCard,
-  StatusBadge,
 } from "../_components/admin-ui";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Sheet,
   SheetClose,
@@ -43,15 +33,7 @@ import {
   SheetPortal,
   SheetTitle,
 } from "@/components/animate-ui/components/radix/sheet";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-
-type CategoryStatus = "PUBLISHED" | "DRAFT" | "ARCHIVED";
-
-type CatalogProduct = {
-  id: string;
-  title: string;
-};
 
 type Category = {
   id: string;
@@ -59,172 +41,186 @@ type Category = {
   slug: string;
   description: string;
   image: string;
-  status: CategoryStatus;
-  productIds: string[];
+  productCount: number;
   createdAt: string;
   updatedAt: string;
 };
 
-const availableProducts: CatalogProduct[] = [
-  { id: "am-02-focus-capsules", title: "AM-02 Focus Capsules" },
-  { id: "daily-microbiome-blend", title: "Daily Microbiome Blend" },
-  { id: "recovery-greens-pack", title: "Recovery Greens Pack" },
-  { id: "sleep-reset-sachets", title: "Sleep Reset Sachets" },
-  { id: "probiotic-travel-kit", title: "Probiotic Travel Kit" },
-  { id: "electrolyte-mineral-drops", title: "Electrolyte Mineral Drops" },
-];
-
-const initialCategories: Category[] = [
-  {
-    id: "cat_cognitive",
-    name: "Cognitive Energy",
-    slug: "cognitive-energy",
-    description: "Products that support focus, clarity, and sustained energy.",
-    image: "/images/categories/cognitive-energy.png",
-    status: "PUBLISHED",
-    productIds: ["am-02-focus-capsules", "electrolyte-mineral-drops"],
-    createdAt: "2026-04-20T08:30:00.000Z",
-    updatedAt: "2026-05-06T11:10:00.000Z",
-  },
-  {
-    id: "cat_gut",
-    name: "Gut Health",
-    slug: "gut-health",
-    description: "Daily microbiome and digestive support products.",
-    image: "/images/categories/gut-health.png",
-    status: "PUBLISHED",
-    productIds: ["daily-microbiome-blend", "probiotic-travel-kit"],
-    createdAt: "2026-04-18T09:15:00.000Z",
-    updatedAt: "2026-05-04T10:05:00.000Z",
-  },
-  {
-    id: "cat_recovery",
-    name: "Recovery",
-    slug: "recovery",
-    description: "Sleep, stress, and post-training recovery support.",
-    image: "/images/categories/recovery.png",
-    status: "PUBLISHED",
-    productIds: ["recovery-greens-pack", "sleep-reset-sachets"],
-    createdAt: "2026-04-15T14:20:00.000Z",
-    updatedAt: "2026-05-01T17:45:00.000Z",
-  },
-  {
-    id: "cat_nutrition",
-    name: "Nutrition",
-    slug: "nutrition",
-    description: "Foundational nutrition and daily wellness essentials.",
-    image: "/images/categories/nutrition.png",
-    status: "DRAFT",
-    productIds: ["recovery-greens-pack", "electrolyte-mineral-drops"],
-    createdAt: "2026-04-12T12:00:00.000Z",
-    updatedAt: "2026-04-28T16:30:00.000Z",
-  },
-];
-
-const statusOptions: CategoryStatus[] = ["PUBLISHED", "DRAFT", "ARCHIVED"];
-
 export default function CategoriesPage() {
-  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<CategoryStatus | "ALL">(
-    "ALL",
-  );
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const activeCategory =
-    categories.find((category) => category.id === activeCategoryId) ?? null;
+  const fetchCategories = () => {
+    setIsLoading(true);
+    fetch("http://localhost:8000/api/v1/categories")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.data?.data) {
+          setCategories(data.data.data);
+        } else if (data?.data && Array.isArray(data.data)) {
+          setCategories(data.data);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        toast.error("Failed to fetch categories");
+      })
+      .finally(() => setIsLoading(false));
+  };
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const activeCategory = categories.find((c) => c.id === activeCategoryId) ?? null;
 
   const filteredCategories = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) return categories;
 
     return categories.filter((category) => {
-      const matchesQuery = [
-        category.name,
-        category.slug,
-        category.description,
-        category.image,
-      ]
+      return [category.name, category.slug, category.description]
+        .filter(Boolean)
         .join(" ")
         .toLowerCase()
         .includes(normalizedQuery);
-      const matchesStatus =
-        statusFilter === "ALL" || category.status === statusFilter;
-
-      return matchesQuery && matchesStatus;
     });
-  }, [categories, query, statusFilter]);
+  }, [categories, query]);
 
   const metrics = useMemo(
     () => ({
       total: categories.length,
-      linkedProducts: categories.reduce(
-        (sum, category) => sum + category.productIds.length,
-        0,
-      ),
-      media: categories.filter((category) => category.image.trim()).length,
-      published: categories.filter((category) => category.status === "PUBLISHED")
-        .length,
+      linkedProducts: categories.reduce((sum, category) => sum + (category.productCount || 0), 0),
+      media: categories.filter((category) => category.image?.trim()).length,
     }),
     [categories],
   );
 
-  function createCategory(formData: FormData) {
+  async function createCategory(formData: FormData) {
     const name = String(formData.get("name") || "").trim();
-    const slug = slugify(String(formData.get("slug") || name));
-
-    if (!name || !slug) {
-      toast.error("Name and slug are required");
+    if (!name) {
+      toast.error("Name is required");
       return;
     }
 
-    if (categories.some((category) => category.slug === slug)) {
-      toast.error("Slug already exists", {
-        description: "Use a unique category slug before saving.",
+    let imageUrl = "";
+    const imageFile = formData.get("imageFile") as File;
+    if (imageFile && imageFile.size > 0) {
+      const uploadFormData = new FormData();
+      uploadFormData.append("file", imageFile);
+      try {
+        const res = await fetch("http://localhost:8000/api/v1/upload/image", {
+          method: "POST",
+          body: uploadFormData,
+        });
+        if (res.ok) {
+          const uploaded = await res.json();
+          imageUrl = uploaded.data.url;
+        } else {
+          toast.error("Image upload failed");
+          return;
+        }
+      } catch (err) {
+        toast.error("Image upload error");
+        return;
+      }
+    }
+
+    try {
+      const res = await fetch("http://localhost:8000/api/v1/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          description: String(formData.get("description") || "").trim() || undefined,
+          image: imageUrl || undefined,
+        }),
       });
+      if (!res.ok) {
+        const errorData = await res.json();
+        toast.error("Failed to create category", { description: errorData.message || "Unknown error" });
+        return;
+      }
+      toast.success("Category created");
+      setIsCreateOpen(false);
+      fetchCategories();
+    } catch (err) {
+      toast.error("Network error creating category");
+    }
+  }
+
+  async function updateCategory(id: string, updates: FormData) {
+    const name = String(updates.get("name") || "").trim();
+    if (!name) {
+      toast.error("Name is required");
       return;
     }
 
-    const selectedProducts = availableProducts
-      .filter((product) => formData.get(`product-${product.id}`) === "on")
-      .map((product) => product.id);
-    const now = new Date().toISOString();
-    const newCategory: Category = {
-      id: `cat_${Date.now()}`,
-      name,
-      slug,
-      description: String(formData.get("description") || "").trim(),
-      image: String(formData.get("image") || "").trim(),
-      status: formData.get("isPublished") === "on" ? "PUBLISHED" : "DRAFT",
-      productIds: selectedProducts,
-      createdAt: now,
-      updatedAt: now,
-    };
+    let imageUrl = activeCategory?.image || "";
+    const imageFile = updates.get("imageFile") as File;
+    if (imageFile && imageFile.size > 0) {
+      const uploadFormData = new FormData();
+      uploadFormData.append("file", imageFile);
+      try {
+        const res = await fetch("http://localhost:8000/api/v1/upload/image", {
+          method: "POST",
+          body: uploadFormData,
+        });
+        if (res.ok) {
+          const uploaded = await res.json();
+          imageUrl = uploaded.data.url;
+        } else {
+          toast.error("Image upload failed");
+          return;
+        }
+      } catch (err) {
+        toast.error("Image upload error");
+        return;
+      }
+    }
 
-    setCategories((currentCategories) => [newCategory, ...currentCategories]);
-    setIsCreateOpen(false);
-    setActiveCategoryId(newCategory.id);
-    toast.success("Category created", {
-      description: `${newCategory.name} is ready to manage.`,
-    });
+    try {
+      const res = await fetch(`http://localhost:8000/api/v1/categories/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          description: String(updates.get("description") || "").trim() || undefined,
+          image: imageUrl || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const errorData = await res.json();
+        toast.error("Failed to update category", { description: errorData.message || "Unknown error" });
+        return;
+      }
+      toast.success("Category updated");
+      setActiveCategoryId(null);
+      fetchCategories();
+    } catch (err) {
+      toast.error("Network error updating category");
+    }
   }
 
-  function updateCategory(id: string, updates: Partial<Category>) {
-    setCategories((currentCategories) =>
-      currentCategories.map((category) =>
-        category.id === id
-          ? { ...category, ...updates, updatedAt: new Date().toISOString() }
-          : category,
-      ),
-    );
-  }
-
-  function deleteCategory(id: string) {
-    setCategories((currentCategories) =>
-      currentCategories.filter((category) => category.id !== id),
-    );
-    setActiveCategoryId(null);
-    toast.success("Category removed from dashboard");
+  async function deleteCategory(id: string) {
+    try {
+      const res = await fetch(`http://localhost:8000/api/v1/categories/${id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const errorData = await res.json();
+        toast.error("Failed to delete category", { description: errorData.message || "Unknown error" });
+        return;
+      }
+      toast.success("Category deleted");
+      setActiveCategoryId(null);
+      fetchCategories();
+    } catch (err) {
+      toast.error("Network error deleting category");
+    }
   }
 
   return (
@@ -232,22 +228,22 @@ export default function CategoriesPage() {
       <AdminPageHeader
         eyebrow="Catalog"
         title="Categories"
-        description="Manage category names, slugs, descriptions, images, visibility, and connected products."
+        description="Manage category names, slugs, descriptions, images, and connected products."
         action="New category"
         onActionClick={() => setIsCreateOpen(true)}
       />
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <MetricCard
           label="Categories"
           value={String(metrics.total)}
-          detail={`${metrics.published} published`}
+          detail={isLoading ? "Loading..." : "Total categories"}
           icon={FolderTree}
         />
         <MetricCard
           label="Product links"
           value={String(metrics.linkedProducts)}
-          detail="Mapped"
+          detail="Products mapped"
           icon={Link2}
         />
         <MetricCard
@@ -256,50 +252,23 @@ export default function CategoriesPage() {
           detail="Hero images"
           icon={ImageIcon}
         />
-        <MetricCard
-          label="Drafts"
-          value={String(
-            categories.filter((category) => category.status === "DRAFT").length,
-          )}
-          detail="Needs review"
-          icon={Tags}
-        />
       </div>
 
       <SectionCard
         title="Category structure"
-        description="Search, filter, create, edit, publish, archive, and map products to categories."
+        description="Search, filter, create, edit, and map products to categories."
       >
         <div className="space-y-4">
-          <div className="grid gap-3 md:grid-cols-[1fr_220px]">
+          <div className="grid gap-3 md:grid-cols-[1fr]">
             <div className="flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-3">
               <Search className="size-4 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 className="h-8 border-0 px-0 focus-visible:ring-0"
-                placeholder="Search name, slug, description, image"
+                placeholder="Search name, slug, description..."
               />
             </div>
-
-            <Select
-              value={statusFilter}
-              onValueChange={(value) =>
-                setStatusFilter(value as CategoryStatus | "ALL")
-              }
-            >
-              <SelectTrigger className="h-10 w-full bg-background">
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ALL">All statuses</SelectItem>
-                {statusOptions.map((status) => (
-                  <SelectItem key={status} value={status}>
-                    {formatStatus(status)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
 
           <div className="grid gap-3">
@@ -309,8 +278,12 @@ export default function CategoriesPage() {
                 className="grid gap-4 rounded-xl border border-border bg-background p-4 lg:grid-cols-[1.2fr_0.9fr_auto_auto]"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
-                    <Tags className="size-5" />
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary overflow-hidden text-secondary-foreground">
+                    {category.image ? (
+                      <img src={category.image} alt={category.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <Tags className="size-5" />
+                    )}
                   </div>
                   <div className="min-w-0">
                     <h3 className="truncate font-semibold">{category.name}</h3>
@@ -322,35 +295,15 @@ export default function CategoriesPage() {
 
                 <div className="self-center">
                   <p className="text-sm font-medium">/{category.slug}</p>
-                  <p className="line-clamp-1 text-xs text-muted-foreground">
-                    {category.image || "No image"}
-                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 self-center">
-                  <StatusBadge>{formatStatus(category.status)}</StatusBadge>
                   <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-                    {category.productIds.length} products
+                    {category.productCount} products
                   </span>
                 </div>
 
                 <div className="flex items-center justify-end gap-2 self-center">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      updateCategory(category.id, {
-                        status:
-                          category.status === "PUBLISHED"
-                            ? "DRAFT"
-                            : "PUBLISHED",
-                      })
-                    }
-                  >
-                    <Eye className="size-4" />
-                    {category.status === "PUBLISHED" ? "Unpublish" : "Publish"}
-                  </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -364,11 +317,11 @@ export default function CategoriesPage() {
             ))}
           </div>
 
-          {filteredCategories.length === 0 ? (
+          {filteredCategories.length === 0 && !isLoading ? (
             <div className="rounded-xl border border-dashed border-border bg-background p-8 text-center">
               <p className="font-semibold text-foreground">No categories found</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Adjust search or filters to see more category records.
+                Adjust search or create a new category.
               </p>
             </div>
           ) : null}
@@ -382,17 +335,19 @@ export default function CategoriesPage() {
         onSubmit={createCategory}
       />
 
-      <CategoryFormSheet
-        key={activeCategory?.id ?? "edit-category"}
-        mode="edit"
-        category={activeCategory}
-        open={Boolean(activeCategory)}
-        onOpenChange={(open) => {
-          if (!open) setActiveCategoryId(null);
-        }}
-        onDelete={deleteCategory}
-        onUpdate={updateCategory}
-      />
+      {activeCategory && (
+        <CategoryFormSheet
+          key={activeCategory.id}
+          mode="edit"
+          category={activeCategory}
+          open={Boolean(activeCategory)}
+          onOpenChange={(open) => {
+            if (!open) setActiveCategoryId(null);
+          }}
+          onDelete={deleteCategory}
+          onUpdate={updateCategory}
+        />
+      )}
     </AdminShell>
   );
 }
@@ -411,13 +366,9 @@ function CategoryFormSheet({
   onDelete?: (id: string) => void;
   onOpenChange: (open: boolean) => void;
   onSubmit?: (formData: FormData) => void;
-  onUpdate?: (id: string, updates: Partial<Category>) => void;
+  onUpdate?: (id: string, updates: FormData) => void;
   open: boolean;
 }) {
-  const [draftProductIds, setDraftProductIds] = useState<string[]>(
-    category?.productIds ?? [],
-  );
-
   const isEdit = mode === "edit" && category;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -426,46 +377,13 @@ function CategoryFormSheet({
 
     if (!isEdit) {
       onSubmit?.(formData);
-      return;
+    } else {
+      onUpdate?.(category.id, formData);
     }
-
-    const name = String(formData.get("name") || "").trim();
-    const slug = slugify(String(formData.get("slug") || name));
-
-    if (!name || !slug) {
-      toast.error("Name and slug are required");
-      return;
-    }
-
-    onUpdate?.(category.id, {
-      name,
-      slug,
-      description: String(formData.get("description") || "").trim(),
-      image: String(formData.get("image") || "").trim(),
-      status: formData.get("isPublished") === "on" ? "PUBLISHED" : "DRAFT",
-      productIds: draftProductIds,
-    });
-    toast.success("Category updated", {
-      description: `${name} changes are reflected in the dashboard.`,
-    });
-  }
-
-  function toggleProduct(productId: string) {
-    setDraftProductIds((currentIds) =>
-      currentIds.includes(productId)
-        ? currentIds.filter((id) => id !== productId)
-        : [...currentIds, productId],
-    );
   }
 
   return (
-    <Sheet
-      open={open}
-      onOpenChange={(nextOpen) => {
-        if (nextOpen) setDraftProductIds(category?.productIds ?? []);
-        onOpenChange(nextOpen);
-      }}
-    >
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetPortal>
         <SheetOverlay className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm" />
         <SheetContent
@@ -478,7 +396,7 @@ function CategoryFormSheet({
                 {isEdit ? "Edit category" : "New category"}
               </SheetTitle>
               <SheetDescription className="mt-1 text-sm text-muted-foreground">
-                Manage category fields and product mappings.
+                Manage category fields.
               </SheetDescription>
             </div>
             <SheetClose asChild>
@@ -501,24 +419,29 @@ function CategoryFormSheet({
                       required
                     />
                   </Field>
-                  <Field label="Slug" htmlFor={`${mode}-category-slug`}>
+                  <Field label="Slug (Auto-generated)" htmlFor={`${mode}-category-slug`}>
                     <Input
                       id={`${mode}-category-slug`}
-                      name="slug"
                       defaultValue={category?.slug ?? ""}
                       placeholder="gut-health"
-                      required
+                      disabled
+                      title="Slug is generated by the server"
                     />
                   </Field>
                 </div>
 
-                <Field label="Image URL" htmlFor={`${mode}-category-image`}>
+                <Field label="Image" htmlFor={`${mode}-category-image`}>
                   <Input
                     id={`${mode}-category-image`}
-                    name="image"
-                    defaultValue={category?.image ?? ""}
-                    placeholder="/images/categories/gut-health.png"
+                    name="imageFile"
+                    type="file"
+                    accept="image/*"
                   />
+                  {category?.image && (
+                    <div className="mt-2 text-sm text-muted-foreground">
+                      Current: <a href={category.image} target="_blank" className="underline hover:text-foreground">View Image</a>
+                    </div>
+                  )}
                 </Field>
 
                 <Field
@@ -533,49 +456,6 @@ function CategoryFormSheet({
                     className="min-h-28"
                   />
                 </Field>
-
-                <div className="flex items-center justify-between rounded-lg border border-border bg-background px-4 py-3">
-                  <div>
-                    <Label htmlFor={`${mode}-category-published`}>
-                      Published
-                    </Label>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Show this category in catalog navigation and storefronts.
-                    </p>
-                  </div>
-                  <Switch
-                    id={`${mode}-category-published`}
-                    name="isPublished"
-                    defaultChecked={category?.status === "PUBLISHED"}
-                  />
-                </div>
-              </Panel>
-
-              <Panel title="Connected products">
-                <div className="grid gap-3">
-                  {availableProducts.map((product) => (
-                    <label
-                      key={product.id}
-                      className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3"
-                    >
-                      <span className="text-sm font-medium">
-                        {product.title}
-                      </span>
-                      {isEdit ? (
-                        <Checkbox
-                          checked={draftProductIds.includes(product.id)}
-                          onCheckedChange={() => toggleProduct(product.id)}
-                          aria-label={`Toggle ${product.title}`}
-                        />
-                      ) : (
-                        <Checkbox
-                          name={`product-${product.id}`}
-                          aria-label={`Toggle ${product.title}`}
-                        />
-                      )}
-                    </label>
-                  ))}
-                </div>
               </Panel>
 
               {isEdit ? (
@@ -585,7 +465,7 @@ function CategoryFormSheet({
                       ["Category ID", category.id],
                       ["Created", formatDate(category.createdAt)],
                       ["Updated", formatDate(category.updatedAt)],
-                      ["Status", formatStatus(category.status)],
+                      ["Products", String(category.productCount)],
                     ]}
                   />
                 </Panel>
@@ -594,25 +474,13 @@ function CategoryFormSheet({
 
             <SheetFooter className="flex flex-col-reverse gap-3 border-t border-border px-6 py-4 sm:flex-row sm:justify-end">
               {isEdit ? (
-                <>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      onUpdate?.(category.id, { status: "ARCHIVED" });
-                      toast.success("Category archived");
-                    }}
-                  >
-                    Archive
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    onClick={() => onDelete?.(category.id)}
-                  >
-                    Delete
-                  </Button>
-                </>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => onDelete?.(category.id)}
+                >
+                  Delete
+                </Button>
               ) : null}
               <SheetClose asChild>
                 <Button type="button" variant="outline">
@@ -667,25 +535,14 @@ function DetailGrid({ items }: { items: Array<[string, string]> }) {
   );
 }
 
-function slugify(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function formatStatus(status: string) {
-  return status
-    .split("_")
-    .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
-    .join(" ");
-}
-
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(value));
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }).format(new Date(value));
+  } catch(e) {
+    return value;
+  }
 }

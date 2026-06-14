@@ -9,8 +9,9 @@ export async function ProductSection() {
   try {
     const res = await fetch("http://localhost:8000/api/v1/products", { next: { revalidate: 0 } });
     if (res.ok) {
-      const data = await res.json();
-      products = data.slice(0, 4).map((p: any) => ({
+      const responseObj = await res.json();
+      const apiProducts = responseObj.data || [];
+      products = apiProducts.slice(0, 4).map((p: any) => ({
         slug: p.slug,
         code: p.badge || p.title,
         name: p.title,

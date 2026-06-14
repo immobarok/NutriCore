@@ -54,7 +54,7 @@ export default function ProductsPage() {
   const fetchProducts = () => {
     fetch("http://localhost:8000/api/v1/products")
       .then(res => res.json())
-      .then(data => setProducts(data))
+      .then(data => setProducts(data?.data || []))
       .catch(console.error);
   };
 
@@ -62,7 +62,10 @@ export default function ProductsPage() {
     fetch("http://localhost:8000/api/v1/categories")
       .then(res => res.json())
       .then(data => {
-        if (data?.data) {
+        // The endpoint returns { success: true, data: { success: true, data: [] } } due to the double wrapping
+        if (data?.data?.data) {
+          setCategories(data.data.data);
+        } else if (data?.data && Array.isArray(data.data)) {
           setCategories(data.data);
         }
       })
@@ -328,13 +331,13 @@ function ProductDetailsForm({ categories = [] }: { categories?: any[] }) {
                   <SelectTrigger id="product-category-id" className="h-8 w-full">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent style={{ zIndex: 99999 }}>
                     {categories.length > 0 ? (
                       categories.map(category => (
                         <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>
                       ))
                     ) : (
-                      <SelectItem value="loading" disabled>Loading categories...</SelectItem>
+                      <SelectItem value="empty">No categories found</SelectItem>
                     )}
                   </SelectContent>
                 </Select>
@@ -801,7 +804,7 @@ function ProductDetailsForm({ categories = [] }: { categories?: any[] }) {
                     <SelectTrigger id={`offer-${index}`} className="h-8 w-full">
                       <SelectValue placeholder="Select offer" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent style={{ zIndex: 99999 }}>
                       <SelectItem value="summer-sale">Summer Sale</SelectItem>
                       <SelectItem value="bundle-boost">Bundle Boost</SelectItem>
                       <SelectItem value="focus20">FOCUS20</SelectItem>
