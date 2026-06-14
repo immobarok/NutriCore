@@ -8,7 +8,7 @@ const adapter = new PrismaPg({
 });
 const prisma = new PrismaClient({ adapter });
 
-async function main() { 
+async function main() {
   console.log('🌱 Starting database seed...');
 
   // Configuration
