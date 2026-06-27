@@ -58,9 +58,9 @@ export class ErrorInterceptor implements NestInterceptor {
               : ((exceptionResponse as any).message ?? error.message);
           errorName = error.name;
         } else {
-          // Never leak internal details to the client
+          // Temporarily leak internal details to debug the 500 error
           statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
-          message = 'An unexpected error occurred';
+          message = 'An unexpected error occurred: ' + (error?.message || String(error));
           errorName = 'InternalServerError';
 
           this.logger.error(
