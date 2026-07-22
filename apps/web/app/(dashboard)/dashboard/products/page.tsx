@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   BadgeCheck,
   Boxes,
@@ -44,15 +44,40 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 
-const products = [
-  ["AM-02 Focus Capsules", "Cognitive Energy", "$64.00", "128", "Active"],
-  ["Daily Microbiome Blend", "Gut Health", "$48.00", "42", "Active"],
-  ["Recovery Greens Pack", "Nutrition", "$39.00", "16", "Low stock"],
-  ["Sleep Reset Sachets", "Recovery", "$52.00", "0", "Draft"],
-];
+
 
 export default function ProductsPage() {
   const [isAddProductOpen, setIsAddProductOpen] = useState(false);
+  const [products, setProducts] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  const fetchProducts = () => {
+    fetch("http://localhost:8000/api/v1/products")
+      .then(res => res.json())
+      .then(data => setProducts(data?.data || []))
+      .catch(console.error);
+  };
+
+  const fetchCategories = () => {
+    fetch("http://localhost:8000/api/v1/categories")
+      .then(res => res.json())
+      .then(data => {
+        // The endpoint returns { success: true, data: { success: true, data: [] } } due to the double wrapping
+        if (data?.data?.data) {
+          setCategories(data.data.data);
+        } else if (data?.data && Array.isArray(data.data)) {
+          setCategories(data.data);
+        }
+      })
+      .catch(console.error);
+  };
+
+  useEffect(() => {
+    fetchProducts();
+    fetchCategories();
+  }, []);
+
+  const safeProducts = Array.isArray(products) ? products : [];
 
   return (
     <AdminShell>
@@ -94,9 +119,61 @@ export default function ProductsPage() {
 
             <form
               className="flex min-h-0 flex-1 flex-col"
-              onSubmit={(event) => event.preventDefault()}
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const formData = new FormData(event.currentTarget);
+                
+                const imageFile = formData.get('thumbnailImageFile') as File;
+                const videoFile = formData.get('thumbnailVideoFile') as File;
+                
+                let imageUrl = '';
+                let videoUrl = '';
+                
+                if (imageFile && imageFile.size > 0) {
+                  const imgData = new FormData();
+                  imgData.append('file', imageFile);
+                  const res = await fetch('http://localhost:8000/api/v1/upload/image', { method: 'POST', body: imgData });
+                  const data = await res.json();
+                  imageUrl = data.url;
+                }
+                
+                if (videoFile && videoFile.size > 0) {
+                  const vidData = new FormData();
+                  vidData.append('file', videoFile);
+                  const res = await fetch('http://localhost:8000/api/v1/upload/video', { method: 'POST', body: vidData });
+                  const data = await res.json();
+                  videoUrl = data.url;
+                }
+
+                const payload = {
+                  title: formData.get('title'),
+                  slug: formData.get('slug'),
+                  categoryId: formData.get('categoryId'),
+                  badge: formData.get('badge') || undefined,
+                  shortDescription: formData.get('shortDescription') || undefined,
+                  description: formData.get('description'),
+                  howToUse: formData.get('howToUse') || undefined,
+                  price: parseFloat(formData.get('price') as string),
+                  compareAtPrice: formData.get('compareAtPrice') ? parseFloat(formData.get('compareAtPrice') as string) : undefined,
+                  stock: parseInt(formData.get('stock') as string) || 0,
+                  isActive: formData.get('isActive') === 'on',
+                  thumbnailImage: imageUrl,
+                  thumbnailVideo: videoUrl || undefined,
+                };
+
+                const response = await fetch('http://localhost:8000/api/v1/products', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payload)
+                });
+                
+                if(response.ok) {
+                   setIsAddProductOpen(false);
+                   fetchProducts();
+                }
+              }}
             >
-              <ProductDetailsForm />
+              <ProductDetailsForm categories={categories} />
 
               <SheetFooter className="flex flex-col-reverse gap-3 border-t border-border px-6 py-4 sm:flex-row sm:justify-end">
                 <SheetClose asChild>
@@ -114,26 +191,26 @@ export default function ProductsPage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Total products"
-          value="86"
-          detail="74 active"
+          value={safeProducts.length.toString()}
+          detail={`${safeProducts.filter(p => p?.isActive).length} active`}
           icon={Boxes}
         />
         <MetricCard
           label="Low stock"
-          value="12"
+          value={safeProducts.filter(p => p?.stock < 10).length.toString()}
           detail="Needs action"
           icon={PackagePlus}
         />
         <MetricCard
           label="Media assets"
-          value="248"
+          value={safeProducts.reduce((acc, p) => acc + (p?.images?.length || 0) + (p?.thumbnailVideo ? 1 : 0) + (p?.thumbnailImage ? 1 : 0), 0).toString()}
           detail="Images/videos"
           icon={ImageIcon}
         />
         <MetricCard
           label="Avg rating"
-          value="4.8"
-          detail="312 reviews"
+          value={(safeProducts.reduce((acc, p) => acc + (p?.averageRating || 0), 0) / (safeProducts.length || 1)).toFixed(1)}
+          detail={`${safeProducts.reduce((acc, p) => acc + (p?.totalReviews || 0), 0)} reviews`}
           icon={Star}
         />
       </div>
@@ -157,18 +234,18 @@ export default function ProductsPage() {
                 </tr>
               </thead>
               <tbody>
-                {products.map(([name, category, price, stock, status]) => (
-                  <tr key={name} className="bg-muted/45">
+                {Array.isArray(products) && products.map((product) => (
+                  <tr key={product.id} className="bg-muted/45">
                     <td className="rounded-l-xl px-3 py-4 font-semibold">
-                      {name}
+                      {product.title}
                     </td>
                     <td className="px-3 py-4 text-muted-foreground">
-                      {category}
+                      {product.category?.name || 'Uncategorized'}
                     </td>
-                    <td className="px-3 py-4 font-bold">{price}</td>
-                    <td className="px-3 py-4">{stock}</td>
+                    <td className="px-3 py-4 font-bold">${product.price}</td>
+                    <td className="px-3 py-4">{product.stock}</td>
                     <td className="rounded-r-xl px-3 py-4">
-                      <StatusBadge>{status}</StatusBadge>
+                      <StatusBadge>{product.isActive ? 'Active' : 'Draft'}</StatusBadge>
                     </td>
                   </tr>
                 ))}
@@ -204,7 +281,7 @@ export default function ProductsPage() {
   );
 }
 
-function ProductDetailsForm() {
+function ProductDetailsForm({ categories = [] }: { categories?: any[] }) {
   const [galleryImageCount, setGalleryImageCount] = useState(3);
   const [benefitCount, setBenefitCount] = useState(3);
   const [ingredientCount, setIngredientCount] = useState(3);
@@ -254,13 +331,14 @@ function ProductDetailsForm() {
                   <SelectTrigger id="product-category-id" className="h-8 w-full">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="gut-health">Gut Health</SelectItem>
-                    <SelectItem value="cognitive-energy">
-                      Cognitive Energy
-                    </SelectItem>
-                    <SelectItem value="nutrition">Nutrition</SelectItem>
-                    <SelectItem value="recovery">Recovery</SelectItem>
+                  <SelectContent style={{ zIndex: 99999 }}>
+                    {categories.length > 0 ? (
+                      categories.map(category => (
+                        <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>
+                      ))
+                    ) : (
+                      <SelectItem value="empty">No categories found</SelectItem>
+                    )}
                   </SelectContent>
                 </Select>
               </Field>
@@ -335,30 +413,7 @@ function ProductDetailsForm() {
               </Field>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Average rating" htmlFor="product-average-rating">
-                <Input
-                  id="product-average-rating"
-                  name="averageRating"
-                  type="number"
-                  min="0"
-                  max="5"
-                  step="0.1"
-                  defaultValue="0"
-                />
-              </Field>
-              <Field label="Total reviews" htmlFor="product-total-reviews">
-                <Input
-                  id="product-total-reviews"
-                  name="totalReviews"
-                  type="number"
-                  min="0"
-                  defaultValue="0"
-                />
-              </Field>
-            </div>
-
-            <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
+            <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3 mt-4">
               <div>
                 <Label htmlFor="product-active">Active product</Label>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -376,19 +431,21 @@ function ProductDetailsForm() {
             description="Fields from Product.thumbnailImage and Product.thumbnailVideo."
           >
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Thumbnail image URL" htmlFor="product-thumbnail">
+              <Field label="Thumbnail image" htmlFor="product-thumbnail">
                 <Input
                   id="product-thumbnail"
-                  name="thumbnailImage"
-                  placeholder="/images/product.png"
+                  name="thumbnailImageFile"
+                  type="file"
+                  accept="image/*"
                   required
                 />
               </Field>
-              <Field label="Thumbnail video URL" htmlFor="product-video">
+              <Field label="Thumbnail video" htmlFor="product-video">
                 <Input
                   id="product-video"
-                  name="thumbnailVideo"
-                  placeholder="/videos/product.mp4"
+                  name="thumbnailVideoFile"
+                  type="file"
+                  accept="video/*"
                 />
               </Field>
             </div>
@@ -747,7 +804,7 @@ function ProductDetailsForm() {
                     <SelectTrigger id={`offer-${index}`} className="h-8 w-full">
                       <SelectValue placeholder="Select offer" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent style={{ zIndex: 99999 }}>
                       <SelectItem value="summer-sale">Summer Sale</SelectItem>
                       <SelectItem value="bundle-boost">Bundle Boost</SelectItem>
                       <SelectItem value="focus20">FOCUS20</SelectItem>

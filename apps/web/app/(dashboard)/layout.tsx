@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
-import { Toaster } from "@/components/ui/sonner";
 
 const chicAvenue = localFont({
   src: "../../font/ChicAvenue-Regular.otf",
@@ -34,7 +33,6 @@ export default function DashboardLayout({
           {children}
         </main>
       </DashboardSidebar>
-      <Toaster richColors position="top-right" />
     </div>
   );
 }

@@ -11,18 +11,20 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
+import { Public } from '../common/decorators/public.decorator';
 
 @Controller('upload')
 export class UploadController {
   constructor(private readonly cloudinaryService: CloudinaryService) {}
 
+  @Public()
   @Post('image')
   @UseInterceptors(FileInterceptor('file'))
   async uploadImage(
     @UploadedFile(
       new ParseFilePipe({
         validators: [
-          new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }), // 5MB
+          new MaxFileSizeValidator({ maxSize: 10 * 1024 * 1024 }), // 10MB
           new FileTypeValidator({ fileType: /(jpg|jpeg|png|webp)$/ }),
         ],
       }),
@@ -40,6 +42,7 @@ export class UploadController {
     };
   }
 
+  @Public()
   @Post('video')
   @UseInterceptors(FileInterceptor('file'))
   async uploadVideo(
@@ -63,6 +66,7 @@ export class UploadController {
     };
   }
 
+  @Public()
   @Delete()
   async deleteFile(
     @Body('publicId') publicId: string,

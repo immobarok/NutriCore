@@ -2,50 +2,30 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductGrid } from "./product-grid";
 import { Product } from "../types/product";
-const products: Product[] = [
-  {
-    slug: "ds-01",
-    code: "DS-01®",
-    name: "Daily Synbiotic",
-    badge: { text: "Bestseller", variant: "bestseller" },
-    videoSrc: { mp4: "/videos/ds-01.webm", ts: "/videos/ds-01.webm" },
-    poster: "/images/ds-01-poster.jpg",
-    price: "$49.99",
-    buttonVariant: "dark",
-  },
-  {
-    slug: "dm-02",
-    code: "DM-02™",
-    name: "Daily Multivitamin",
-    badge: { text: "New", variant: "new" },
-    videoSrc: { mp4: "/videos/ds-01.webm", ts: "/videos/ds-01.webm" },
-    poster: "/images/dm-02-poster.jpg",
-    price: "$39.99",
-    buttonVariant: "dark",
-  },
-  {
-    slug: "am-02",
-    code: "AM-02™",
-    name: "Energy + Focus",
-    badge: { text: "New", variant: "new" },
-    videoSrc: { mp4: "/videos/ds-01.webm", ts: "/videos/ds-01.webm" },
-    poster: "/images/am-02-poster.jpg",
-    price: "$34.99",
-    buttonVariant: "dark",
-  },
-  {
-    slug: "pm-02",
-    code: "PM-02™",
-    name: "Sleep + Restore",
-    badge: { text: "New", variant: "new" },
-    videoSrc: { mp4: "/videos/ds-01.webm", ts: "/videos/ds-01.webm" },
-    poster: "/images/pm-02-poster.jpg",
-    price: "$34.99",
-    buttonVariant: "light",
-  },
-];
 
-export function ProductSection() {
+
+export async function ProductSection() {
+  let products: Product[] = [];
+  try {
+    const res = await fetch("http://localhost:8000/api/v1/products", { next: { revalidate: 0 } });
+    if (res.ok) {
+      const responseObj = await res.json();
+      const apiProducts = responseObj.data || [];
+      products = apiProducts.slice(0, 4).map((p: any) => ({
+        slug: p.slug,
+        code: p.badge || p.title,
+        name: p.title,
+        badge: p.badge ? { text: p.badge, variant: "new" } : undefined,
+        videoSrc: p.thumbnailVideo ? { mp4: p.thumbnailVideo, ts: p.thumbnailVideo } : undefined,
+        poster: p.thumbnailImage,
+        price: `$${p.price}`,
+        buttonVariant: "dark",
+      }));
+    }
+  } catch (err) {
+    console.error(err);
+  }
+
   return (
     <section className="w-full bg-primary py-20 md:py-48 relative -mt-22">
       <div className="container mx-auto px-4 sm:px-6 lg:px-0">

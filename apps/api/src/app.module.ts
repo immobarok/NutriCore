@@ -26,6 +26,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
 import { UploadModule } from './uplaod/upload.module';
 import { CategoriesModule } from './categories/categories.module';
 import { CartModule } from './cart/cart.module';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { CartModule } from './cart/cart.module';
     UploadModule,
     CategoriesModule,
     CartModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [

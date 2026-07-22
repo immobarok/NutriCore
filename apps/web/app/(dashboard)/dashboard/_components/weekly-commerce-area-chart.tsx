@@ -1,9 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import React, { useEffect, useRef } from "react";
 import type { ApexOptions } from "apexcharts";
-
-const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 const series = [
   {
@@ -135,9 +133,37 @@ const options: ApexOptions = {
 };
 
 export function WeeklyCommerceAreaChart() {
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    let chartInstance: any = null;
+
+    import("apexcharts").then(({ default: ApexCharts }) => {
+      if (!isMounted || !chartRef.current) return;
+
+      chartInstance = new ApexCharts(chartRef.current, {
+        ...options,
+        series,
+      });
+      chartInstance.render();
+    });
+
+    return () => {
+      isMounted = false;
+      if (chartInstance) {
+        try {
+          chartInstance.destroy();
+        } catch (e) {
+          console.warn("ApexCharts destroy error ignored:", e);
+        }
+      }
+    };
+  }, []);
+
   return (
     <div className="mt-6 rounded-2xl bg-muted/35 p-2">
-      <Chart options={options} series={series} type="area" height={286} />
+      <div ref={chartRef} style={{ minHeight: "286px" }} />
     </div>
   );
 }
