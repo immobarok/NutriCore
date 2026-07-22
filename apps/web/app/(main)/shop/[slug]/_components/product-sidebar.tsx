@@ -22,11 +22,11 @@ interface ProductSidebarProps {
     reviewLink: string;
     description: string;
     price: string;
-    badge: string;
+    badge?: string | null;
     benefits: string[];
-    bundleImage: string;
-    bundlePrice: string;
-    originalBundlePrice: string;
+    bundleImage?: string | null;
+    bundlePrice?: string | null;
+    originalBundlePrice?: string | null;
   };
 }
 
@@ -99,9 +99,11 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
         <span className="text-2xl font-semibold text-[#1a3c1a]">
           {product.price}
         </span>
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#d4f291] text-[#1a3c1a] text-[10px] font-bold uppercase tracking-wider">
-          {product.badge}
-        </span>
+        {product.badge && (
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#d4f291] text-[#1a3c1a] text-[10px] font-bold uppercase tracking-wider">
+            {product.badge}
+          </span>
+        )}
       </div>
 
       <p className="text-sm text-[#1a3c1a]/60 -mt-3">
@@ -177,7 +179,7 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
       <div className="flex items-start gap-4 p-8 rounded-2xl border border-gray-100 bg-[#f6f7f0]">
         <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#e8ebe3] flex-shrink-0">
           <Image
-            src={product.bundleImage}
+            src={product.bundleImage || "/images/banner-1.png"}
             alt="Daily Essentials Duo bundle"
             fill
             className="object-cover"
@@ -195,10 +197,10 @@ export function ProductSidebar({ product }: ProductSidebarProps) {
           </p>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-sm font-semibold text-primary">
-              {product.bundlePrice}
+              {product.bundlePrice || "$89.99"}
             </span>
             <span className="text-xs text-[#1a3c1a]/40 line-through">
-              {product.originalBundlePrice}
+              {product.originalBundlePrice || "$114.98"}
             </span>
           </div>
         </div>

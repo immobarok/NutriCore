@@ -1,30 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductGrid } from "./product-grid";
-import { Product } from "../types/product";
-
+import { getHomeProducts } from "@/lib/products-data";
 
 export async function ProductSection() {
-  let products: Product[] = [];
-  try {
-    const res = await fetch("http://localhost:8000/api/v1/products", { next: { revalidate: 0 } });
-    if (res.ok) {
-      const responseObj = await res.json();
-      const apiProducts = responseObj.data || [];
-      products = apiProducts.slice(0, 4).map((p: any) => ({
-        slug: p.slug,
-        code: p.badge || p.title,
-        name: p.title,
-        badge: p.badge ? { text: p.badge, variant: "new" } : undefined,
-        videoSrc: p.thumbnailVideo ? { mp4: p.thumbnailVideo, ts: p.thumbnailVideo } : undefined,
-        poster: p.thumbnailImage,
-        price: `$${p.price}`,
-        buttonVariant: "dark",
-      }));
-    }
-  } catch (err) {
-    console.error(err);
-  }
+  const products = await getHomeProducts();
 
   return (
     <section className="w-full bg-primary py-20 md:py-48 relative -mt-22">

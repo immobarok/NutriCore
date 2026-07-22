@@ -1,8 +1,6 @@
 import { FilterSidebar } from "./filter-sidebar";
 import { ProductGrid } from "./product-grid";
-
-
-
+import { getShopProducts } from "@/lib/products-data";
 
 const filters = {
   categories: ["All", "Gut Health", "Nutrition", "Cognitive", "Sleep", "Bundles", "Skin"],
@@ -11,32 +9,7 @@ const filters = {
 };
 
 export async function ShopContent() {
-  let products: any[] = [];
-  try {
-    const res = await fetch("http://localhost:8000/api/v1/products", { next: { revalidate: 0 } });
-    if (res.ok) {
-      const responseObj = await res.json();
-      const apiProducts = responseObj.data || [];
-      products = apiProducts.map((p: any) => ({
-        id: p.slug,
-        code: p.badge || p.title,
-        name: p.title,
-        subtitle: p.shortDescription || p.category?.name || "Product",
-        price: `$${p.price}`,
-        priceNote: "",
-        badge: p.badge || null,
-        image: p.thumbnailImage,
-        video: p.thumbnailVideo || null,
-        category: p.category?.name || "Uncategorized",
-        tags: [],
-        rating: p.averageRating || 0,
-        reviews: p.totalReviews?.toString() || "0",
-        description: p.description,
-      }));
-    }
-  } catch (error) {
-    console.error(error);
-  }
+  const products = await getShopProducts();
 
   return (
     <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">

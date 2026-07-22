@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useTransition, useState } from "react";
+import { useTransition, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, ArrowRight, User } from "lucide-react";
@@ -30,12 +30,18 @@ interface AuthButtonsProps {
 export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(apiClient.tokens.getAccessToken())
-  );
-  const cartCount = useCartStore((state) =>
+  const [isMounted, setIsMounted] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    setIsAuthenticated(Boolean(apiClient.tokens.getAccessToken()));
+  }, []);
+
+  const rawCartCount = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.quantity, 0)
   );
+  const cartCount = isMounted ? rawCartCount : 0;
 
   const handleSignIn = () => {
     if (isAuthenticated) {
@@ -147,7 +153,7 @@ export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
       </button>
 
       {/* User Icon */}
-      {isAuthenticated ? (
+      {isMounted && isAuthenticated ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild className="border-none">
             <button

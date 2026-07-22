@@ -1,10 +1,11 @@
 import MemberReviewsSection from "./_components/member-reviews-section";
 import { ProductDetails } from "./_components/product-details";
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
+  const resolvedParams = await params;
   return (
     <main>
-      <ProductDetails slug={params.slug} />
+      <ProductDetails slug={resolvedParams?.slug} />
       <MemberReviewsSection /> 
     </main>
   );
