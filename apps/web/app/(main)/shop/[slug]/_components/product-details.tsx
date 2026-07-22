@@ -3,6 +3,7 @@ import DS01CompareSection from "./compare-section";
 import HealthyGutSection from "./healthy-gut-section";
 import { ProductGallery } from "./product-gallery";
 import { ProductSidebar } from "./product-sidebar";
+import { env } from "@/config/env";
 import SustainableDeliverySection from "./sustainable-delivery-section";
 import TestingAndFAQSection from "./testing-and-faq-section";
 import { getProductBySlug } from "@/lib/products-data";

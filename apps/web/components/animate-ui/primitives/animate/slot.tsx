@@ -58,7 +58,7 @@ function mergeProps<T extends HTMLElement>(
   return merged;
 }
 
-function Slot<T extends HTMLElement = HTMLElement>({
+function SlotContent<T extends HTMLElement = HTMLElement>({
   children,
   ref,
   ...props
@@ -76,8 +76,6 @@ function Slot<T extends HTMLElement = HTMLElement>({
     [isAlreadyMotion, children.type],
   );
 
-  if (!React.isValidElement(children)) return null;
-
   const { ref: childRef, ...childProps } = children.props as AnyProps;
 
   const mergedProps = mergeProps(childProps, props);
@@ -85,6 +83,11 @@ function Slot<T extends HTMLElement = HTMLElement>({
   return (
     <Base {...mergedProps} ref={mergeRefs(childRef as React.Ref<T>, ref)} />
   );
+}
+
+function Slot<T extends HTMLElement = HTMLElement>(props: SlotProps<T>) {
+  if (!React.isValidElement(props.children)) return null;
+  return <SlotContent {...props} />;
 }
 
 export {
