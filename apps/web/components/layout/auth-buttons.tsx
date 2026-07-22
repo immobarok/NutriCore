@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useTransition, useState } from "react";
+import { useEffect, useTransition, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, ArrowRight, User } from "lucide-react";
@@ -30,9 +30,11 @@ interface AuthButtonsProps {
 export function AuthButtons({ variant = "header", isWhite }: AuthButtonsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(apiClient.tokens.getAccessToken())
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    setIsAuthenticated(Boolean(apiClient.tokens.getAccessToken()));
+  }, []);
   const cartCount = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.quantity, 0)
   );
