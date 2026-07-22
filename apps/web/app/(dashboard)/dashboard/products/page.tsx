@@ -22,6 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { env } from "@/config/env";
 import {
   Select,
   SelectContent,
@@ -52,7 +53,7 @@ export default function ProductsPage() {
   const [categories, setCategories] = useState<any[]>([]);
 
   const fetchProducts = () => {
-    fetch("http://localhost:8000/api/v1/products")
+    fetch(`${env.API_BASE_URL}/products`)
       .then(res => res.json())
       .then(data => setProducts(data?.data || []))
       .catch(console.error);
@@ -161,7 +162,7 @@ export default function ProductsPage() {
                   thumbnailVideo: videoUrl || undefined,
                 };
 
-                const response = await fetch('http://localhost:8000/api/v1/products', {
+                const response = await fetch(`${env.API_BASE_URL}/products`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify(payload)

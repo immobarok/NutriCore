@@ -3,6 +3,7 @@ import DS01CompareSection from "./compare-section";
 import HealthyGutSection from "./healthy-gut-section";
 import { ProductGallery } from "./product-gallery";
 import { ProductSidebar } from "./product-sidebar";
+import { env } from "@/config/env";
 import SustainableDeliverySection from "./sustainable-delivery-section";
 import TestingAndFAQSection from "./testing-and-faq-section";
 
@@ -10,7 +11,7 @@ import TestingAndFAQSection from "./testing-and-faq-section";
 export async function ProductDetails({ slug }: { slug: string }) {
   let product: any = null;
   try {
-    const res = await fetch(`http://localhost:8000/api/v1/products/${slug}`, { next: { revalidate: 0 } });
+    const res = await fetch(`${env.API_BASE_URL}/products/${slug}`, { next: { revalidate: 0 } });
     if (res.ok) {
       const data = await res.json();
       product = {
