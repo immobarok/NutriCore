@@ -1,8 +1,30 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_INTERCEPTOR, APP_GUARD } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
+import { RedisModule } from './redis/redis.module';
+import { MailModule } from './mail/mail.module';
+import { CloudinaryModule } from './cloudinary/cloudinary.module';
+
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { CategoriesModule } from './categories/categories.module';
+import { ProductsModule } from './products/products.module';
+import { CartModule } from './cart/cart.module';
+import { OrdersModule } from './orders/orders.module';
+import { PaymentsModule } from './payments/payments.module';
+import { ReviewsModule } from './reviews/reviews.module';
+import { PromotionsModule } from './promotions/promotions.module';
+import { ContentModule } from './content/content.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { UploadModule } from './upload/upload.module';
+
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
+import { RolesGuard } from './auth/guards/roles.guard';
+
 import {
   LoggingInterceptor,
   TimeoutInterceptor,
@@ -15,19 +37,6 @@ import {
   HelmetHeadersMiddleware,
 } from './common/middleware';
 
-import { ConfigModule } from '@nestjs/config';
-import { AuthModule } from './auth/auth.module';
-import { RedisModule } from './redis/redis.module';
-import { MailModule } from './mail/mail.module';
-import { CloudinaryModule } from './cloudinary/cloudinary.module';
-import { APP_GUARD } from '@nestjs/core';
-import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
-import { RolesGuard } from './auth/guards/roles.guard';
-import { UploadModule } from './uplaod/upload.module';
-import { CategoriesModule } from './categories/categories.module';
-import { CartModule } from './cart/cart.module';
-import { ProductsModule } from './products/products.module';
-
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -35,14 +44,21 @@ import { ProductsModule } from './products/products.module';
       envFilePath: ['env.local', '.env'],
     }),
     PrismaModule,
-    AuthModule,
     RedisModule,
     MailModule,
     CloudinaryModule,
     UploadModule,
+    AuthModule,
+    UsersModule,
     CategoriesModule,
-    CartModule,
     ProductsModule,
+    CartModule,
+    OrdersModule,
+    PaymentsModule,
+    ReviewsModule,
+    PromotionsModule,
+    ContentModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [

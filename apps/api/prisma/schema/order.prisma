@@ -12,8 +12,9 @@ model Cart {
 }
 
 model CartItem {
-  id       String @id @default(cuid())
-  quantity Int    @default(1)
+  id       String  @id @default(cuid())
+  quantity Int     @default(1)
+  delivery String? @default("Monthly subscription")
 
   cartId String
   cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
@@ -49,6 +50,9 @@ model Order {
   promoCodeId String?
   promoCode   PromoCode? @relation(fields: [promoCodeId], references: [id])
 
+  fulfillmentNote String? @db.Text
+  trackingNumber  String?
+
   items   OrderItem[]
   payment Payment?
 
@@ -61,10 +65,11 @@ model Order {
 }
 
 model OrderItem {
-  id         String @id @default(cuid())
+  id         String  @id @default(cuid())
   quantity   Int
   unitPrice  Decimal @db.Decimal(10, 2)
   totalPrice Decimal @db.Decimal(10, 2)
+  delivery   String? @default("Monthly subscription")
 
   orderId String
   order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)

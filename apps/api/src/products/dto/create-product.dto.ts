@@ -1,135 +1,124 @@
-import {
-  IsString,
-  IsOptional,
-  IsNumber,
-  IsArray,
-  ValidateNested,
-  IsBoolean,
-} from 'class-validator';
 import { Type } from 'class-transformer';
-
-class ProductImageDto {
-  @IsString()
-  url: string;
-
-  @IsOptional()
-  @IsString()
-  alt?: string;
-
-  @IsOptional()
-  @IsNumber()
-  order?: number;
-}
-
-class ProductBenefitDto {
-  @IsString()
-  title: string;
-
-  @IsString()
-  description: string;
-
-  @IsOptional()
-  @IsString()
-  icon?: string;
-}
-
-class IngredientDto {
-  @IsString()
-  name: string;
-
-  @IsString()
-  description: string;
-
-  @IsOptional()
-  @IsString()
-  molecularImage?: string;
-
-  @IsString()
-  activationTimeline: string;
-}
-
-class TimeBasedBenefitDto {
-  @IsString()
-  weekLabel: string;
-
-  @IsString()
-  title: string;
-
-  @IsString()
-  description: string;
-
-  @IsOptional()
-  @IsNumber()
-  order?: number;
-}
+import {
+  IsArray,
+  IsBoolean,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+import {
+  AdditionalDescriptionDto,
+  ComparisonTableDto,
+  IngredientDto,
+  ProductBenefitDto,
+  ProductImageDto,
+  TimeBasedBenefitDto,
+} from './nested-blocks.dto';
 
 export class CreateProductDto {
   @IsString()
+  @IsNotEmpty({ message: 'Title is required' })
   title: string;
 
   @IsString()
-  slug: string;
-
-  @IsString()
-  description: string;
-
   @IsOptional()
+  slug?: string;
+
   @IsString()
-  shortDescription?: string;
-
-  @IsNumber()
-  price: number;
-
   @IsOptional()
-  @IsNumber()
-  compareAtPrice?: number;
-
-  @IsNumber()
-  stock: number;
-
-  @IsString()
-  categoryId: string;
-
-  @IsOptional()
-  @IsString()
   badge?: string;
 
   @IsString()
+  @IsNotEmpty({ message: 'Description is required' })
+  description: string;
+
+  @IsString()
+  @IsOptional()
+  shortDescription?: string;
+
+  @IsNumber()
+  @Min(0)
+  @Type(() => Number)
+  price: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  @Type(() => Number)
+  compareAtPrice?: number;
+
+  @IsString()
+  @IsOptional()
+  priceNote?: string = 'per month';
+
+  @IsInt()
+  @Min(0)
+  @IsOptional()
+  @Type(() => Number)
+  stock?: number = 0;
+
+  @IsString()
+  @IsNotEmpty({ message: 'CategoryId is required' })
+  categoryId: string;
+
+  @IsString()
+  @IsNotEmpty({ message: 'Thumbnail image is required' })
   thumbnailImage: string;
 
-  @IsOptional()
   @IsString()
+  @IsOptional()
   thumbnailVideo?: string;
 
-  @IsOptional()
   @IsString()
+  @IsOptional()
   howToUse?: string;
 
-  @IsOptional()
   @IsBoolean()
-  isActive?: boolean;
-
   @IsOptional()
+  isActive?: boolean = true;
+
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  tags?: string[];
+
+  // Nested blocks
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => ProductImageDto)
+  @IsOptional()
   images?: ProductImageDto[];
 
-  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => ProductBenefitDto)
+  @IsOptional()
   benefits?: ProductBenefitDto[];
 
-  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => IngredientDto)
+  @IsOptional()
   ingredients?: IngredientDto[];
 
-  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TimeBasedBenefitDto)
+  @IsOptional()
   timeBasedBenefits?: TimeBasedBenefitDto[];
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => AdditionalDescriptionDto)
+  @IsOptional()
+  additionalDescriptions?: AdditionalDescriptionDto[];
+
+  @ValidateNested()
+  @Type(() => ComparisonTableDto)
+  @IsOptional()
+  comparisonTable?: ComparisonTableDto;
 }

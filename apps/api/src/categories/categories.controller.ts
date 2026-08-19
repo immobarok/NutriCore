@@ -25,19 +25,14 @@ export class CategoriesController {
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async create(@Body() dto: CreateCategoryDto) {
-    const category = await this.categoriesService.create(dto);
-    return {
-      success: true,
-      message: 'Category created successfully',
-      data: category,
-    };
+    return this.categoriesService.create(dto);
   }
 
   @Public()
   @Get()
   async findAll(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit: number,
     @Query('search') search?: string,
     @Query('sortBy', new DefaultValuePipe('createdAt'))
     sortBy: string = 'createdAt',
@@ -46,45 +41,31 @@ export class CategoriesController {
   ) {
     const safeLimit = Math.min(limit, 100);
 
-    const result = await this.categoriesService.findAll({
+    return this.categoriesService.findAll({
       page,
       limit: safeLimit,
       search,
       sortBy,
       order,
     });
-
-    return {
-      success: true,
-      data: result.data,
-      meta: result.meta,
-    };
   }
 
+  @Public()
   @Get(':idOrSlug')
   async findOne(@Param('idOrSlug') idOrSlug: string) {
-    const category = await this.categoriesService.findOne(idOrSlug);
-    return {
-      success: true,
-      data: category,
-    };
+    return this.categoriesService.findOne(idOrSlug);
   }
 
   @Public()
   @Patch(':id')
   async update(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
-    const category = await this.categoriesService.update(id, dto);
-    return {
-      success: true,
-      message: 'Category updated successfully',
-      data: category,
-    };
+    return this.categoriesService.update(id, dto);
   }
 
   @Public()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async remove(@Param('id') id: string) {
-    await this.categoriesService.remove(id);
+    return this.categoriesService.remove(id);
   }
 }

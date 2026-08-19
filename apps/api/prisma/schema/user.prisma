@@ -6,6 +6,7 @@ model User {
   firstName String?
   lastName  String?
   role      UserRole @default(USER)
+  avatar    String?
 
   addresses Address[]
   orders    Order[]
@@ -13,7 +14,7 @@ model User {
   reviews   Review[]
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now()) @updatedAt
 
   isVerified Boolean @default(false)
   verifiedAt DateTime?
@@ -34,4 +35,7 @@ model Address {
   zip       String
   country   String  @default("US")
   isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 }
